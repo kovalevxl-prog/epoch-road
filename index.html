@@ -309,9 +309,11 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 #transferBox button,#options #transferOpen{width:100%;height:46px;box-shadow:none;border-radius:12px;font-size:15px;margin:4px 0;border:1px solid #73c8cb}
 #transferBox #confirmTransfer,#options #transferOpen{background:#80f5d6;color:#143341}
 #transferBox #transferExit{border:0;background:transparent}
+#menu #release{background:#86fff4;box-shadow:0 0 18px #54ffe782}
+#menu h1 i{color:#ff76c9;text-shadow:0 .045em #42174b,0 0 .32em #ff44bd75}
 </style>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>11 / ПЕРЕНОС</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>12 / НЕОНОВЫЙ РЕЙС</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -353,7 +355,7 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="recordOpen">★ Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 11</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 12</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -1801,10 +1803,20 @@ function airship(t,tall){
  const y=h*(tall?.375:.165)+scale*5*Math.sin(phase*1.6)
  ctx.save()
  ctx.translate(x,y);ctx.scale(scale,scale);ctx.rotate(-.08+.025*Math.cos(phase))
- const ink='#10243b',gold='#ffca58'
+ const ink='#10243b',gold='#83fff5'
+ ctx.save()
+ ctx.shadowColor='#65fff5';ctx.shadowBlur=8
+ for(let j=0;j<17;j++){
+  const f=(j/17+phase*.52)%1
+  const dx=-91-f*133,dy=Math.sin(j*37)*(6+f*21)
+  const r=(1-f)*((j%4)?2:5)
+  ctx.globalAlpha=1-f
+  poly(j%3?'#93fff8':'#ffc7ed',dx-r,dy,dx-r*.25,dy-r*.25,dx,dy-1.5*r,dx+r*.25,dy-r*.25,dx+r,dy,dx+r*.25,dy+r*.25,dx,dy+1.5*r,dx-r*.25,dy+r*.25)
+ }
+ ctx.restore()
  poly(ink,-62,-9,-94,-33,-103,-32,-92,0,-103,29,-90,29,-59,9)
- poly('#ff663b',-67,-7,-94,-28,-87,-7)
- poly('#ffad42',-68,7,-95,24,-88,5)
+ poly('#ff4fae',-67,-7,-94,-28,-87,-7)
+ poly('#9264ff',-68,7,-95,24,-88,5)
  for(const a of [-1,1]){
   ctx.beginPath();ctx.moveTo(a*30,18);ctx.lineTo(a*18,36)
   ctx.strokeStyle=ink;ctx.lineWidth=3;ctx.stroke()
@@ -1813,7 +1825,7 @@ function airship(t,tall){
  box(-20,41,40,3,gold,2)
  for(let i=-16;i<=16;i+=8)box(i,34,5,4,'#ffeb99',1)
  const skin=ctx.createLinearGradient(0,-31,0,30)
- for(const [v,c] of [[0,'#fff1a6'],[.23,'#ffae39'],[.49,'#ff6530'],[.5,'#c43429'],[1,'#701e43']])skin.addColorStop(v,c)
+ for(const [v,c] of [[0,'#fff3fb'],[.23,'#ff72cd'],[.49,'#f431a7'],[.5,'#9f32c9'],[1,'#351a83']])skin.addColorStop(v,c)
  ctx.beginPath();ctx.moveTo(-89,0);ctx.bezierCurveTo(-46,-43,78,-43,87,0);ctx.bezierCurveTo(78,43,-46,43,-89,0);ctx.closePath()
  ctx.fillStyle=skin;ctx.fill();ctx.strokeStyle=ink;ctx.lineWidth=4;ctx.stroke()
  ctx.save();ctx.clip()
@@ -1825,11 +1837,11 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 36px Arial';ctx.fillText('4',8,2)
- ctx.shadowColor='#ffb329'
+ ctx.font='italic 1000 27px Arial';ctx.fillText('12',8,2)
+ ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
-  dot(i,0,3.1,'#ffb927');dot(i,0,1.9,'#fff7be')
+  dot(i,0,3.1,'#42fff6');dot(i,0,1.9,'#ffffff')
  }
  ctx.restore()
 }

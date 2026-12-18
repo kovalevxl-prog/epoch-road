@@ -1,9 +1,15 @@
 const prefix='epoch-road:'+self.registration.scope+':'
-const key=prefix+'93d5a5d7764742ec'
+const key=prefix+'92b3822d0dbbad80'
 const page=new URL('./index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
- await cache.addAll(['index.html','manifest.webmanifest','icon.png'].map(x=>new Request(new URL(x,self.registration.scope),{cache:'reload'})))
+ await Promise.all(['index.html','manifest.webmanifest','icon.png'].map(async file=>{
+  const url=new URL(file,self.registration.scope)
+  const res=await fetch(url.href+'?build='+key.slice(-16),{cache:'no-store'})
+  if(!res.ok)throw Error(file)
+  if(file==='index.html'&&!(await res.clone().text()).includes('✦ ВЕРСИЯ 12'))throw Error('Stale HTML')
+  await cache.put(url.href,res)
+ }))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil((async()=>{
