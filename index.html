@@ -313,7 +313,7 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 #menu h1 i{color:#ff76c9;text-shadow:0 .045em #42174b,0 0 .32em #ff44bd75}
 </style>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>13 / РАДИО ЭПОХ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>14 / NEON</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -321,7 +321,7 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 <label>Звуки игры<input type="checkbox" switch id="sfx"></label>
 <label>Вибрация<input type="checkbox" switch id="buzz"></label>
 <p>На iPhone отклик зависит от версии iOS и настроек устройства.</p>
-<button>Готово</button></form></dialog>
+<button>Готово</button><p id="neonCredit" style="font-size:13px;line-height:1.5">RIFT GT · <a style="color:#91ffe6" href="https://www.scottbuckley.com.au/library/neon/" target="_blank" rel="noopener">Neon by Scott Buckley</a> · <a style="color:#91ffe6" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>www.scottbuckley.com.au · <a style="color:#91ffe6" href="https://www.free-stock-music.com/scott-buckley-neon.html" target="_blank" rel="noopener">Free Stock Music</a></p></form></dialog>
 <label id="tapLabel" aria-hidden="true"><input type="checkbox" switch id="tapSwitch" tabindex="-1"></label>
 <dialog id="trophies" aria-labelledby="awardTitle">
  <div class="cap"><div><small>EPOCH ROAD</small><h2 id="awardTitle">Достижения</h2></div><button id="backAwards" aria-label="Вернуться">×</button></div>
@@ -355,7 +355,7 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="recordOpen">★ Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 13</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 14</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -1838,7 +1838,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('13',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('14',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
@@ -1985,83 +1985,42 @@ function effects(t,garage=false){
 
 // Loop adaptations of public-domain excerpts. Synthesized locally, no recordings.
 // Scott Joplin, The Entertainer (Stark, 1902), A strain.
-// J.S. Bach, BWV 847, Prelude, opening figures, bars 1–11.
-// Bach-Gesellschaft XIV, Kroll, Breitkopf & Härtel, Leipzig 1866, p.6.
-// Electronic reduction with octave doubling, rhythmic bass, drums and a return to bar 3.
-// All samples generated locally. No external recording.
-function riftTheme(){
- const sr=24000,unit=sr/8,pi=2*Math.PI
- // Upper figure (first, inner, neighbour, lower), bass and harmony
- const bars=[
- [72,63,62,60,36,55],[68,65,64,60,36,56],[71,65,63,62,36,56],
- [72,67,65,63,36,55],[75,68,67,63,36,60],[74,66,64,62,36,57],
- [74,67,66,62,34,58],[72,64,62,60,34,55],[72,65,64,60,32,56],
- [70,65,63,62,32,53],[70,67,65,63,31,55],[71,65,63,62,36,56]]
- const size=bars.length*16*unit,buf=ac.createBuffer(1,size,sr),out=buf.getChannelData(0)
- const wt=new Float32Array(4096)
- for(let i=0;i<4096;i++){
-  const a=pi*i/4096
-  for(let n=1;n<=9;n++)wt[i]+=Math.sin(n*a)*(n%2?1:.58)/n
- }
- function voice(key,at,duration,amp,kind){
-  const delta=4096*440*2**((key-69)/12)/sr, len=duration*unit
-  const rise=kind===2?980:86,decay=Math.exp(-(kind===0?2.35:.68)/len)
-  for(let j=0;j<len;j++){
-   const pos=(at*unit+j)%size,x=j*delta
-   const env=amp*Math.min(1,j/rise,(len-j)/(kind===2?2200:420))
-   const pump=kind===0?1:Math.min(1,.24+(pos%(unit*4))/3900)
-   out[pos]+=env*pump*(kind===1?Math.sin(pi*x/4096)+.45*wt[x&4095]:
-    .52*wt[(x*.996)&4095]+.48*wt[(x*1.004)&4095])
-   amp*=decay
-  }
- }
- let seed=847
- function drum(at,type){
-  const n=type===0?5100:type===1?3800:1750
-  let prev=0
-  for(let j=0;j<n;j++){
-   const t=j/sr,noise=(seed=seed*16807%2147483647)/1073741824-1
-   const sig=type===0?.34*Math.sin(pi*(51*t+2.4*(1-Math.exp(-63*t)))):
-    type===1?.11*(noise+.7*Math.sin(pi*188*t)):.046*(noise-prev)
-   out[(at*unit+j)%size]+=sig*Math.min(1,j/24)*Math.pow(1-j/n,3)
-   prev=noise
-  }
- }
- bars.forEach(([top,mid,near,low,root,harmony],i)=>{
-  const base=i*16
-  for(const key of [low,harmony,mid])voice(key,base,16,.034,2)
-  const motif=[top,mid,near,mid,low,mid,near,mid]
-  for(let j=0;j<16;j++){
-   const at=base+j,key=motif[j%8]
-   voice(key,at,1.36,j%4?.099:.158,0)
-   voice(key,at+3,1.55,.024,0)
-   if(i>=4&&j%2===0)voice(key+12,at,1.1,.038,0)
-   if(j%2===0)voice(root+(j%4?0:12),at,1.94,.156,1)
-   if(j%4===0)drum(at,0)
-   if(j%8===4)drum(at,1)
-   if(j%4===2||i>=6&&j%4===3)drum(at,2)
-  }
+// Neon by Scott Buckley, CC BY 4.0. Original MP3 unchanged. Credits in Settings.
+let decodingNeon,neonFailure=0
+function loadNeon(){
+ if(decodingNeon||performance.now()<neonFailure)return
+ decodingNeon=fetch('./scott-buckley-neon.mp3').then(async response=>{
+  if(!response.ok)throw Error('Neon missing')
+  const data=await response.arrayBuffer()
+  const decoder=window.OfflineAudioContext?new OfflineAudioContext(2,1,24000):ac
+  const decoded=await decoder.decodeAudioData(data)
+  if(decoded.duration<258)throw Error('Incomplete MP3')
+  bank[1]=decoded
+  if(eraIndex()===1)score()
+ }).catch(()=>{
+  decodingNeon=null;neonFailure=performance.now()+5000
+  if(eraIndex()===1)el('trackName').textContent='Neon · подключись к сети и повтори'
  })
- return buf
 }
 
 // Erik Satie, Gymnopédie 1 (Paris, 1888), opening.
-// E. Grieg, Peer Gynt op.46 IV (Peters, 1888), retained as alternate roadster loop.
 // Alternate arrangements: S. Foster, Camptown Races (1850), refrain and verse;
 // Beethoven, op. 27/2 I, Cappi 1802, opening triplets, reduced and looped.
-const playlist=['Скотт Джоплин · The Entertainer','И. С. Бах · BWV 847 / Neon Drive','Эрик Сати · Гимнопедия № 1',
- 'Стивен Фостер · Camptown Races','Эдвард Григ · В пещере горного короля','Л. ван Бетховен · Лунная соната']
+const playlist=['Скотт Джоплин · The Entertainer','Scott Buckley · Neon','Эрик Сати · Гимнопедия № 1',
+ 'Стивен Фостер · Camptown Races',null,'Л. ван Бетховен · Лунная соната']
 const selected=[0,1,2],used=[false,false,false]
 for(let i=0;i<3;i++){
- try{if(localStorage.getItem('epoch-radio-'+i)===String(i))selected[i]+=3}catch{}
+ try{if(i!==1&&localStorage.getItem('epoch-radio-'+i)===String(i))selected[i]+=3}catch{}
 }
 function chooseNext(){
  const i=eraIndex()
+ if(i===1)return
  selected[i]=selected[i]===i?i+3:i
  used[i]=false
 }
 function beginRadio(){
  const i=eraIndex()
+ if(i===1)return
  if(!prefs.music||!prefs.musicLevel)return
  if(used[i])chooseNext()
  used[i]=true
@@ -2071,12 +2030,7 @@ function beginRadio(){
 el('nextSong').onclick=()=>{chooseNext();score()}
 function radioBuffer(id){
  if(bank[id])return bank[id]
- if(id===1){
-  const buf=riftTheme(),a=buf.getChannelData(0)
-  for(let j=0;j<a.length;j++)a[j]*=.57
-  return bank[id]=buf
- }
- if(id<3||id===4)return theme(id===4?1:id)
+ if(id<3)return theme(id)
  const steam=id===3,sr=24000,step=steam?60/114/2:60/58/3
  const size=Math.round((steam?64:48)*sr*step),buf=ac.createBuffer(1,size,sr),out=buf.getChannelData(0)
  function hit(n,t,d,gain){
@@ -2121,8 +2075,7 @@ const sound=el('music'), bank=[]
 let musicBus,playing,portalBus
 const eraIndex=()=>car.ufo?2:car.jet?1:0
 function theme(k){
- if(k===1&&bank[4])return bank[4]
- if(k!==1&&bank[k])return bank[k]
+ if(bank[k])return bank[k]
  const sr=24000,step=[60/91/4,60/151/2,60/75][k]
  const length=Math.round([64,64,30][k]*step*sr)
  const buffer=ac.createBuffer(1,length,sr),out=buffer.getChannelData(0)
@@ -2163,12 +2116,6 @@ function theme(k){
    note([43,48,38][id],8*i+4,2,.12,true)
    for(const n of chords[id])for(const off of [2,6])note(n,8*i+off,1.65,.054)
   })
- }else if(k===1){
-  const a=[59,61,62,64,66,62,[66,2]]
-  const b=[65,61,[65,2],64,60,[64,2]]
-  const c=[71,69,67,66,62,66,[71,2]]
-  line([...a,...b,...a,...c,...a,...b,...a,71,69,67,66,62,66,[59,2]])
-  for(let i=0;i<64;i+=2)note(i%4?42:35,i,1.7,.148,true)
  }else{
   for(let i=0;i<10;i++){
    note(i%2?38:43,3*i,2.94,.113,true)
@@ -2176,7 +2123,7 @@ function theme(k){
   }
   line([78,81,79,78,73,71,73,74,[69,3],[66,6]],13)
  }
- bank[k===1?4:k]=buffer
+ bank[k]=buffer
  return buffer
 }
 function remember(){
@@ -2187,7 +2134,8 @@ function mix(){
  const muted=!prefs.music||!prefs.musicLevel
  sound.setAttribute('aria-pressed',String(!muted))
  sound.textContent=muted?'♫ Выкл':'♫ Вкл'
- el('trackName').textContent=playlist[selected[eraIndex()]]+' · '+(selected[eraIndex()]<3?1:2)+'/2'
+ el('nextSong').hidden=eraIndex()===1
+ el('trackName').textContent=eraIndex()===1?playlist[1]:playlist[selected[eraIndex()]]+' · '+(selected[eraIndex()]<3?1:2)+'/2'
  if(!ac||!musicBus)return
  const now=ac.currentTime
  musicBus.gain.setTargetAtTime(muted?0:prefs.musicLevel/100,now,.025)
@@ -2211,11 +2159,12 @@ function score(){
  if(playing?.song===song)return
  fadeTrack(.32)
  if(!prefs.music||!prefs.musicLevel)return
+ if(song===1&&!bank[1]){loadNeon();return}
  const src=ac.createBufferSource(),gain=ac.createGain()
  src.buffer=radioBuffer(song);src.loop=true
  gain.gain.value=0
  src.connect(gain).connect(musicBus)
- gain.gain.setTargetAtTime(1,ac.currentTime,.1)
+ gain.gain.setTargetAtTime(song===1?.42:1,ac.currentTime,.1)
  src.start()
  playing={k,song,src,gain}
 }
