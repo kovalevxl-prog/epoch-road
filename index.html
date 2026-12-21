@@ -547,7 +547,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>26 / NEON ARCADE</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>27 / EVOLUTION</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -589,7 +589,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 26</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 27</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1368,6 +1368,159 @@ function headlights(k,anchor,y,road){
  ctx.scale(m/20,m/20);beam(k,car.jet);ctx.restore()
 }
 
+function enamel(y,h,...colors){
+ const g=ctx.createLinearGradient(0,y,0,y+h)
+ colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
+ return g
+}
+function wagon(t){
+ const style=colors(0),ink='#0c1028',red=style?.[2]||'#df3025',trim=style?.[3]||'#ffbd49'
+ const brassTone=enamel(-50,25,'#ffdc80','#fff5b7','#d67a18','#ffcb5e','#954418')
+ const metal=enamel(-48,23,'#1c2644','#588ea0','#174462','#112442','#091027')
+ const body=enamel(-59,35,red,style?.[4]||'#81152b',red)
+ const moving=car.status==='running'&&result.hidden&&menu.hidden
+ const travel=moving?car.x*20:0
+ const spin=travel/13,drive=5.6*Math.cos(spin),rise=5.6*Math.sin(spin)
+ ctx.save();ctx.lineJoin='round';ctx.lineCap='round'
+ function pipe(points,width,color){
+  ctx.beginPath()
+  for(let i=0;i<points.length;i+=2)ctx.lineTo(points[i],points[i+1])
+  ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
+ }
+ for(let i=0;i<16;i++){
+  const p=((reduced.matches?0:t)*.00053+i/16)%1
+  ctx.globalAlpha=.85*(1-p)**1.5
+  const x=26-p*p*(102+(moving?car.v*6:0)),y=-78-29*p+Math.sin(i*8)*p*5
+  dot(x,y,2.7+p*13,'#fffbe2');dot(x+5*p,y-6*p,2+p*7,'#fffef9')
+ }
+ ctx.globalAlpha=1
+ // Cab and rear platform.
+ box(-66,-25,115,12,ink,2)
+ box(-67,-53,2,30,ink);box(-66,-53,1,30,trim)
+ box(-60,-59,37,36,ink,2)
+ box(-58,-57,33,31,body,1)
+ const glass=enamel(-56,19,'#ccffff','#36b4c8','#154776','#0d1f46')
+ for(const x of [-55,-40]){
+  box(x,-55,13,17,ink,1)
+  box(x+1,-54,11,15,glass,1)
+  poly('#efffffbc',x+2,-53,x+10,-53,x+2,-45)
+  box(x,-46,13,1,ink)
+ }
+ box(-60,-39,36,2,trim)
+ box(-54,-36,25,10,trim,1);box(-53,-35,23,8,ink,1)
+ ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 7px Arial'
+ ctx.fillStyle='#ffe39b';ctx.fillText('27',-41,-30.5)
+ poly(ink,-74,-62,-67,-66,-22,-66,-18,-58,-67,-58)
+ poly(red,-72,-62,-65,-65,-23,-65,-20,-61)
+ box(-71,-62,51,1.6,trim)
+ if(player.upgraded){box(-66,-36,7,12,metal,1);box(-66,-33,7,2,trim)}
+ // Riveted boiler and two brass domes.
+ for(const [cx,y] of [[-15,-61],[8,-57]]){
+  box(cx-6,y,12,16,ink,5);box(cx-4,y+2,8,14,body,3)
+  box(cx-7,y+4,14,2,trim,1);box(cx-3,y-1,6,2,'#ffe295',1)
+ }
+ pipe([-6,-48,-6,-56,0,-56],1.2,trim)
+ poly('#ffcf6c',-3,-49,-1,-55,1,-55,3,-49)
+ box(-25,-49,68,27,ink,6);box(-24,-47,64,23,metal,5)
+ box(-21,-44,58,1.4,'#b4eeec',.7)
+ for(const x of [-23,-9,5,19,34]){
+  box(x,-48,4,24,ink,1);box(x+.5,-48,2.6,23,brassTone,1)
+ }
+ pipe([-24,-31,29,-31,36,-24],2.5,ink);pipe([-24,-31,29,-31,36,-24],1,trim)
+ box(39,-45,5,19,brassTone,2);oval(44,-35,3,8,ink)
+ // Funnel mouth at (26,-76), shared with the steam cannon.
+ box(20,-63,12,17,ink);box(22,-62,3,15,'#47677b')
+ poly(ink,15,-74,37,-74,31,-59,21,-59)
+ poly('#46536a',18,-73,24,-73,25,-61,22,-61)
+ box(19,-61,14,2,trim);box(14,-77,24,5,ink,1)
+ box(14,-76,24,2,trim);box(18,-49,16,2,trim)
+ box(41,-57,6,14,ink,2);box(39,-58,10,2,trim)
+ if(!reduced.matches){ctx.shadowColor='#ffad31';ctx.shadowBlur=12}
+ dot(46,-51,6,trim);dot(47,-51,4.6,'#fffaba');dot(48,-51,2.6,'white')
+ ctx.shadowBlur=0
+ box(-69,-25,124,6,ink,1);box(-68,-24,122,2,red)
+ for(let i=-64;i<48;i+=8)dot(i,-21,.7,trim)
+ // Pilot and leading wheel.
+ poly(ink,47,-19,55,-19,70,-1,49,-1)
+ for(let i=0;i<4;i++)pipe([49+i*2,-16,52+i*5,-3],1.5,trim)
+ box(48,-3,23,2,red)
+ function wheel(x,r,theta){
+  ctx.save();ctx.translate(x,-r);ctx.rotate(theta)
+  dot(0,0,r+.45,ink);dot(0,0,r-.8,trim);dot(0,0,r-2,red);dot(0,0,r-3.3,ink)
+  for(let k=0;k<6;k++){ctx.rotate(Math.PI/6);box(-r+3,-.65,2*r-6,1.3,trim)}
+  dot(0,0,r*.31,ink);dot(0,0,r*.21,'#ffe5ae');ctx.restore()
+ }
+ wheel(41,7,travel/7)
+ for(const x of [-45,-17,11])wheel(x,13,spin)
+ box(26,-20,18,11,ink,2);box(28,-19,14,9,enamel(-19,9,'#fff8c1','#de802e','#723022'),2)
+ const rod=[-45+drive,-13+rise,11+drive,-13+rise,27+drive,-14,33,-14]
+ pipe(rod,4.5,ink);pipe(rod,2.3,'#d2e5ee')
+ for(const x of [-45,-17,11]){dot(x+drive,-13+rise,2.5,ink);dot(x+drive,-13+rise,1.4,'#ffdc83')}
+ ctx.restore()
+}
+// Right-facing side profile. The lifting jets are visual and follow actual jump height.
+function roadster(t,altitude=car.z||0){
+ const style=colors(1),ink='#070b16',body=style?.[2]||'#e0edf3',edge=style?.[3]||'#fcffff'
+ const shadow=style?.[4]||'#9bafbe',time=reduced.matches?0:t
+ ctx.save()
+ const lift=Math.min(1,altitude/2.6)
+ if(lift>0){
+  for(const [j,x] of [-55,-45,12,27].entries()){
+   const len=Math.min(altitude*19,64+8*Math.sin(time*.034+j*1.7)+j%2*9)
+   const plume=enamel(-6,len,'#ffffff','#aafaff','#4499ffcc','#756aff00')
+   ctx.save();ctx.translate(x,0)
+   ctx.globalAlpha=j%2?.97:.78
+   ctx.shadowColor='#238aff';ctx.shadowBlur=9
+   poly(plume,-1.2,-6,-3,4,-7,len-6,7,len-6,3,4,1.2,-6)
+   poly(enamel(-6,len*.78,'#ffffff','#efffff','#90daff00'),-1.2,-6,-2.6,len*.45,0,len*.78,2.6,len*.45,1.2,-6)
+   ctx.restore()
+  }
+ }
+ box(-57,-11,112,6,ink,2)
+ box(-51,-8,101,2,'#506573',1)
+ for(const x of [-55,-45,12,27]){
+  poly('#233448',x-2,-10,x+2,-10,x+3,-5,x-3,-5)
+  box(x-2.5,-6,5,1.6,lift?'#e9ffff':'#8798aa')
+ }
+ // Monocoque, long glass canopy and short front overhang.
+ ctx.beginPath();ctx.moveTo(-62,-20);ctx.lineTo(-56,-28)
+ ctx.bezierCurveTo(-38,-29,-26,-35,0,-35)
+ ctx.bezierCurveTo(10,-35,18,-31,32,-26)
+ ctx.bezierCurveTo(45,-26,53,-21,63,-15)
+ ctx.lineTo(62,-8);ctx.lineTo(-54,-8);ctx.closePath()
+ ctx.fillStyle=enamel(-35,28,shadow,edge,body,body,shadow);ctx.fill()
+ ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.stroke()
+ ctx.beginPath();ctx.moveTo(-30,-31);ctx.bezierCurveTo(-18,-34,2,-35,10,-32)
+ ctx.lineTo(29,-26);ctx.lineTo(18,-25);ctx.lineTo(-21,-29);ctx.closePath()
+ ctx.fillStyle=enamel(-34,10,'#1e3144','#050914','#071225');ctx.fill()
+ poly('#394b60',-10,-33,-9.5,-33,-7,-27.6,-7.5,-27.6)
+ poly('#7590a1',9,-32.3,10,-32,18,-25.3,17,-25.3)
+ poly(edge,-53,-27,-20,-29,18,-25,37,-25,12,-24)
+ poly(ink,-62,-20,-56,-28,-55,-23,-42,-18,-36,-9,-56,-7)
+ poly('#192337',-49,-10,-21,-15,0,-11,61,-11,62,-7,-52,-7)
+ poly('#485768',-28,-12,0,-10,60,-10,52,-8,-34,-8)
+ poly(shadow,-6,-27,-5.6,-27,0,-11,-.5,-11)
+ poly(shadow,18,-25,20,-24,25,-11,24.5,-11)
+ box(26,-22,5.5,1,ink,.4)
+ ctx.shadowBlur=5;ctx.shadowColor='#ff122f'
+ poly('#ff233c',-63,-22,-60,-26,-56,-28,-56,-25,-60,-23,-62,-20)
+ poly('#ff9685',-62,-22,-60,-25,-56,-26,-56,-25.4)
+ ctx.shadowColor='#afffff'
+ poly('#f9ffff',49,-21,61,-16,62,-14,53,-18)
+ ctx.shadowBlur=0
+ for(const x of [-32,41]){
+  ctx.save();ctx.translate(x,-11)
+  dot(0,-.6,12.4,ink);dot(0,0,11.3,'#151b25');dot(0,0,9.8,'#bacdd8');dot(0,0,9.1,'#131d2b')
+  const disc=ctx.createLinearGradient(-8,-8,7,8)
+  disc.addColorStop(0,'#c9ecff');disc.addColorStop(.32,'#71899d');disc.addColorStop(.64,'#384756');disc.addColorStop(1,'#95aec2')
+  dot(0,0,8.35,disc)
+  ctx.rotate(car.x*20/11)
+  for(let n=0;n<12;n++){ctx.rotate(Math.PI/6);box(-.35,-9.8,.7,1,'#11182b')}
+  dot(0,0,2.15,ink);dot(-.55,-.5,.7,'#73bed5');ctx.restore()
+ }
+ ctx.restore()
+}
+
 function sky(t=0){
   const k=climateIndex(),cl=climates[k]
   const gradient=ctx.createLinearGradient(0,0,0,h*.65)
@@ -1408,45 +1561,7 @@ function sky(t=0){
     }
   }
 }
-function wagon(t){
-  const style=colors(0),red=style?.[2]||'#db5027'
-  for(let i=0;i<10;i++){
-    const p=(t*.00065+i/10)%1
-    ctx.globalAlpha=(1-p)*.84
-    dot(26-p*(42+car.v*9),-77-p*39+3*Math.sin(i),4+p*14,'#fff9de')
-  }
-  ctx.globalAlpha=1
-  box(-48,-65,44,46,dark,4)
-  box(-42,-60,31,24,'#7fced0',3)
-  poly('#d6f1da',-41,-58,-21,-58,-40,-41)
-  box(-54,-70,55,8,red,4)
-  box(-52,-70,51,2,brass)
-  box(-48,-36,41,19,red)
-  box(-44,-33,20,10,style?.[4]||'#b43820',2)
-  for(let j=0;j<3;j++)box(-41+j*6,-31,3,6,brass,1)
-  if(player.upgraded){
-    box(-57,-48,10,28,dark,2)
-    for(let j=0;j<3;j++)box(-56,-44+j*8,8,3,brass)
-  }
-  box(20,-73,12,34,dark)
-  box(16,-76,20,8,dark,2)
-  box(18,-69,16,4,brass)
-  box(0,-56,13,14,brass,5)
-  box(-12,-49,58,33,dark,13)
-  box(-8,-45,48,19,style?.[4]||'#326169',8)
-  box(-6,-43,43,4,style?.[2]||'#65a093',2)
-  for(const x of [-5,13,32])box(x,-49,4,31,brass)
-  dot(45,-32,7,brass);dot(47,-32,4,cream)
-  box(-54,-23,108,11,dark,3)
-  box(-52,-22,104,5,red)
-  for(const x of [-30,30]){
-    ctx.save();ctx.translate(x,-14);ctx.rotate(car.x*20/14)
-    dot(0,0,15,dark);dot(0,0,12,brass);dot(0,0,10,'#743e2c')
-    for(let j=0;j<5;j++){ctx.rotate(Math.PI/5);box(-10,-1,20,2,style?.[3]||'#ec8940')}
-    dot(0,0,5,dark);dot(0,0,3,cream);ctx.restore()
-  }
-  box(-30,-17,60,4,'#dbe4c7',2)
-}
+
 
 const el=id=>document.getElementById(id)
 const result=el('result')
@@ -1542,7 +1657,7 @@ function showColor(n){
   const b=document.createElement('button')
   b.setAttribute('aria-label',name)
   b.setAttribute('aria-pressed',String(n===j))
-  b.style.setProperty('--swatch',j?c:['#db5027','#ed2544','#82a5d3'][i])
+  b.style.setProperty('--swatch',j?c:['#db5027','#e0edf3','#82a5d3'][i])
   b.innerHTML='<i></i>'+(j===set.active?'✓':set.owned[j]?'Есть':'● '+price)
   b.onclick=()=>showColor(j)
   el('samples').append(b)
@@ -2745,37 +2860,7 @@ function city(t){
   }
 
 }
-function roadster(t){
-  const style=colors(1)
-  const ice='#84ffff',ink='#100f29'
-  for(let i=0;i<4;i++){
-    const y=-26+i*5,x=-53-Math.abs(1.5-i)*2
-    box(x-5,y-2.5,13,5,'#383552',1)
-    box(x-6,y-2,3,4,ice)
-    if(car.z>0){
-      const len=44+12*Math.cos(t*.05+i)+i*4
-      ctx.shadowBlur=12;ctx.shadowColor='#2cedff'
-      poly('#00c8ff',x-6,y-3,x-len,y,x-6,y+3)
-      poly('#edffff',x-6,y-2,x-len*.7,y,x-6,y+2)
-      ctx.shadowBlur=0
-    }
-  }
-  poly(ink,-52,-30,-18,-41,8,-41,32,-28,52,-24,62,-12,56,-7,-48,-7)
-  poly(style?.[2]||'#ed2544',-54,-29,-23,-36,-15,-41,9,-41,32,-28,55,-22,60,-14,44,-11,-49,-12)
-  poly(style?.[4]||'#42183c',-47,-13,22,-25,12,-13)
-  poly('#142049',-27,-29,-13,-39,6,-39,28,-28)
-  poly('#66eeff',-8,-38,6,-38,25,-29,19,-29)
-  poly(style?.[3]||'#fa8465',-55,-30,28,-28,53,-23,20,-25)
-  poly(ice,39,-24,55,-22,58,-18,46,-20)
-  box(-55,-35,20,4,style?.[2]||'#ff3855',1);box(-50,-33,4,7,ink)
-  box(-23,-10,46,2,ice)
-  for(const x of [-34,35]){
-    ctx.save();ctx.translate(x,-11);ctx.rotate(car.x*20/11)
-    dot(0,0,12,ink);dot(0,0,8.5,ice);dot(0,0,7,ink)
-    for(let j=0;j<3;j++){ctx.rotate(Math.PI/3);box(-6,-.85,12,1.7,'#998cdc')}
-    dot(0,0,2.5,'#ff4359');ctx.restore()
-  }
-}
+
 
 function oval(x,y,a,b,color,rotation=0){
   ctx.beginPath()
@@ -3116,7 +3201,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('26',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('27',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
@@ -3246,8 +3331,12 @@ function showroom(t,title){
   lightDeck(t,size,tint)
   if(car.ufo)saucer(0,-size*.33+4*Math.cos(t*.003),size/95,0,t)
   else{
-    ctx.scale(size/(car.jet?123:110),size/(car.jet?123:110))
-    if(car.jet)roadster(t)
+    ctx.scale(size/(car.jet?123:106),size/(car.jet?123:106))
+    if(car.jet){
+     const hover=title&&!reduced.matches?2.15*(.5-.5*Math.cos(t*.002)):0
+     ctx.translate(0,-hover*16)
+     roadster(t,hover)
+    }
     else wagon(t)
   }
   ctx.restore()
