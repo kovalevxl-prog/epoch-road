@@ -547,7 +547,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>27 / EVOLUTION</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>28 / FIRE &amp; FLIGHT</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -589,7 +589,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 27</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 28</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1151,7 +1151,7 @@ function collect(c,held=false){
  while(c.cursor<c.drops.length&&c.drops[c.cursor].x<c.x-behind)skipCoin(c)
 }
 
-const start=()=>({...route(player),...newRun(capacity()),ticks:0,counted:false,jet:false,ufo:false,z:0,vz:0,cool:0,
+const start=()=>({draft:0,...route(player),...newRun(capacity()),ticks:0,counted:false,jet:false,ufo:false,z:0,vz:0,cool:0,
   ...(player.ufo?newShip():player.jet?newJet():{}),cycle:player.cycle,parts:{...player.parts},
   guard:player.ufo&&!!player.parts.shield,
   ...(player.jet?{capacity:100+15*player.parts.cell,fuel:100+15*player.parts.cell}:{})})
@@ -1373,6 +1373,68 @@ function enamel(y,h,...colors){
  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
  return g
 }
+// Render-only heat. Keep the fire in the boiler and clear of the coin sight.
+function firebox(seconds,heat){
+ const t=reduced.matches?0:seconds
+ ctx.save();ctx.translate(-15,-37)
+ const glow=ctx.createRadialGradient(0,0,1,0,0,15+heat*10)
+ glow.addColorStop(0,'#ffce6e');glow.addColorStop(.38,heat>.5?'#ff4b0099':'#ff462555');glow.addColorStop(1,'#ff490000')
+ dot(0,0,15+heat*10,glow)
+ box(-10,-8,20,16,'#170f21',4)
+ box(-9,-7,18,14,enamel(-7,14,'#ffe6a1','#aa4928','#ffb53d'),3)
+ box(-8,-6,16,12,enamel(-6,12,'#500514','#ed3007','#ffac17'),2)
+ ctx.shadowColor='#ff5500';ctx.shadowBlur=4+heat*6
+ for(let j=-2;j<=2;j++){
+  const x=j*2.65,y=1-heat*2.3-2.3*Math.sin(t*10+j*2.1)**2
+  poly('#ff9713',x-2,5,x-1,y+1,x+Math.sin(t*6+j),y-1,x+2,5)
+  poly('#fff8a2',x-1.8,5,x,y+1,x+1.6,5)
+ }
+ ctx.shadowBlur=0
+ for(const x of [-5,0,5])box(x-.7,-6,1.4,12,'#42121a')
+ box(-8,4,16,1,'#ffd466')
+ ctx.restore()
+}
+function embers(seconds,heat,speed){
+ ctx.save();ctx.lineCap='round'
+ for(let j=0;j<22;j++){
+  const p=(seconds*(1.44+(j%5)*.13)+j*.618)%1
+  const high=j%3===0
+  const x=high?26-p*(35+speed*4):-65-p*(32+speed*5)
+  const y=high?-77-p*(20+j%7*4)+17*p*p:-30-p*(12+j%8*4)+p*p*(8+j%5*8)
+  ctx.globalAlpha=heat*(1-p*p)
+  ctx.strokeStyle=j%2?'#ff841d':'#ffda56';ctx.lineWidth=1.7
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+3+speed*.29,y+(high?1:0));ctx.stroke()
+  dot(x,y,1.12,'#fff5ab')
+ }
+ ctx.restore()
+}
+// Smooth lift and retraction share the same height curve, even at low FPS.
+function wingTravel(altitude){
+ const f=Math.max(0,Math.min(1,altitude/2))
+ return f*f*(3-2*f)
+}
+function rearWing(f,body){
+ ctx.save();ctx.translate(-47,-27);ctx.scale(f,f)
+ poly('#091326',-5,2,-15,-17,-9,-17,2,1)
+ poly('#62dff9',-4,0,-13,-16,-11,-16,0,0)
+ poly('#10142a',-26,-21,10,-16,7,-11,-25,-14)
+ poly(body,-25,-20,8,-16,5,-14,-22,-16)
+ poly('#1c2f45',-26,-25,-19,-24,-15,-11,-24,-13)
+ ctx.shadowBlur=4;ctx.shadowColor='#ff2966'
+ poly('#ff497e',-26,-25,-24,-25,-22,-14,-24,-14)
+ ctx.restore()
+}
+function stabilizer(f,body,shadow){
+ ctx.save();ctx.translate(9,-17);ctx.scale(f,f)
+ poly('#090f24',6,-5,-9,-5,-28,7,-26,12,5,3)
+ poly(shadow,3,-3,-10,-3,-25,9,3,2)
+ poly(body,5,-4,-10,-4,-25,6,-6,1)
+ ctx.shadowColor='#1cdcff';ctx.shadowBlur=5
+ poly('#72ffff',4,1,-26,9,-26,7,-8,2)
+ ctx.shadowBlur=0;dot(1,-1,2,'#17243a');dot(1,-1,1,'#87ffff')
+ ctx.restore()
+}
+
 function wagon(t){
  const style=colors(0),ink='#0c1028',red=style?.[2]||'#df3025',trim=style?.[3]||'#ffbd49'
  const brassTone=enamel(-50,25,'#ffdc80','#fff5b7','#d67a18','#ffcb5e','#954418')
@@ -1394,6 +1456,8 @@ function wagon(t){
   dot(x,y,2.7+p*13,'#fffbe2');dot(x+5*p,y-6*p,2+p*7,'#fffef9')
  }
  ctx.globalAlpha=1
+ const heat=moving?car.draft:0
+ if(heat>0&&!reduced.matches)embers(car.ticks/120,heat,car.v)
  // Cab and rear platform.
  box(-66,-25,115,12,ink,2)
  box(-67,-53,2,30,ink);box(-66,-53,1,30,trim)
@@ -1409,7 +1473,7 @@ function wagon(t){
  box(-60,-39,36,2,trim)
  box(-54,-36,25,10,trim,1);box(-53,-35,23,8,ink,1)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 7px Arial'
- ctx.fillStyle='#ffe39b';ctx.fillText('27',-41,-30.5)
+ ctx.fillStyle='#ffe39b';ctx.fillText('28',-41,-30.5)
  poly(ink,-74,-62,-67,-66,-22,-66,-18,-58,-67,-58)
  poly(red,-72,-62,-65,-65,-23,-65,-20,-61)
  box(-71,-62,51,1.6,trim)
@@ -1427,6 +1491,7 @@ function wagon(t){
   box(x,-48,4,24,ink,1);box(x+.5,-48,2.6,23,brassTone,1)
  }
  pipe([-24,-31,29,-31,36,-24],2.5,ink);pipe([-24,-31,29,-31,36,-24],1,trim)
+ firebox(moving?car.ticks/120:t/1000,heat)
  box(39,-45,5,19,brassTone,2);oval(44,-35,3,8,ink)
  // Funnel mouth at (26,-76), shared with the steam cannon.
  box(20,-63,12,17,ink);box(22,-62,3,15,'#47677b')
@@ -1482,6 +1547,8 @@ function roadster(t,altitude=car.z||0){
   poly('#233448',x-2,-10,x+2,-10,x+3,-5,x-3,-5)
   box(x-2.5,-6,5,1.6,lift?'#e9ffff':'#8798aa')
  }
+ const spread=wingTravel(altitude)
+ if(spread>0)rearWing(spread,body)
  // Monocoque, long glass canopy and short front overhang.
  ctx.beginPath();ctx.moveTo(-62,-20);ctx.lineTo(-56,-28)
  ctx.bezierCurveTo(-38,-29,-26,-35,0,-35)
@@ -1508,6 +1575,7 @@ function roadster(t,altitude=car.z||0){
  ctx.shadowColor='#afffff'
  poly('#f9ffff',49,-21,61,-16,62,-14,53,-18)
  ctx.shadowBlur=0
+ if(spread>0)stabilizer(spread,body,shadow)
  for(const x of [-32,41]){
   ctx.save();ctx.translate(x,-11)
   dot(0,-.6,12.4,ink);dot(0,0,11.3,'#151b25');dot(0,0,9.8,'#bacdd8');dot(0,0,9.1,'#131d2b')
@@ -2800,8 +2868,12 @@ function frame(t){
   const wasLocked=car.locked,wasBeaming=car.activeBeam
   const oldCaps=car.capIndex,beforeBonus=car.bonus,collisionSpeed=car.v,hits=car.hits,previous=car.status,oldGate=car.next,oldZ=car.z
   while(acc>=dt){
-    const active=car.status==='running'
+    const active=car.status==='running',oldSpeed=car.v
     ;(car.ufo?glide:car.jet?fly:update)(car,inputs.gas.size,inputs.brake.size,dt)
+    if(!car.jet&&!car.ufo){
+     const accelerating=inputs.gas.size&&!inputs.brake.size&&car.v>oldSpeed
+     car.draft=Math.max(0,Math.min(1,car.draft+dt*(accelerating?6:-3)))
+    }
     if(active||car.status==='running'){car.ticks++;collect(car,beamKeys.size>0)}
     acc-=dt
   }
@@ -3201,7 +3273,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('27',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('28',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
