@@ -676,7 +676,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35.4 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.5 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -710,7 +710,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35.4 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.5 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -765,7 +765,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.4</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.5</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -788,7 +788,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </main>
 <header><section><strong>EPOCH ROAD</strong><small>01 / STEAM</small></section><output>0 м</output><button id="reset" aria-label="Сначала">↻</button></header>
 
-<div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Бонус за заезд"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div></div>
+<div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Время заезда"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div></div>
 
 <button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
@@ -805,7 +805,16 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <dialog id="confirm" hidden><small>ГАРАЖ · УСТАНОВКА</small><h2 id="askName"></h2><p id="askEffect"></p><p id="remain"></p><div><button id="cancel">Отмена</button><button id="yes">Купить</button></div></dialog>
 <footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
 <button id="skip" hidden>Пропустить →</button><script type="module">
-const {magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
+function refuel(c,amount){
+ if(c.status!=='running')return 0
+ const added=Math.min(amount,Math.max(0,c.capacity-c.fuel))
+ c.fuel+=added
+ c.refilled+=added
+ return added
+}
+const units=n=>String(Math.round(n*10)/10).replace('.',',')
+const refillText=n=>n<.05?'Полный бак':'+'+units(n)
+const {timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
 const height = x => 2.7*Math.sin(x/10-1.5)+1.1*Math.sin(x/4.5)+0.32*Math.cos(x/2.2)
 // Both tracks meet with the same height and tangent.
 function rail(x,fork,upper=fork?.upper){
@@ -826,7 +835,7 @@ const routeLength=c=>c.jet?1300:c.ufo?1150:665
 const finish=665, hazards=[70,155,240], safeSpeed=28/3.6
 const burn=1.16, largeTank=140
 function newRun(capacity=100){
-  return {rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
+  return {rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,centers:0,score:null,refilled:0,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
 }
 function update(car,gas,brake,dt){
   if(car.status==='ready' && gas && !brake)car.status='running'
@@ -956,6 +965,30 @@ function goalMet(c){
  if(c.cycle>=5)return c.ufo?c.transits>=2:c.jet?c.charges>=2:c.cargo&&c.x>=c.fork.end
  return c.ufo?c.delivered:c.jet?c.landed:c.warned>=2
 }
+// Scores compare the same era and difficulty tier. Layout jitter and garage upgrades are part of the race.
+const timeLimits=run=>run.jet?(run.cycle===1?[95,84,77]:[81,71,64]):[90,76,67]
+function scoreFinish(player,run){
+ const i=3*(Math.min(6,run.cycle)-1)+(run.ufo?2:run.jet?1:0)
+ const table=player.paces??=Array(18).fill(null)
+ const prev=table[i],best=prev?.ticks||0
+ const limits=timeLimits(run)
+ const ratio=(run.centers||0)/Math.max(1,run.next)
+ const medal=run.ufo?1+Number(!run.hits&&ratio>=.5)+Number(!run.hits&&ratio>=.75&&(!run.pairs.length||run.transits>=2)):
+  limits.filter(s=>run.ticks<=120*s).length
+ const paid=prev?.medal||0,prices=[0,30,60,100]
+ const podium=Math.max(0,prices[medal]-prices[paid])
+ const record=best>run.ticks
+ const improvement=record?100*(best-run.ticks)/best:0
+ // A deliberately slow qualifying lap cannot inflate the improvement payment.
+ const reference=Math.min(best,limits[0]*120)
+ const extra=run.ufo||!record?0:Math.min(80,10*Math.max(0,Math.floor((reference-run.ticks)*100/reference)))
+ table[i]={ticks:best?Math.min(best,run.ticks):run.ticks,medal:Math.max(paid,medal)}
+ const display=t=>(t/120).toFixed(2).replace('.',',')+' с'
+ const medalText=['Без медали','Бронза','Серебро','Золото'][medal]+(podium?' +'+podium:'')
+ const change=!best?'Первый финиш':record?'Рекорд · быстрее на '+(improvement<.1?'<0,1':units(improvement))+'%'+(extra?' · +'+extra:''):'Лучшее '+display(best)
+ run.score={medalText,change,extra,podium,summary:display(run.ticks)+' · '+medalText,accuracy:'По центру '+(run.centers||0)+'/'+run.next+(run.pairs?.length?' · Порталы '+run.transits+'/'+run.pairs.length:'')}
+ return podium+extra
+}
 function settle(player,run){
   if(run.paid || !['empty','won','crash'].includes(run.status))return 0
   run.paid=true
@@ -975,7 +1008,9 @@ function settle(player,run){
     player.goals|=bit
     run.goalGold=50
   }
-  const reward=run.goalGold+roadPay(run)+(run.bonus||0)+(run.capGold||0)
+  run.score=null
+  const prize=run.status==='won'?scoreFinish(player,run):0
+  const reward=run.goalGold+roadPay(run)+prize
   player.coins+=reward
   return reward
 }
@@ -1013,7 +1048,7 @@ function magnet(c){
  c.radius=24+3*c.parts.coil-(17-4*c.parts.force)*offPeak
  c.pulseEnd=c.ticks+24*c.parts.pulse
  c.pulled=[]
- c.pulseGold=0
+ c.pulseCount=0
  attract(c)
  return true
 }
@@ -1024,19 +1059,19 @@ function skipCoin(c){
  c.drops[c.cursor++].missed=true
  while(c.drops[c.cursor]?.taken)c.cursor++
 }
-function award(c,d,base=5){
+function award(c,d,direct=false){
  if(d.taken||d.missed)return
  if(!c.jet)while(c.drops[c.cursor]!==d)skipCoin(c)
  d.taken=true
  while(c.drops[c.cursor]?.taken)c.cursor++
  c.chain++
  c.longest=Math.max(c.longest,c.chain)
- // All base values are multiples of five. Keep the wallet integral.
- c.gain=base+base/5*Math.min(5,c.chain-1)
- c.comboGold+=c.gain-base
- c.bonus+=c.gain
+ c.bonus++
+ const volume=(c.jet||c.ufo) ? .3 : direct ? 1.2 : 1
+ const added=refuel(c,volume*(1+.2*Math.min(5,c.chain-1)))
+ c.lastFuel=added+(c.ticks===c.lastPickup?c.lastFuel:0)
  c.lastPickup=c.ticks
- d.amount=c.gain
+ d.amount=added
  if(c.chain===6)c.maxAt=c.ticks
 }
 
@@ -1050,7 +1085,7 @@ function attract(c){
   if(c.shot)c.doubleHit=true
   d.caughtAt=c.ticks
   c.pulled.push(d)
-  c.pulseGold+=c.gain
+  c.pulseCount++
   c.magnetPickup=c.ticks
  }
 }
@@ -1144,6 +1179,7 @@ function glide(c,up,down,dt){
     c.hits++
   }
   if(gate && gate===rings[c.next] && c.x>gate.x+2.5){
+    if(Math.abs(c.z-gate.z)<=.8)c.centers++
     c.next++;c.streak++
     if(c.passenger===c.next){c.delivered=true;c.passenger=0}
   }
@@ -1158,7 +1194,7 @@ function rewind(player,c){
   return true
 }
 
-return {magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
+return {timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
 const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d')
 function readLocal(key,fallback){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -1278,6 +1314,10 @@ function load(){
 function normalizeGame(data){
  const p=profile(data)
  p.schema=35
+ if(Array.isArray(data?.paces))p.paces=Array.from({length:18},(_,i)=>{
+  const v=data.paces[i]
+  return Number.isSafeInteger(v?.ticks)&&v.ticks>0&&Number.isInteger(v.medal)&&v.medal>=0&&v.medal<=3?{ticks:v.ticks,medal:v.medal}:null
+ })
  const replay=data?.replay
  if(typeof replay?.key==='string'&&replay.key.length<150&&Number.isInteger(replay.ticks)&&
     replay.ticks>=6600&&replay.ticks<=21600&&Array.isArray(replay.points)&&
@@ -1320,7 +1360,7 @@ function cropCircles(c,dt){
   if(f.p>=1){
    if(f.tourist)c.passenger=c.next+1
    else if(!f.drawing)c.cows++
-   f.done=true;f.at=c.ticks;c.bonus+=10}
+   f.done=true;f.at=c.ticks;c.bonus++}
  }
 }
 function tractor(c,held,dt){
@@ -1367,7 +1407,7 @@ function tractor(c,held,dt){
 function airRoute(c){
  const points=c.jet?[gates[0],gates[Math.floor(gates.length/2)],gates.at(-1)]:[rings[0],rings[Math.floor((rings.length-1)/2)],rings.at(-1)]
  return points.map((point,i)=>{
-  const cap={gold:[5,10,20][i],tint:['#ff9b59','#d5edff','#ffdb4c'][i],charge:0}
+  const cap={fuel:[1,2,4][i],tint:['#ff9b59','#d5edff','#ffdb4c'][i],charge:0}
   if(c.jet){
    const peak=(10.84+.72*c.parts.nozzle)**2/16
    return {...cap,x:point,z:peak+1,margin:[.64,.40,.25][i]}
@@ -1390,7 +1430,7 @@ function airContact(c){
   cap.broken=cap.charge>=cap.need
   if(!cap.broken&&dx>=-halfWidth(c,reach))return
  }
- if(cap.broken){c.capGold+=cap.gold;if(c.jet){c.shot=true;if(c.grab)c.doubleHit=true}}
+ if(cap.broken){cap.added=refuel(c,cap.fuel);c.brokenCaps++;if(c.jet){c.shot=true;if(c.grab)c.doubleHit=true}}
  c.capAt=c.ticks
  c.capIndex++
 }
@@ -1401,9 +1441,9 @@ function armorRoute(c,pick){
  if(c.jet||c.ufo)return airRoute(c)
  const [a,b,,,d]=hazards
  return [
-  {x:a-pick(21,23),speed:20,gold:5,name:'Бронза',tint:'#ff9b59'},
-  {x:b+21,speed:38,gold:10,name:'Серебро',tint:'#d5edff'},
-  {x:d+22,speed:44,gold:20,name:'Золото',tint:'#ffdb4c'}
+  {x:a-pick(21,23),speed:20,fuel:1,name:'Бронза',tint:'#ff9b59'},
+  {x:b+21,speed:38,fuel:2,name:'Серебро',tint:'#d5edff'},
+  {x:d+22,speed:44,fuel:4,name:'Золото',tint:'#ffdb4c'}
  ]
 }
 function strike(c){
@@ -1411,7 +1451,7 @@ function strike(c){
  if(!cap||c.x<cap.x)return
  cap.hitSpeed=c.v*3.6
  cap.broken=cap.hitSpeed>=cap.speed
- if(cap.broken)c.capGold+=cap.gold
+ if(cap.broken){cap.added=refuel(c,cap.fuel);c.brokenCaps++}
  if(cap.broken&&c.capIndex>0&&c.usedRush===c.next)c.rushHit=true
  c.capIndex++
  c.capAt=c.ticks
@@ -1509,7 +1549,7 @@ function route(c,random=Math.random){
  routeSeed,raceKey,rival,trace:[0,0],scanners,hiddenScans:0,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
  fork,zones,pairs,cargo:false,charges:0,chargeTick:-1000,regenerating:false,transits:0,warpTick:-1000,streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
  crossings:!c.jet&&!c.ufo&&c.cycle>=4?[hazards[0]+59,hazards[5]+67].map(x=>({x,clear:false})):[],
- artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({tourist:c.cycle>=4&&(i===2||i===8||i===12),drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})).filter((_,i)=>!pairs.some(pair=>pair.i===i)&&!scanners.some(a=>a.i===i)):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.filter(d=>!fork||d.x<454||d.x>507).filter(d=>c.jet||c.ufo||c.cycle<4||[hazards[0]+59,hazards[5]+67].every(x=>d.x<x-36||d.x>x+9)).sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
+ artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({tourist:c.cycle>=4&&(i===2||i===8||i===12),drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})).filter((_,i)=>!pairs.some(pair=>pair.i===i)&&!scanners.some(a=>a.i===i)):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,brokenCaps:0,drops:coins.filter(d=>!fork||d.x<454||d.x>507).filter(d=>c.jet||c.ufo||c.cycle<4||[hazards[0]+59,hazards[5]+67].every(x=>d.x<x-36||d.x>x+9)).sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,brokenAt:-1000,maxAt:-1000,pulseCount:0,fired:-1000,clipped:false,lastFuel:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
 const chimney=1.3
@@ -1544,7 +1584,7 @@ function steamCollect(c){
  // Wait until the core has passed before resolving a glancing hit.
  if(direct||(c.clipped&&(gap< -core||age>=jetTicks))){
   c.direct=direct
-  award(c,c.drops[c.cursor],direct?10:5)
+  award(c,c.drops[c.cursor],direct)
   c.clipped=false
  }else if(gap< -radius)skipCoin(c)
 }
@@ -2152,6 +2192,7 @@ function report(s,finishNow=false){
  el('recapTitle').textContent=s.done?'Разлом открыт!':'Круг в пути'
  el('lapRoute').textContent=s.done?'3 эпохи · '+(s.course?s.course+' м':'смена трасс'):'Эпох пройдено: '+(player.orbit?2:player.unlocked?1:0)+' из 3'
  if(s.done&&s.id<=5)el('lapRoute').textContent='Дальше · '+lessons[s.id].map(l=>l[0]).join(' / ')
+ if(finishNow&&car.ufo&&car.score)el('lapRoute').textContent=el('lapRoute').textContent+' · UFO '+car.score.summary+' · '+car.score.accuracy
  el('lapDust').innerHTML=finishNow?Array.from({length:38},(_,i)=>'<i style="left:'+((i*37)%100)+'%;top:'+((i*13)%56)+'%;--fall:'+(30+i*9%95)+'px;animation-delay:'+(i%11*.05)+'s;background:'+['#f9ca70','#8bfadd','#fa96be'][i%3]+'"></i>').join(''):''
  el('medalStars').setAttribute('aria-label',s.done?stars+' из 3 звёзд':'Оценка после финиша')
  Array.from(el('medalStars').querySelectorAll('b')).forEach((node,i)=>node.classList.toggle('lit',i<stars))
@@ -2283,7 +2324,7 @@ el('recordExit').onclick=()=>board.close()
 const eras=[...menu.querySelectorAll('nav button')]
 const lessons=[
  [['Детонаторы','Снизь скорость до 28 км/ч или ниже.'],['Прыжок','Держи газ и нажми BOOST на зелёный сигнал.'],['Полёт','Меняй высоту и пролетай в просвет ворот.']],
- [['Паровая пушка','Нажми ПАР, когда монета окажется над трубой.'],['Электромагнит','На вершине прыжка нажми МАГНИТ для дальних монет.'],['Захват коров','Держи ЛУЧ над коровой. Отпусти для охлаждения.']],
+ [['Паровая пушка','Нажми ПАР, когда уголь окажется над трубой.'],['Электромагнит','На вершине прыжка нажми МАГНИТ для дальних баллонов нитро.'],['Захват коров','Держи ЛУЧ над коровой. Отпусти для охлаждения.']],
  [['Паровой рывок','Тормози перед детонатором. Проедь на скорости ≤ 28 км/ч, держи газ и зажми РЫВОК до вспышки.'],['Бронекапсулы','Пробей капсулу кузовом в верхней точке прыжка.'],['Лазерные рисунки','Удерживай ЛУЧ над контуром до завершения рисунка.']]
 ]
 lessons[0][1]=['Радары','Перед радаром тормози до 50 км/ч. Затем снова газ.']
@@ -2300,9 +2341,9 @@ lessons.push([
  ['Гонка с тенью','Опереди тень на финише. Соперник выбирается в настройках игроков.'],
  ['Маскировка','Заранее отпусти ЛУЧ. Оставайся в синей полосе до выхода из сканера.']
 ])
-const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
+const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 куска угля паром','2 дальних баллона магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35.4 / MEMORIES   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.5 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -2319,8 +2360,8 @@ function evolutionCue(){
  const bit=1<<(3*stage+era)
  if(player.skills&bit)return
  const complete=stage>=3?goalMet(car):stage===0?car.next>car.hits:stage===1?
-   (car.jet?car.pulseGold>0:car.ufo?car.fields.some(f=>f.done):car.bonus>0):
-   (car.jet?car.capGold>0:car.ufo?car.fields.some(f=>f.drawing&&f.done):car.rushHit)
+   (car.jet?car.pulseCount>0:car.ufo?car.fields.some(f=>f.done):car.bonus>0):
+   (car.jet?car.brokenCaps>0:car.ufo?car.fields.some(f=>f.drawing&&f.done):car.rushHit)
  const msg=el('signal')
  if(complete){
   player.skills|=bit;save()
@@ -2336,7 +2377,7 @@ function evolutionCue(){
  }
  if(!era){
   const gap=hazards[car.next]-car.x
-  if(stage===1&&targetGap(car)<17&&targetGap(car)>6)cue('gas','Держи газ · жди стрелок у монеты')
+  if(stage===1&&targetGap(car)<17&&targetGap(car)>6)cue('gas','Держи газ · жди стрелок возле угля')
   if(stage===2&&gap<=18&&car.v>safeSpeed)cue('brake','Тормози до 28 км/ч · заряди котёл')
  }else if(era===1){
   if(stage===1&&car.z>0&&!car.spent&&car.vz>3.6)cue('gas','На вершине нажми МАГНИТ')
@@ -2356,9 +2397,9 @@ function showMenu(){
   peek=-1;climateLabel()
   el('play').textContent=player.seen?'Продолжить ▶':'Играть ▶'
   el('rule').textContent=!keyboardHints?
-    ['Детонатор — не выше 28 км/ч. Остановка не нужна.','Газ → BOOST на зелёный → магнит на вершине прыжка.','Лети в ворота. Держи ЛУЧ над монетами, затем отпусти.'][current]:
-    ['Газ →, тормоз ←, пар — пробел. Детонатор ≤ 28 км/ч.','Газ →. Пробел для прыжка, ещё раз для магнита.','Высота ↑ ↓. Держи пробел над монетами и отпускай для охлаждения.'][current]
-  if(car.capsules.length)el('rule').textContent=car.jet?'Пробей капсулу на вершине прыжка. Магнит собирает монеты.':car.ufo?'Держи луч на капсуле до заполнения кольца. Отпусти для охлаждения.':'Тормози до 28 км/ч. За детонатором зажми РЫВОК на подъёме.'
+    ['Детонатор — не выше 28 км/ч. Остановка не нужна.','Газ → BOOST на зелёный → магнит на вершине прыжка.','Лети в ворота. Держи ЛУЧ над плазмой, затем отпусти.'][current]:
+    ['Газ →, тормоз ←, пар — пробел. Детонатор ≤ 28 км/ч.','Газ →. Пробел для прыжка, ещё раз для магнита.','Высота ↑ ↓. Держи пробел над плазмой и отпускай для охлаждения.'][current]
+  if(car.capsules.length)el('rule').textContent=car.jet?'Пробей капсулу на вершине прыжка. Магнит собирает нитро.':car.ufo?'Держи луч на капсуле до заполнения кольца. Отпусти для охлаждения.':'Тормози до 28 км/ч. За детонатором зажми РЫВОК на подъёме.'
 
   const tier=Math.min(6,player.cycle)-1,index=tier*3+current
   el('rule').textContent=car.jet&&tier===5&&!car.rival?'Тени нет. Для гонки выбери учебную тень в настройках игроков.':lessons[tier][current][1]+((player.goals&(1<<index))?'':' · +50 за цель')
@@ -2656,7 +2697,7 @@ function lesson(jetKey){
  if(msg.textContent)return hint('')
  if(car.capsules.length&&car.x<14)return hint('gas','Капсулы · разгоняйся до числа на броне')
  if(car.x<14&&car.cycle===1)return hint('gas','Держи газ · перед детонатором ≤ 28 км/ч')
- if(car.x<14)return hint('gas','6 монет подряд → комбо ×2')
+ if(car.x<14)return hint('gas','6 подряд → топливо ×2')
  if(!inputs.gas.size&&car.v<2)return hint('gas','Нажми газ, чтобы продолжить')
  hint('')
 }
@@ -2723,16 +2764,16 @@ function openGarage(ended){
   el('income').hidden=!ended
   el('earnedNow').hidden=true
   result.querySelector('h2').textContent=!ended?'STEAM':car.status==='won'?'Финиш!':'Уголь закончился'
-  el('details').textContent=ended?Math.floor(car.x)+' из '+routeLength(car)+' м · Ударов: '+car.hits:car.capsules.length?'Капсулы от 20, 38 и 44 км/ч дают 5, 10 и 20 золотых. Серия монет сохраняется.':'ПАР даёт 5, точный выстрел — 10. Комбо удваивает золото.'
+  el('details').textContent=ended?Math.floor(car.x)+' из '+routeLength(car)+' м · Ударов: '+car.hits:car.capsules.length?'Капсулы от 20, 38 и 44 км/ч дают 1, 2 и 4 угля.':'ПАР даёт уголь. Комбо удваивает дозаправку.'
   if(car.jet){
-    result.querySelector('h2').textContent=({crash:'Удар о барьер',won:'Финиш! RIFT GT',empty:'Заряд исчерпан'})[car.status] || 'RIFT GT'
+    result.querySelector('h2').textContent=({crash:'Удар о барьер',won:'Финиш! RIFT GT',empty:'Нитро закончилось'})[car.status] || 'RIFT GT'
     if(car.status!=='won')el('details').textContent=(ended?Math.floor(car.x)+' м · ':'')+'Держи газ. На зелёный жми BOOST, вверху — магнит.'
   }
   if(car.ufo){
-    result.querySelector('h2').textContent=({crash:'Столкновение',won:'Разлом открыт',empty:'Заряд исчерпан'})[car.status] || 'UFO'
-    el('details').textContent=car.status==='won'?routeLength(car)+' м · Круг '+player.cycle+' пройден. Улучшения и монеты сохранятся.':(ended?Math.floor(car.x)+' м · ':'')+'Держи ЛУЧ над монетами. После перегрева отпусти и дождись охлаждения.'
+    result.querySelector('h2').textContent=({crash:'Столкновение',won:'Разлом открыт',empty:'Плазма закончилась'})[car.status] || 'UFO'
+    el('details').textContent=car.status==='won'?routeLength(car)+' м · Круг '+player.cycle+' пройден. Улучшения и монеты сохранятся.':(ended?Math.floor(car.x)+' м · ':'')+'Держи ЛУЧ над плазмой. После перегрева отпусти и дождись охлаждения.'
   }
-  if(!ended&&car.capsules.length&&(car.jet||car.ufo))el('details').textContent=car.jet?'Пролети сквозь капсулу над барьером. Магнит нужен только для монет.':'Удерживай луч на капсуле до заполнения кольца. При разрыве луча захват начинается заново.'
+  if(!ended&&car.capsules.length&&(car.jet||car.ufo))el('details').textContent=car.jet?'Пролети сквозь капсулу над барьером. Магнит притягивает нитро.':'Удерживай луч на капсуле до заполнения кольца. При разрыве луча захват начинается заново.'
   if(car.cycle<=2&&(!ended||car.status!=='won'))el('details').textContent=lessons[car.cycle-1][car.ufo?2:car.jet?1:0][1]
   if(ended){
     const fresh=car.paid?[]:earnHonors(player,car)
@@ -2753,9 +2794,11 @@ function openGarage(ended){
     const coins=settle(player,car)
     bankRun(player,car,coins)
     rememberLap(player,player.lap)
-    el('breakdown').textContent='За путь '+roadPay(car)+' + золото '+(car.bonus-car.comboGold)+(car.goalGold?' · Цель +50':'')
-    el('chainReport').textContent='Комбо +'+car.comboGold+' · лучшая серия '+car.longest
-    el('capReport').textContent=car.capsules.length?'Капсулы '+car.capsules.filter(d=>d.broken).length+'/3 · +'+car.capGold:''
+    if(car.score&&!car.ufo)el('details').textContent+=' · Медали до '+timeLimits(car).join(' / ')+' с'
+    if(car.refilled>.05)el('details').textContent+=' · '+(car.jet?'Нитро':car.ufo?'Плазма':'Уголь')+' +'+units(car.refilled)
+    el('breakdown').textContent='Путь +'+roadPay(car)+(car.goalGold?' · Цель +50':'')
+    el('chainReport').textContent=car.score?.summary||'До финиша '+Math.ceil(routeLength(car)-car.x)+' м'
+    el('capReport').textContent=car.score?.change||'Финиш даёт 400 монет'
     el('reward').textContent='+'+coins+' мон.'
     if(coins)fx('coin')
     if(prefs.guide){
@@ -2872,9 +2915,9 @@ function jetHud(){
    b.textContent=car.spent?'ИМПУЛЬС':keyboardHints?'МАГНИТ · пробел':'МАГНИТ'
    if(car.spent){
     const n=car.pulled.length
-    note=n?'Магнит · +'+car.pulseGold+' золота':car.ticks<car.pulseEnd?'Магнит активен':'Вне радиуса'
+    note=n?'Магнит · нитро ×'+n:car.ticks<car.pulseEnd?'Магнит активен':'Вне радиуса'
     state=n?'gold':''
-   }else if(car.drops.every(d=>d.taken)&&car.bonus){note='Монеты собраны'}else if(peak){
+   }else if(car.drops.every(d=>d.taken)&&car.bonus){note='Нитро собрано'}else if(peak){
     note='МАГНИТ сейчас!'
     state='gold';key='boost'
    }else note=car.vz>0?'Магнит на вершине прыжка':'Магнит · нажми ещё раз'
@@ -2937,7 +2980,7 @@ function skyArmor(cx,scale,project){
    ctx.closePath();ctx.fillStyle='#191837';ctx.fill();ctx.stroke()
    ctx.shadowBlur=0;ctx.fillStyle='#fff7ca'
    ctx.font='900 '+Math.max(10,r*.83)+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
-   ctx.fillText(cap.gold,0,0)
+   ctx.fillText('+'+cap.fuel,0,0)
    if(car.ufo){
     ctx.lineWidth=3;ctx.strokeStyle='#12152f'
     ctx.beginPath();ctx.arc(0,0,r+4,0,Math.PI*2);ctx.stroke()
@@ -2959,7 +3002,7 @@ function skyArmor(cx,scale,project){
   const a=i*2.4,d=(1+i%4)*scale*f
   dot(x+d*Math.cos(a),y+d*Math.sin(a),2+i%3,i%2?last.tint:'#fff3ba')
  }
- const label=last.broken?'+'+last.gold:car.jet?'Мимо':'Срыв'
+ const label=last.broken?refillText(last.added):car.jet?'Мимо':'Срыв'
  ctx.textAlign='center';ctx.font='900 17px system-ui'
  ctx.strokeStyle='#1e1231';ctx.lineWidth=4;ctx.strokeText(label,x,y)
  ctx.fillStyle=last.broken?'#ffde60':'#ffb1ac';ctx.fillText(label,x,y)
@@ -2969,7 +3012,7 @@ function skyArmor(cx,scale,project){
 function armorHint(){
  const cap=car.capsules[car.capIndex],prev=car.capsules[car.capIndex-1]
  if(prev&&car.ticks-car.capAt<112){
-  return prev.broken?'Капсула разбита! +'+prev.gold:'Мало скорости · '+Math.floor(prev.hitSpeed)+' из '+prev.speed+' км/ч'
+  return prev.broken?'Капсула · '+refillText(prev.added):'Мало скорости · '+Math.floor(prev.hitSpeed)+' из '+prev.speed+' км/ч'
  }
  if(!cap||cap.x-car.x>27)return ''
  return cap.name+' · '+(car.v*3.6>=cap.speed?'✓ ':'Газ до ')+cap.speed+' км/ч · '+Math.ceil(cap.x-car.x)+' м'
@@ -2999,7 +3042,7 @@ function drawArmor(anchor,road,y){
    ctx.fillText(String(cap.speed),0,7)
    box(-18,-44,36,18,'#142437',6)
    ctx.fillStyle='#ffdf78';ctx.font='900 13px system-ui'
-   ctx.fillText('+'+cap.gold,0,-31)
+   drawResource(7,0,-10,-35);ctx.fillText('+'+cap.fuel,6,-31)
    ctx.restore()
   }
  }
@@ -3016,7 +3059,7 @@ function drawArmor(anchor,road,y){
     }
    }
    ctx.textAlign='center';ctx.font='900 18px system-ui'
-   const txt=prev.broken?'+'+prev.gold:'< '+prev.speed+' км/ч'
+   const txt=prev.broken?refillText(prev.added):'< '+prev.speed+' км/ч'
    const py=cy-2*m-(reduced.matches?0:24*f)
    ctx.strokeStyle='#1d1828';ctx.lineWidth=4;ctx.strokeText(txt,x,py)
    ctx.fillStyle=prev.broken?'#ffe97d':'#ffae95';ctx.fillText(txt,x,py)
@@ -3058,9 +3101,9 @@ function steamHud(){
  const tip=armorHint()
  if(tip){msg.textContent=tip;return false}
  if(car.ticks-car.lastPickup<84){
-  msg.textContent=(car.direct?'В яблочко! +':'Попадание! +')+car.gain
- }else if(age>=jetTicks&&age<Math.min(reloadTicks,jetTicks+65)&&car.lastPickup<car.fired)msg.textContent='Мимо · жми ПАР под монетой'
- else if(ready&&gap<Math.max(5,vx*1.35))msg.textContent='Монета впереди · готовь пар'
+  msg.textContent=(car.direct?'В яблочко! ':'Уголь ')+refillText(car.lastFuel)
+ }else if(age>=jetTicks&&age<Math.min(reloadTicks,jetTicks+65)&&car.lastPickup<car.fired)msg.textContent='Мимо · жми ПАР под углём'
+ else if(ready&&gap<Math.max(5,vx*1.35))msg.textContent='Уголь впереди · готовь пар'
  return false
 }
 // Layered, wind-sheared vapor. Spread increases with age, then fades.
@@ -3251,7 +3294,7 @@ function comboHud(){
 }
 function indicators(){
   comboHud()
-  el('gold').textContent='● +'+(car.bonus+car.capGold)
+  el('gold').textContent=(car.ticks/120).toFixed(1).replace('.',',')+' с'
   document.body.classList.toggle('jet',car.jet || car.ufo)
   document.body.classList.toggle('ship',car.ufo)
   el('gas').textContent=car.ufo?'ВВЕРХ ▲':'ГАЗ  ▶'
@@ -3263,7 +3306,7 @@ function indicators(){
    const ix=(Math.min(6,car.cycle)-1)*3+(car.ufo?2:car.jet?1:0)
    el('signal').dataset.goal=(player.goals&(1<<ix)?'✓ ':'+50 · ')+goals[ix]
   }
-  el('fuel').textContent=(car.jet||car.ufo?'ЗАРЯД  ':'УГОЛЬ  ')+Math.ceil(car.fuel)+' / '+car.capacity
+  el('fuel').textContent=(car.jet?'НИТРО  ':car.ufo?'ПЛАЗМА  ':'УГОЛЬ  ')+Math.ceil(car.fuel)+' / '+car.capacity
   el('panel').classList.toggle('low',car.fuel<20)
   el('coal').style.width=100*car.fuel/car.capacity+'%'
   el('coal').style.background=car.fuel<20?'#ff6941':car.jet?'#56ffff':brass
@@ -3297,7 +3340,7 @@ function indicators(){
    const field=car.fields.find(f=>!f.done&&f.x-car.x<16&&f.x-car.x> -4)
    if(field){
     const delta=field.z+4.5-car.z
-    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними UFO':'▼ Опусти UFO'):field.drawing?((player.album&(1<<patterns.indexOf(artFor(field))))?'✓ ':'Новый · ')+field.art.name+' · ЛУЧ +10':'Держи ЛУЧ · подними корову +10'
+    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними UFO':'▼ Опусти UFO'):field.drawing?((player.album&(1<<patterns.indexOf(artFor(field))))?'✓ ':'Новый · ')+field.art.name+' · ЛУЧ':'Держи ЛУЧ · подними корову'
     mark(Math.abs(delta)>1?delta>0?'gas':'brake':'boost')
    }
   }
@@ -3454,6 +3497,32 @@ function drawSight(r){
 }
 const gtMeter=c=>Math.min(h/24,w/(30+13*(reduced.matches?1:c.zoom)))
 const coinSize=scale=>Math.min(14,Math.max(7,scale*.47))
+function drawResource(r,phase,x=0,y=0){
+ ctx.save();ctx.translate(x,y);ctx.scale(r/10,r/10)
+ ctx.shadowColor=car.jet?'#00caff':car.ufo?'#fa48ff':'#ff7015'
+ ctx.shadowBlur=7
+ if(car.jet){
+  ctx.rotate(.32)
+  box(-4,-12,8,4,'#daffff',1)
+  box(-7,-9,14,20,'#d4ffff',4);ctx.shadowBlur=0
+  box(-5.5,-7.5,11,17,'#084199',3)
+  box(-4,-7,3,15,'#00a1ff',1)
+  poly('#fbffb7',0,-6,4,-6,1,-1,4,-1,-2,7,-1,2,-4,2)
+ }else if(car.ufo){
+  dot(0,0,10,'#ffc9ff');ctx.shadowBlur=0
+  dot(0,0,8.7,'#5213ac');dot(0,0,6,'#e325fa')
+  ctx.rotate(phase);oval(0,0,11,2.2,'#ffbcff',-.45)
+  dot(0,0,4,'#fff');dot(0,-7,1.4,'#fff')
+ }else{
+  poly('#ffce64',-11,3,-8,-6,1,-11,9,-6,11,4,5,10,-6,9)
+  ctx.shadowBlur=0
+  poly('#221733',-9,3,-7,-5,1,-9,8,-5,9,3,4,8,-5,7)
+  poly('#685271',-7,-5,1,-9,6,-6,-2,-2)
+  poly('#ff5b19',-9,3,-3,2,2,-5,1,0,7,4,0,2,-4,7,-3,4)
+  dot(-1,2,1.6,'#fff49c')
+ }
+ ctx.restore()
+}
 function drawCoins(t,anchor,scale,project){
  const r=coinSize(scale)
  ctx.save()
@@ -3470,19 +3539,14 @@ function drawCoins(t,anchor,scale,project){
    if(!training&&!coin.lesson){coin.lesson=true;player.aimLessons++;save()}
    drawSight(r)
   }
-  ctx.scale(.68+.32*Math.cos(phase),1)
-  ctx.shadowColor='#ffb10d';ctx.shadowBlur=7
-  dot(0,0,r+1.8,'#592615');ctx.shadowBlur=0
-  dot(0,0,r,'#ffe878');dot(0,0,r*.76,'#da7907');dot(0,1,r*.59,'#ffad09')
-  poly('#fffaac',0,-r*.64,r*.32,0,0,r*.58,-r*.32,0)
-  dot(-r*.42,-r*.56,r*.14,'#fff')
+  drawResource(r*1.18,phase)
   ctx.restore()
  }
  const f=(car.ticks-car.lastPickup)/68
  if(f>=0&&f<1){
   const y=project(anchor,car.jet||car.ufo?car.z:5.9)-r*2.6-(reduced.matches?0:f*24)
   ctx.globalAlpha=1-f*f;ctx.font='900 17px system-ui';ctx.textAlign='center'
-  const gain='+'+(car.jet&&car.magnetPickup===car.lastPickup?car.pulseGold:car.gain)
+  const gain=refillText(car.lastFuel)
   ctx.strokeStyle='#542909';ctx.lineWidth=3;ctx.strokeText(gain,anchor,y);ctx.fillStyle='#ffe986';ctx.fillText(gain,anchor,y)
  }
  ctx.restore()
@@ -3720,8 +3784,8 @@ function draw(t){
    if(x>w+4*m||x< -5*m||f.clear&&age>=1)continue
    ctx.save();ctx.translate(x,road(x));ctx.scale(m,m)
    if(f.clear){ctx.globalAlpha=1-age;ctx.translate(age*3,-Math.sin(age*Math.PI)*1.4)}
-   ctx.translate(0,-1.35);ctx.scale(1.3,1.3)
-   drawCow();ctx.restore()
+   ctx.translate(0,-1.12);ctx.scale(1.3,1.3)
+   drawCow(0,f.clear?age:0);ctx.restore()
   }
   if(car.capsules.length){
     if(car.jet)skyArmor(anchor,m,z=>y-z*m)
@@ -3783,9 +3847,9 @@ let last=performance.now(),acc=0
 const dt=1/120
 const school=el('school')
 const drills=[
- ['STEAM','Сбей монету, пробей броню и накопи пар торможением. За детонатором держи газ и зажми РЫВОК до вспышки.'],
- ['RIFT GT','Собери монеты касанием. Для дальних включи магнит. Пробей капсулу кузовом над барьером.'],
- ['UFO','Пройди ворота, собери монеты и капсулу лучом. Подними корову и обведи рисунок лазером.']
+ ['STEAM','Сбей уголь, пробей броню и накопи пар торможением. За детонатором держи газ и зажми РЫВОК до вспышки.'],
+ ['RIFT GT','Коснись баллона для дозаправки. Дальние притяни магнитом. Пробей капсулу кузовом над барьером.'],
+ ['UFO','Пройди ворота, собери плазму и капсулу лучом. Подними корову и обведи рисунок лазером.']
 ]
 function schoolPage(title,note,items){
  release();motor(false);mark('')
@@ -3877,9 +3941,9 @@ function exerciseHud(ended,jetKey){
  if(!i){
   if(n===1&&car.next)return done(true,'Детонатор пройден. Остановка не нужна.')
   if(n===2){
-   if(car.bonus)return done(true,'Монета сбита паром. В заезде собери три.')
-   if(car.cursor)return done(false,'Дождись, когда стрелки у монеты сойдутся, и нажми ПАР один раз.')
-   if(targetGap(car)>7)cue('gas','Держи ГАЗ · жди монету')
+   if(car.bonus)return done(true,'Уголь в топке! В заезде собери три куска.')
+   if(car.cursor)return done(false,'Дождись, когда стрелки возле угля сойдутся, и нажми ПАР один раз.')
+   if(targetGap(car)>7)cue('gas','Держи ГАЗ · жди уголь')
   }
   if(n===3){
    if(car.next===1&&hazards[1]-car.x<20&&car.v>7.4)return cue('brake','Тормози до 28 км/ч','Тормоз заряжает котёл')
@@ -3903,7 +3967,7 @@ function exerciseHud(ended,jetKey){
   if(n===1&&car.next)return done(true,'Радар пройден. Снова разгоняйся после знака.')
   if(n===2||n===3){
    const ok=n===2?car.far>=2:car.doubleHit
-   if(ok)return done(true,n===2?'Магнит притянул дальние монеты.':'Капсула и магнит за один прыжок!')
+   if(ok)return done(true,n===2?'Магнит притянул нитро.':'Капсула и магнит за один прыжок!')
    if(car.next&&!car.z)return done(false,n===2?'На зелёный нажми РАМПА, затем МАГНИТ на вершине.':'На зелёный нажми BOOST и включи магнит у капсулы.')
    if(car.z&&!car.spent&&Math.abs(car.vz)<3)cue('boost','Нажми МАГНИТ сейчас')
   }
@@ -3979,24 +4043,24 @@ function practice(i,retry=false,free=false,n=0){
   car.x=retry?158:130
   car.drops=[{x:147,z:5.9,taken:retry}]
   car.capsules[0].x=156;car.capsules[1].x=199
-  if(retry)Object.assign(car,{cursor:1,bonus:10,capIndex:1,capGold:5,v:11,status:'running'})
+  if(retry)Object.assign(car,{cursor:1,bonus:10,capIndex:1,brokenCaps:1,v:11,status:'running'})
  }
  if(!n&&i===2)car.fields.splice(1,car.fields.length-1,{drawing:true,x:103,z:-2.5,p:0,done:false})
  draw(performance.now())
 }
 function lessonReport(miss){
  const i=training.i
- const checkpoint=!!miss&&i===0&&car.capGold>0
+ const checkpoint=!!miss&&i===0&&car.brokenCaps>0
  const buttons=[[checkpoint?'С детонатора':miss?'Повторить':'Ещё раз','',()=>practice(i,checkpoint)],['Выбрать урок','',chooseSchool]]
  if(!miss&&i<2)buttons.unshift(['Дальше · '+drills[i+1][0],'',()=>practice(i+1)])
- schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Рывок разбил серебро! Для золотой капсулы нужно 44 км/ч.','Барьер позади! Кузов разбил капсулу, магнит собрал золото.','Ворота пройдены, золото и капсула собраны. Корова на борту, рисунок готов!'][i],buttons)
+ schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Рывок разбил серебро! Для золотой капсулы нужно 44 км/ч.','Барьер позади! Кузов разбил капсулу, магнит собрал нитро.','Ворота пройдены, плазма и капсула собраны. Корова на борту, рисунок готов!'][i],buttons)
 }
 function trainingRate(){
  if(training.n)return exerciseRate()
  if(training.free)return 1
  if(car.ufo)return car.x<6||car.x>32?.44:.92
  if(car.jet)return car.z?Math.abs(car.vz)<4?.32:.7:windowGT(car).gap<windowGT(car).ideal+9?.25:1
- return car.next?(car.x<185||training.fired?.85:.35):targetGap(car)<7||car.capGold&&car.v>safeSpeed?.28:.9
+ return car.next?(car.x<185||training.fired?.85:.35):targetGap(car)<7||car.brokenCaps&&car.v>safeSpeed?.28:.9
 }
 function coach(ended){
  if(training.free){
@@ -4022,24 +4086,24 @@ function coach(ended){
   if(car.fields[0].done){
    if(car.x>110||car.locked)return lessonReport("Отпусти луч после захвата коровы и включи его снова над рисунком.")
    if(car.x<94)return cue("","Отпусти ЛУЧ · корова на борту","Дальше — рисунок на склоне","go")
-   return cue("boost","Зажми ЛУЧ · "+artFor(car.fields[1]).name,"Обведи рисунок на холме · +10","gold")
+   return cue("boost","Зажми ЛУЧ · "+artFor(car.fields[1]).name,"Обведи рисунок на холме","gold")
   }
   if(car.x>rings[0].x+29)return lessonReport('Опусти тарелку до высоты ворот и держи луч без перерыва над коровой.')
   if(car.locked)return lessonReport('Луч перегрелся. Включи его по сигналу и отпусти после капсулы.')
-  if(car.capIndex&&!car.capGold)return lessonReport('Капсула ускользнула. Держи луч, пока кольцо на ней не заполнится.')
-  if(car.next&&!car.bonus)return lessonReport('Зажми луч чуть раньше, когда монеты окажутся под тарелкой.')
+  if(car.capIndex&&!car.brokenCaps)return lessonReport('Капсула ускользнула. Держи луч, пока кольцо на ней не заполнится.')
+  if(car.next&&!car.bonus)return lessonReport('Зажми луч чуть раньше, когда сферы окажутся под тарелкой.')
   if(Math.abs(dz)>.75)return cue(dz>0?'gas':'brake',dz>0?'▲ Поднимись':'▼ Снизься','Цель — зелёная точка в воротах на высоте 2 м')
-  if(car.x<33)return cue('','Отпусти стрелки','Тарелка держит высоту. Жди монеты под ней.')
-  if(!car.capGold||!car.bonus)return cue('boost','Удерживай ЛУЧ','Притяни монеты и заполни кольцо капсулы','gold')
-  if(car.x<69)return cue('','Отпусти ЛУЧ · охлаждение','✓ Капсула и монеты. Сохраняй высоту 2 м.','go')
-  return cue('boost','Зажми ЛУЧ над коровой','Подними корову со склона · +10 золота','gold')
+  if(car.x<33)return cue('','Отпусти стрелки','Тарелка держит высоту. Жди плазму под ней.')
+  if(!car.brokenCaps||!car.bonus)return cue('boost','Удерживай ЛУЧ','Притяни плазму и заполни кольцо капсулы','gold')
+  if(car.x<69)return cue('','Отпусти ЛУЧ · охлаждение','✓ Капсула и плазма. Сохраняй высоту 2 м.','go')
+  return cue('boost','Зажми ЛУЧ над коровой','Подними корову со склона','gold')
  }
  if(car.jet){
-  if(car.capIndex&&!car.capGold)return lessonReport('Капсула цела. Нажми BOOST по сигналу и держи газ до вершины прыжка.')
-  if(car.next&&!car.z)return lessonReport(!car.capGold?'Нажми BOOST по сигналу и держи газ до посадки.':car.pulseGold?'':'На вершине нажми центральную кнопку второй раз, чтобы включить магнит.')
+  if(car.capIndex&&!car.brokenCaps)return lessonReport('Капсула цела. Нажми BOOST по сигналу и держи газ до вершины прыжка.')
+  if(car.next&&!car.z)return lessonReport(!car.brokenCaps?'Нажми BOOST по сигналу и держи газ до посадки.':car.pulseCount?'':'На вершине нажми центральную кнопку второй раз, чтобы включить магнит.')
   if(car.z){
-   if(car.spent)return cue('gas','Держи газ до посадки',car.capGold?'✓ Броня разбита':'Пробей капсулу кузовом на вершине')
-   if(car.vz<=2.6)return cue('boost','Нажми МАГНИТ','Касание собирает монеты, магнит тянет дальние','gold')
+   if(car.spent)return cue('gas','Держи газ до посадки',car.brokenCaps?'✓ Броня разбита':'Пробей капсулу кузовом на вершине')
+   if(car.vz<=2.6)return cue('boost','Нажми МАГНИТ','Коснись баллона или притяни нитро магнитом','gold')
    return cue('gas','Держи газ · целься в капсулу','На вершине BOOST сменится на МАГНИТ')
   }
   const {gap,ideal}=windowGT(car)
@@ -4047,23 +4111,23 @@ function coach(ended){
   return cue('gas','Зажми ГАЗ','Жди зелёный сигнал для прыжка через барьер')
  }
  if(car.next){
-  if(car.capIndex>=2&&car.rushHit&&car.ticks-car.capAt<45)return cue('','✓ Серебро разбито! +10','Скорость удара '+Math.floor(car.capsules[1].hitSpeed)+' км/ч','gold')
+  if(car.capIndex>=2&&car.rushHit&&car.ticks-car.capAt<45)return cue('','✓ Серебро · +2 угля','Скорость удара '+Math.floor(car.capsules[1].hitSpeed)+' км/ч','gold')
   if(car.capIndex>=2)return lessonReport(car.capsules[1].broken&&car.rushHit?'':'Серебро требует 38 км/ч. Держи газ и зажми РЫВОК до вспышки.')
   if(car.surge||training.fired){training.fired=true;return cue('gas','✓ Рывок · держи газ до удара','Пробей серебро на подъёме','gold')}
   if(!car.pressureEnd)return lessonReport('Зажми тормоз перед детонатором, чтобы накопить пар.')
   if(inputs.brake.size)return cue('gas','Отпусти тормоз · держи газ','Котёл заряжен')
   return cue('boost',rushKeys.size?'Держи до вспышки':keyboardHints?'Зажми пробел':'Зажми РЫВОК','Не отпускай газ · серебро от 38 км/ч','gold')
  }
- if(car.cursor&&!car.bonus)return lessonReport('Монета осталась позади. Нажми ПАР, когда стрелки сойдутся у монеты.')
- if(car.capIndex&&!car.capGold)return lessonReport('Для бронзы нужно минимум 20 км/ч. Держи газ до удара.')
- if(car.capGold){
+ if(car.cursor&&!car.bonus)return lessonReport('Уголь остался позади. Нажми ПАР, когда стрелки сойдутся возле угля.')
+ if(car.capIndex&&!car.brokenCaps)return lessonReport('Для бронзы нужно минимум 20 км/ч. Держи газ до удара.')
+ if(car.brokenCaps){
   if(hazards[0]-car.x>15)return cue('gas','Держи ГАЗ','Впереди детонатор · торможение зарядит пар')
   const fast=car.v>safeSpeed;training.push=car.v<3.8||training.push&&car.v<6.4
   return cue(fast?'brake':training.push?'gas':'',fast?'Тормози · заряди котёл':training.push?'Дай немного газа':'Отпусти педали', 'Детонатор ≤ 28 км/ч · сейчас '+Math.ceil(car.v*3.6)+' км/ч',fast?'late':'go')
  }
- if(car.bonus)return cue('gas','✓ Монета! Держи ГАЗ','Разбей бронзу на скорости от 20 км/ч')
- if(b.dataset.phase==='gold')return cue('boost','Нажми ПАР сейчас','Струя собьёт монету над трубой','gold')
- return cue('gas','Зажми ГАЗ','Когда стрелки сойдутся у монеты, нажми ПАР')
+ if(car.bonus)return cue('gas','✓ Уголь! Держи ГАЗ','Разбей бронзу на скорости от 20 км/ч')
+ if(b.dataset.phase==='gold')return cue('boost','Нажми ПАР сейчас','Струя собьёт уголь над трубой','gold')
+ return cue('gas','Зажми ГАЗ','Когда стрелки сойдутся возле угля, нажми ПАР')
 }
 
 function frame(t){
@@ -4381,40 +4445,161 @@ function traceDrawing(f,x,y,cx,scale,project){
  }
  ctx.restore()
 }
-function drawCow(){
-  for(const a of [-.77,-.45,.48,.76])box(a,.26,.19,.59,'#182032')
-  oval(0,0,1.2,.72,'#17233c');oval(0,0,1.11,.62,'#fff5dc')
-  oval(-.61,-.16,.38,.41,'#28243a');oval(.24,.27,.29,.29,'#28243a')
-  for(const a of [-1,1]){
-   const u=1+a*.45
-   poly('#ffe590',u,-.65,u+.23*a,-1.2,u-.22*a,-.7)
-   oval(u,-.54,.34,.17,'#382940',a*.22)
+// Local paths in hundredths of a world unit. Keep the hoof line at +85.
+function ink(path,color,edge,width=4){
+ const shape=new Path2D(path)
+ if(color){ctx.fillStyle=color;ctx.fill(shape)}
+ if(edge){ctx.lineWidth=width;ctx.strokeStyle=edge;ctx.stroke(shape)}
+}
+function drawCow(lift=0,run=0){
+ const tick=reduced.matches?0:car.ticks/36
+ const dark='#18132e',milk='#fff7db',pink='#ff9992'
+ ctx.save();ctx.scale(.01,.01);ctx.lineJoin=ctx.lineCap='round'
+ ctx.save();ctx.translate(-95,-29);ctx.rotate(.38*Math.sin(tick)+lift*.65)
+ ink('M0 0 Q-31 -10 -33 43',null,dark,6)
+ ink('M-33 31 Q-51 44 -39 61 Q-19 51 -33 31',dark);ctx.restore()
+ oval(-48,33,25,14,pink)
+ for(const i of [-1,1])for(const side of [-1,1]){
+  ctx.save();ctx.translate(i*62+side*12,22)
+  ctx.rotate(side*.13+(run?Math.sin(run*12+i*1.5)*side*.94:lift*(i*.35+side*.45*Math.sin(tick*3+i))))
+  ink('M-11 0 L11 0 7 36 11 56 -5 56 -10 36Z',side<0?'#8d85a1':milk,dark,5)
+  ink('M-7 49 L11 49 17 61 -8 61Z',dark);ctx.restore()
+ }
+ ink('M-104 -16 Q-103 -56 -64 -54 L54 -52 Q98 -52 95 1 Q87 43 14 40 L-67 35 Q-108 33 -104 -16Z',milk,dark,7)
+ ink('M-98 -13 Q-100 -54 -61 -53 L-35 -51 Q-29 -18 -57 -19 Q-64 6 -98 -1 M-9 35 C-33 14 -4 -13 10 5 Q40 4 32 36 M19 -51 Q22 -14 46 -27 L66 -48Z',dark)
+ ink('M59 -44 L72 24',null,'#ee4e47',10)
+ ink('M60 34 L65 17 79 15 86 31Z','#ffcb42',dark,3)
+ ctx.translate(97,-25);ctx.rotate(.09*Math.sin(tick)-.54*lift)
+ for(const j of [-1,1]){
+  ctx.save();ctx.scale(j,1)
+  ink('M18 -30 Q46 -37 40 -60 Q23 -41 12 -48Z','#ffdc91',dark)
+  ink('M23 -29 Q64 -45 78 -26 Q54 -4 27 -12Z',dark)
+  oval(50,-24,14,5,pink,-.22);ctx.restore()
+ }
+ ink('M-38 -19 Q-40 -53 0 -50 Q43 -53 39 -10 L33 25 -32 25Z',milk,dark,6)
+ oval(-19,-17,18,24,dark,.32)
+ for(const j of [-1,1]){dot(j*19,-13,9,dark);dot(j*19+2,-16,3.6,'white')}
+ oval(0,19,44,25,dark);oval(0,18,39,21,pink)
+ for(const j of [-1,1])oval(j*17,15,5,7,'#752e47',-.3*j)
+ ctx.restore()
+}
+// Angles are absolute for the limbs so gravity still pulls on them as the chest rises.
+function traveler(woman,p,t){
+ const q=p*p*(3-2*p),sway=Math.sin(t)*q
+ const tilt=q*(woman?1.49:-.34)+.035*sway
+ const shadow='#0d1027',edge=woman?'#b2afff':'#ffd791',skin=woman?'#80517c':'#ad6d57'
+ const lit=woman?'#484182':'#435071'
+ ctx.save();ctx.scale(.01,.01);ctx.lineJoin=ctx.lineCap='round'
+ ctx.translate((woman?-16:4)*q,(woman?-12:0)*q)
+ function leg(far){
+  const dir=far?-1:1
+  ctx.save();ctx.translate(dir*6,0)
+  ctx.rotate(dir*.14*(1-q)+q*(woman?(far?1.26:1.42):(far?-.16:-.33))+.03*sway)
+  ink('M-14 -5 Q-16 8 -10 26 L-9 39 Q-11 49 -5 54 L6 54 Q11 51 9 41 C11 27 17 12 12 -3Z',far?shadow:'#191b37',shadow,2)
+  if(!far)ink('M11 0 Q14 14 7 38 L4 42 6 24Z',lit)
+  ctx.translate(0,47)
+  ctx.rotate(q*(woman?(far?-1.42:-1.3):(far?.76:.57))+.045*sway)
+  ink('M-9 0 C-12 13 -10 18 -7 30 L-7 45 6 46 8 39 6 37 9 6 Q10 -4 3 -6Z',far?shadow:'#191b37',shadow,2)
+  if(!far)ink('M7 5 L4 32 5 39',null,lit,2)
+  ctx.translate(0,44);ctx.rotate(q*(woman?.14:.53))
+  ink('M-7 -4 L6 -4 Q9 3 17 6 Q23 8 20 12 L-8 12Z',shadow,shadow,2)
+  ink('M-8 12 L16 12 21 11',null,edge,1.8)
+  ctx.restore()
+ }
+ function arm(far){
+  ctx.save();ctx.rotate(tilt);ctx.translate(far?-10:8,-65)
+  ctx.rotate(-tilt+(far?.56:-.15)*(1-q)+q*(woman?(far?.68:.30):(far?.27:-.29))+.05*sway)
+  if(!far)ctx.rotate(-2.23*(1-q))
+  const sleeve=far?shadow:woman?'#222049':'#252840'
+  ink('M-10 0 Q-8 -13 3 -10 Q12 -8 10 8 L7 27 9 32 5 39 -7 38 -9 33 -7 29Z',sleeve,shadow,2)
+  ctx.translate(0,34);ctx.rotate((far?-.08:.17)*q+.13*sway)
+  ink('M-7 -2 L7 -1 Q10 8 6 19 L6 31 -6 31 -5 27 -8 15Z',sleeve,shadow,2)
+  ink('M-5 31 L5 31 7 39 10 44 6 42 5 48 1 47 -4 43Z',far?shadow:skin,shadow,1.6)
+  if(!far)ink('M6 2 L4 19 4 27',null,lit,2)
+  ctx.restore()
+ }
+ leg(true);arm(true);leg(false)
+ ctx.save();ctx.rotate(tilt)
+ const fabric=ctx.createLinearGradient(-18,0,22,0)
+ fabric.addColorStop(0,shadow);fabric.addColorStop(.62,woman?'#332858':'#283049');fabric.addColorStop(1,lit)
+ ink('M-15 7 Q-21 0 -17 -13 Q-13 -30 -21 -51 Q-26 -70 -10 -78 L5 -81 Q21 -75 23 -54 Q20 -36 17 -25 L19 -7 16 6 Q1 12 -15 7Z',fabric,shadow,3)
+ ink('M-17 -11 Q-1 -7 17 -16 L18 -8 -15 -3Z',shadow)
+ ink('M18 -13 L9 -11 M19 -55 L16 -39 16 -25',null,edge,1.8)
+ ink('M-10 -75 L-12 -94 3 -96 7 -77Z',skin,shadow,2)
+ ctx.translate(-5,-91);ctx.rotate(-.36-q*(woman?.94:.69))
+ if(woman){
+  ctx.save();ctx.rotate(.36+q*.94-tilt+.13*sway);ctx.scale(1,1+.46*q)
+  ink('M-8 -16 C-33 -8 -14 19 -30 38 Q-18 36 -15 25 L-20 43 Q-4 42 0 30 L-3 43 C21 38 14 15 18 7 Q18 -19 -8 -16Z','#17132f','#5b4587',2)
+  ink('M-12 -7 Q-21 12 -18 24 M9 2 Q16 18 6 36',null,'#453868',2)
+  ctx.restore()
+ }
+ ink('M-12 9 L-16 -6 -7 -18 9 -15 14 -7 13 -3 18 2 14 3 14 6 12 7 11 12 4 13 -2 10Z',skin,shadow,2)
+ ink('M-10 11 Q-20 4 -18 -11 L-20 -9 Q-16 -25 3 -21 L12 -23 16 -16 11 -10 4 -11 0 -1 -5 -4 -6 2Z',shadow)
+ ink('M13 -8 L13 -4 18 2 14 3 M12 8 L10 12 4 13',null,edge,2)
+ if(!woman)ink('M1 5 L10 10 13 8 11 13 3 14 -3 8Z','#261e2b')
+ ctx.restore()
+ arm(false)
+ ctx.restore()
+}
+function liftActor(f,x,y,cx,m,project){
+ const age=car.ticks-f.at
+ if(f.done?age>=82:x< -5*m||x>w+5*m)return
+ const end=f.done?Math.min(1,age/48):0
+ const p=f.done?1:f.p,ratio=.42*p+.58*end
+ const t=reduced.matches?0:car.ticks/28
+ const woman=(car.cycle+car.fields.filter(g=>g.tourist&&g.x<f.x).length)%2===1
+ const origin=project(car.z)+m*1.1
+ const ax=x+(cx-x)*Math.min(1,p*1.32),ay=y+(origin-y)*ratio
+ ctx.save()
+ if(!f.done)oval(x,y+.84*m,m*(1-p*.8),m*.15,'#0a153a88')
+ if(f.tourist&&p&&!reduced.matches&&car.heat<=.75){
+  const hue=woman?'160,142,255':'255,198,77'
+  const column=ctx.createLinearGradient(cx-1.9*m,0,cx+1.9*m,0)
+  for(const [at,a] of [[0,0],[.2,.58],[.48,.84],[.8,.58],[1,0]])column.addColorStop(at,'rgba('+hue+','+a+')')
+  ctx.save();ctx.globalAlpha*=p*(1-end)
+  const floor=project(car.z-reach)
+  poly(column,cx-m*1.5,origin,cx+m*1.5,origin,cx+m*2,floor,cx-m*2,floor)
+  for(let i=0;i<9;i++){
+   const dx=m*Math.sin(i*3.55+t*.04)*1.27
+   const y0=origin+(floor-origin)*((i*.37+1-t*.14%1)%1)
+   box(cx+dx,y0,.022*m,.42*m,'#fffbd975')
   }
-  oval(1,-.31,.61,.63,'#fff9e8');oval(1,.04,.57,.33,'#ff998c')
-  for(const u of [.78,1.22]){dot(u,-.47,.1,'#191a35');dot(u,.04,.07,'#683743')}
+  ctx.restore()
+ }
+ if(p){
+  const glow=ctx.createRadialGradient(ax,ay,0,ax,ay,2.15*m)
+  glow.addColorStop(0,f.tourist&&!woman?'#fff0a5':'#fcf7ff')
+  glow.addColorStop(1,'#c2f6ff00')
+  dot(ax,ay,2.15*m,glow)
+ }
+ if(end<1){
+  ctx.save();ctx.translate(ax,ay);ctx.scale(m,m)
+  ctx.globalAlpha*=1-end*end
+  const size=(f.tourist?1.29:1.08)*(1-end*.72)
+  ctx.scale(size,size)
+  if(f.tourist){ctx.translate(0,-.42*(1-p));traveler(woman,p,t)}
+  else{ctx.rotate(-p*(.47+.09*Math.cos(t)));drawCow(p)}
+  ctx.restore()
+ }
+ if(f.done){
+  ctx.globalAlpha*=Math.min(1,(82-age)/25)
+  ctx.font='900 16px system-ui';ctx.textAlign='center'
+  ctx.strokeStyle='#18142b';ctx.lineWidth=3;ctx.fillStyle='#ffdf73'
+  ctx.strokeText('✓',cx+2.5*m,origin+m-age*.25);ctx.fillText('✓',cx+2.5*m,origin+m-age*.25)
+ }
+ ctx.restore()
 }
 function meadow(cx,scale,project){
  for(const f of car.fields){
   const x=cx+(f.x-car.x)*scale,y=project(f.z)
+  if(!f.drawing){liftActor(f,x,y,cx,scale,project);continue}
   if(x< -scale*5||x>w+scale*5)continue
-  if(f.drawing)traceDrawing(f,x,y+scale*2.35,cx,scale,project)
-  if(f.drawing&&!f.done)continue
-  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
-  const age=car.ticks-f.at
-  if(f.done){
-   if(age<105){ctx.fillStyle='#ffdd69';ctx.font='bold 1.1px system-ui';ctx.textAlign='center';ctx.fillText('+10',0,-.7)}
-   ctx.restore();continue
+  traceDrawing(f,x,y+scale*2.35,cx,scale,project)
+  if(f.done&&car.ticks-f.at<105){
+   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
+   ctx.fillStyle='#ffdd69';ctx.font='bold 1.1px system-ui';ctx.textAlign='center';ctx.fillText('✓',0,-.7)
+   ctx.restore()
   }
-  ctx.translate((cx-x)/scale*f.p,(project(car.z)-y)/scale*f.p)
-  ctx.rotate(-f.p*.65)
-  ctx.scale(1-f.p*.42,1-f.p*.42)
-  if(f.tourist){
-   ctx.shadowColor='#45ffd0';ctx.shadowBlur=12
-   box(-.36,-.35,.72,1,'#4affbd',.18);dot(0,-.76,.39,'#ffdb9c')
-   for(const j of [-1,1]){box(.2*j-.08,.55,.16,.6,'#91edff');box(.55*j-.09,-.86,.18,.98,'#5efccc')}
-   dot(0,-1.65,.17,'#5affbf')
-  }else drawCow()
-  ctx.restore()
  }
 }
 function portal(x,y,r,t){
@@ -4496,7 +4681,7 @@ function course(t){
    ctx.beginPath();ctx.ellipse(cx,project(car.z),4.1*scale,2.13*scale,0,0,Math.PI*2)
    ctx.fillStyle='#69fff529';ctx.fill();ctx.strokeStyle='#96ffed';ctx.lineWidth=2;ctx.stroke()
   }
-  if(car.passenger){
+  if(car.passenger&&!car.fields.some(f=>f.tourist&&f.done&&car.ticks-f.at<48)){
    const bottom=project(car.z)+scale*1.5
    dot(cx,bottom,scale,'#55ffd890');dot(cx,bottom,scale*.54,'#dcffef')
   }
