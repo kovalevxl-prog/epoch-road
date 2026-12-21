@@ -1,5 +1,5 @@
 const prefix='epoch-road:'+self.registration.scope+':'
-const key=prefix+'00b3ac313c03184d'
+const key=prefix+'3c01a58509868abd'
 const page=new URL('./index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
