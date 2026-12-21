@@ -359,9 +359,23 @@ body:not(.jet) #signal[data-phase=late]{color:white;background:#a32136;border:1p
 @media(max-height:580px){
  body:not(.jet) #signal:is([data-phase=late],[data-phase=go]){max-width:46vw;font-size:12px}
 }
+#menu .edition #release{height:44px;padding:0 12px;color:#102634;font:bold 15px system-ui;letter-spacing:0}
+#release small{display:block!important;color:#164658!important;font-size:9px!important}
+#school{color:#fff5da;background:#102934;border:1px solid #658491;border-radius:22px;width:min(360px,93vw);max-height:92dvh;overflow:auto;padding:20px;touch-action:pan-y}
+#school::backdrop{background:#031420ad}
+#school h2{font:900 25px system-ui;margin:0}
+#school p{font:500 15px/1.4 system-ui;margin:10px 0}
+#school button{display:block;width:100%;height:auto;min-height:44px;padding:10px 14px;border-radius:12px;margin-top:8px;background:#204553;color:white;text-align:left;font:bold 16px system-ui}
+#school button span{display:block;font:500 13px/1.35 system-ui;margin-top:3px}
+#school button:first-of-type{background:#ffcd69;color:#19283a}
+#school #leave{text-align:center;background:transparent;color:#a3e9e2}
+body.training #signal{width:max-content;max-width:92vw;white-space:normal;pointer-events:none;font:bold 15px/1.25 system-ui}
+body.training #signal span{display:block;font-size:12px;margin-top:4px}
+@media(max-height:580px){body.training #signal{max-width:49vw;font-size:13px;top:55px;padding:5px 10px}}
 </style>
+<dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>22 / НЕБЕСНЫЕ КАПСУЛЫ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>23 / ШКОЛА ПИЛОТОВ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -403,7 +417,7 @@ body:not(.jet) #signal[data-phase=late]{color:white;background:#a32136;border:1p
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="recordOpen">★ Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 22</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 23</small></button><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -784,6 +798,15 @@ const reach=5.8
 const halfWidth=(c,depth)=>1.9+.85*c.parts.lens+.59*depth
 const captureTime=c=>[.22,.17,.12][c.parts.tractor]
 const coolTime=c=>[2.6,2,1.5][c.parts.radiator]
+function cropCircles(c,dt){
+ for(const f of c.fields||[]){
+  if(f.done)continue
+  const d=c.z-f.z
+  const inside=c.activeBeam&&d>=.8&&d<=reach&&Math.abs(c.x-f.x)<=halfWidth(c,d)
+  f.p=inside?Math.min(1,f.p+dt/.36):0
+  if(f.p>=1){f.done=true;f.at=c.ticks;c.bonus+=10}
+ }
+}
 function tractor(c,held,dt){
  c.activeBeam=false
  if(c.status!=='running')return
@@ -795,6 +818,7 @@ function tractor(c,held,dt){
   c.activeBeam=c.heat<1
   if(!c.activeBeam)c.locked=true
  }else c.heat=Math.max(0,c.heat-dt/coolTime(c))
+ cropCircles(c,dt)
  for(const coin of c.drops){
   if(coin.taken||coin.missed)continue
   const depth=c.z-coin.z
@@ -903,7 +927,7 @@ function route(c,random=Math.random){
   drop(hazards[2]+22,5.9)
   drop(hazards[2]+57,5.9)
  }
- return {capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
+ return {fields:c.ufo?rings.slice(0,-1).filter((_,i)=>i%2===0).map(g=>({x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
 const chimney=1.3
@@ -970,12 +994,16 @@ for(const id of Object.keys(inputs)){
 }
 const beamKeys=new Set()
 function release(){inputs.gas.clear();inputs.brake.clear();beamKeys.clear()}
+let training=null
 function reset(){
+ if(training)return leaveSchool()
  if(car.status==='running'&&!car.counted){bankRun(player,car,0);save()}
  release();motor(false);mark("");impact=victory=-1e5;Object.assign(car,start());result.hidden=true}
 document.querySelector('#reset').onclick=reset
 window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
+  if(el('school').open)return
+  if(training&&e.code==='Escape')return leaveSchool()
   if(transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
   if(!menu.hidden){
     if(e.code==='Enter' && e.target===document.body)el('play').click()
@@ -2030,21 +2058,6 @@ function drawCannon(anchor,y){
  const a=angle(car.x),sx=anchor+m*(chimney*Math.cos(a)-3.8*Math.sin(a))
  const sy=y-m*(3.8*Math.cos(a)+chimney*Math.sin(a))
  ctx.save()
- const coin=car.drops[car.cursor]
- const visible=coin&&car.status==='running'&&anchor+(coin.x-car.x)*m<=w-14&&targetGap(car)>=0
- if(prefs.guide&&visible&&age>=reloadTicks&&(coin.lesson||player.aimLessons<3)){
-  if(!coin.lesson){
-   coin.lesson=true
-   player.aimLessons++
-   save()
-  }
-  ctx.strokeStyle=el('boost').dataset.phase==='gold'?'#ffde55':'#fff7d5'
-  ctx.lineWidth=2
-  ctx.setLineDash([4,4])
-  ctx.beginPath();ctx.arc(x,top,Math.max(13,m*(.83+.16*car.parts.pressure)),0,2*Math.PI);ctx.stroke()
-  ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(x,top+m);ctx.stroke()
-  ctx.setLineDash([])
- }
  if(age<=jetTicks){
   ctx.globalAlpha=.76
   ctx.lineCap='round'
@@ -2150,7 +2163,28 @@ function indicators(){
   lesson(aim?'boost':jetKey)
   if(car.ufo&&car.timer>0)el('signal').textContent='Щит спас от удара'
   if(car.ufo&&player.parts.shield)el('fuel').textContent=(car.guard?'ЩИТ 1':'ЩИТ 0')+' · '+Math.ceil(car.fuel)+' / 100' 
+  if(!training&&car.ufo&&!ended&&prefs.guide&&!car.locked){
+   const field=car.fields.find(f=>!f.done&&f.x-car.x<16&&f.x-car.x> -4)
+   if(field){
+    const delta=field.z+4.5-car.z
+    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Выше к полю':'▼ Ниже к полю'):'Зажми ЛУЧ · замкни круг под коровой +10'
+    mark(Math.abs(delta)>1?delta>0?'gas':'brake':'boost')
+   }
+  }
+  if(training)return coach(ended)
   if(ended && result.hidden)openGarage(true)
+}
+function drawSight(r){
+ const gap=targetGap(car),ready=gap<=Math.max(.7,car.v*Math.cos(angle(car.x))*.47)
+ const offset=r+4+Math.min(9,gap*.8)
+ for(const side of [-1,1]){
+  ctx.save()
+  ctx.scale(side,1);ctx.translate(offset,0)
+  poly('#15343c',-2,0,6,-8,12,-8,6,0,12,8,6,8)
+  poly(ready?'#67ffb1':'#ffbd48',0,0,7,-6,9,-6,4,0,9,6,7,6)
+  poly('#fff8c2',0,0,7,-6,9,-6,3,0)
+  ctx.restore()
+ }
 }
 function drawCoins(t,anchor,scale,project){
  const r=Math.min(14,Math.max(7,scale*.47))
@@ -2163,6 +2197,11 @@ function drawCoins(t,anchor,scale,project){
   const y=project(x,coin.z+pull*(car.z-coin.z)),phase=reduced.matches?0:t*.005+coin.x
   ctx.save()
   ctx.translate(x,y+Math.sin(phase)*1.8)
+  if(!car.jet&&!car.ufo&&i===car.cursor&&car.status==='running'&&x<=w-r-26&&targetGap(car)>=0&&
+     car.ticks-car.fired>=valveTicks(car)&&(training||prefs.guide&&(coin.lesson||player.aimLessons<3))){
+   if(!training&&!coin.lesson){coin.lesson=true;player.aimLessons++;save()}
+   drawSight(r)
+  }
   ctx.scale(.68+.32*Math.cos(phase),1)
   ctx.shadowColor='#ffb10d';ctx.shadowBlur=7
   dot(0,0,r+1.8,'#592615');ctx.shadowBlur=0
@@ -2297,9 +2336,117 @@ function draw(t){
 }
 let last=performance.now(),acc=0
 const dt=1/120
+const school=el('school')
+const drills=[
+ ['Эра пара','Выстрели паром, разбей броню на скорости и затормози перед детонатором.'],
+ ['RIFT GT','Перепрыгни барьер, пробей капсулу кузовом и притяни монеты магнитом.'],
+ ['НЛО','Пройди ворота, собери монеты и капсулу лучом. Замкни круг под коровой.']
+]
+function schoolPage(title,note,items){
+ release();motor(false);mark('')
+ el('schoolTitle').textContent=title
+ school.querySelector('p').textContent=note
+ const list=school.querySelector('div')
+ list.replaceChildren()
+ for(const [name,tip,action] of items){
+  const b=document.createElement('button')
+  b.textContent=name
+  if(tip){const s=document.createElement('span');s.textContent=tip;b.append(s)}
+  b.onclick=action;list.append(b)
+ }
+ if(!school.open)school.showModal()
+ school.scrollTop=0
+}
+function chooseSchool(){
+ schoolPage('Школа пилотов','Выбери тренировку. Время замедлится перед действием. Награды учебные. В обычной игре капсулы доступны с третьего круга.',drills.map(([name,tip],i)=>[name,tip,()=>practice(i)]))
+}
+el('release').onclick=chooseSchool
+school.oncancel=e=>{e.preventDefault();leaveSchool()}
+el('leave').onclick=leaveSchool
+function leaveSchool(){
+ school.close()
+ if(!training)return
+ movie=training.movie;training=null
+ document.body.classList.remove('training')
+ el('reset').textContent='↻';el('reset').setAttribute('aria-label','Сначала')
+ car.counted=true;showMenu()
+}
+function practice(i){
+ const p={...profile(null),cycle:3,jet:i===1,ufo:i===2}
+ training={i,movie:training?.movie??movie}
+ school.close();release();menu.hidden=true;movie=-1;acc=0
+ document.body.classList.add('training')
+ el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из обучения')
+ impact=victory=-1e5
+ Object.assign(car,start(),route(p,()=>.5),p.jet?newJet():p.ufo?newShip():newRun(),{
+  x:i?0:22,z:i===2?4.5:0,jet:p.jet,ufo:p.ufo,parts:p.parts,cycle:3,guard:false,counted:true
+ })
+ draw(performance.now())
+}
+function lessonReport(miss){
+ const i=training.i
+ const buttons=[[miss?'Повторить':'Ещё раз','',()=>practice(i)],['Выбрать урок','',chooseSchool]]
+ if(!miss&&i<2)buttons.unshift(['Дальше · '+drills[i+1][0],'',()=>practice(i+1)])
+ schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Монета собрана, броня разбита. Детонатор пройден на безопасной скорости.','Барьер позади! Кузов разбил капсулу, магнит собрал золото.','Ворота пройдены, золото и капсула собраны. Корова на борту!'][i],buttons)
+}
+function trainingRate(){
+ if(car.ufo)return car.x<6||car.x>32?.44:.92
+ if(car.jet)return car.z?Math.abs(car.vz)<4?.32:.7:windowGT(car).gap<windowGT(car).ideal+9?.25:1
+ return targetGap(car)<7||car.capGold&&car.v>safeSpeed?.28:.9
+}
+function coach(ended){
+ if(!car.chain)el('combo').textContent='Тренировка'
+ el('garage').hidden=true
+ document.querySelector('header small').textContent='УРОК 0'+(training.i+1)+' / '+drills[training.i][0]
+ const msg=el('signal'),b=el('boost')
+ function cue(id,title,tip,phase=''){
+  mark(id);msg.dataset.phase=phase
+  if(!car.ufo)b.dataset.phase=id==='boost'?phase:''
+  msg.textContent=title
+  const detail=document.createElement('span');detail.textContent=tip;msg.append(detail)
+ }
+ if(car.hits||ended)return lessonReport(car.status==='empty'?'Закончилось топливо. Следуй подсветке кнопок.':car.jet?'Задел барьер. Держи газ и нажми BOOST по сигналу.':car.ufo?'Задел створку. Совмести тарелку с зелёной точкой и отпусти стрелки.':'Перед детонатором снизь скорость до 28 км/ч или ниже.')
+ if(car.ufo){
+  const dz=rings[0].z-car.z
+  if(car.fields[0].done)return lessonReport()
+  if(car.x>rings[0].x+29)return lessonReport('Опусти тарелку до высоты ворот и держи луч без перерыва над полем.')
+  if(car.locked)return lessonReport('Луч перегрелся. Включи его по сигналу и отпусти после капсулы.')
+  if(car.capIndex&&!car.capGold)return lessonReport('Капсула ускользнула. Держи луч, пока кольцо на ней не заполнится.')
+  if(car.next&&!car.bonus)return lessonReport('Зажми луч чуть раньше, когда монеты окажутся под тарелкой.')
+  if(Math.abs(dz)>.75)return cue(dz>0?'gas':'brake',dz>0?'▲ Поднимись':'▼ Снизься','Цель — зелёная точка в воротах на высоте 2 м')
+  if(car.x<33)return cue('','Отпусти стрелки','Тарелка держит высоту. Жди монеты под ней.')
+  if(!car.capGold||!car.bonus)return cue('boost','Удерживай ЛУЧ','Притяни монеты и заполни кольцо капсулы','gold')
+  if(car.x<69)return cue('','Отпусти ЛУЧ · охлаждение','✓ Капсула и монеты. Сохраняй высоту 2 м.','go')
+  return cue('boost','Зажми ЛУЧ над коровой','Замкни круг на поле · +10 золота','gold')
+ }
+ if(car.jet){
+  if(car.capIndex&&!car.capGold)return lessonReport('Капсула цела. Нажми BOOST по сигналу и держи газ до вершины прыжка.')
+  if(car.next&&!car.z)return lessonReport(car.pulseGold?'':'На вершине нажми центральную кнопку второй раз, чтобы включить магнит.')
+  if(car.z){
+   if(car.spent)return cue('gas','Держи газ до посадки',car.capGold?'✓ Броня разбита':'Пробей капсулу кузовом на вершине')
+   if(car.vz<=2.6)return cue('boost','Нажми МАГНИТ','Второе нажатие притянет монеты','gold')
+   return cue('gas','Держи газ · целься в капсулу','На вершине BOOST сменится на МАГНИТ')
+  }
+  const {gap,ideal}=windowGT(car)
+  if(gap<ideal+4)return cue('boost','Нажми BOOST сейчас','Держи газ, чтобы перелететь барьер','go')
+  return cue('gas','Зажми ГАЗ','Жди зелёный сигнал для прыжка через барьер')
+ }
+ if(car.next)return lessonReport()
+ if(car.cursor&&!car.bonus)return lessonReport('Монета осталась позади. Нажми ПАР, когда стрелки сойдутся у монеты.')
+ if(car.capIndex&&!car.capGold)return lessonReport('Для бронзы нужно минимум 20 км/ч. Держи газ до удара.')
+ if(car.capGold){
+  const fast=car.v>safeSpeed;training.push=car.v<3.8||training.push&&car.v<6.4
+  return cue(fast?'brake':training.push?'gas':'',fast?'Отпусти газ и тормози':training.push?'Дай немного газа':'Отпусти педали', 'Детонатор ≤ 28 км/ч · сейчас '+Math.ceil(car.v*3.6)+' км/ч',fast?'late':'go')
+ }
+ if(car.bonus)return cue('gas','✓ Монета! Держи ГАЗ','Разбей бронзу на скорости от 20 км/ч')
+ if(b.dataset.phase==='gold')return cue('boost','Нажми ПАР сейчас','Струя собьёт монету над трубой','gold')
+ return cue('gas','Зажми ГАЗ','Когда стрелки сойдутся у монеты, нажми ПАР')
+}
+
 function frame(t){
+  if(el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
-  acc+=Math.min(.1,(t-last)/1000);last=t
+  acc+=Math.min(.1,(t-last)/1000)*(training?trainingRate():1);last=t
   if(!menu.hidden || !result.hidden){
     acc=0
     showroom(t,!menu.hidden)
@@ -2440,20 +2587,69 @@ function space(t,x){
   }
 }
 function saucer(x,y,s,tilt,t){
-  const style=colors(2)
-  ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(s,s)
-  ctx.shadowColor='#4dffed';ctx.shadowBlur=14
-  oval(0,10,24,5,style?.[3]||'#5cffe5')
-  ctx.shadowBlur=0
-  oval(0,1,47,12,'#121636')
-  oval(0,-6,43,12,style?.[2]||'#82a5d3')
-  oval(0,-10,24,16,'#1d416e')
-  oval(-2,-12,20,13,style?.[2]||'#6befe9')
-  oval(-9,-17,8,4,'#effffa',-.4)
-  oval(0,-3,49,6,style?.[3]||'#e8eeff')
-  oval(0,0,49,5,style?.[4]||'#536494')
-  for(let j=-3;j<=3;j++)dot(j*13,1-j*j*.25,2.6,Math.sin(t*.006+j)>0?'#94ffdf':'#ffc66f')
+ const paint=colors(2),rim=paint?.[3]||'#80fff3',steel=paint?.[2]||'#92aecd',ink='#101833'
+ const metal=(y,h,...colors)=>{
+  const g=ctx.createLinearGradient(0,y,0,y+h)
+  colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c))
+  return g
+ }
+ ctx.save();ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(s,s)
+ ctx.shadowColor=rim;ctx.shadowBlur=12
+ oval(0,16,15,5,rim);ctx.shadowBlur=0
+ oval(0,5,37,14,ink)
+ oval(0,5,34,12,metal(5,13,ink,steel,'#253256'))
+ for(let j=-3;j<=3;j++)poly(ink,j*9,6,j*9+2,6,j*6,17-j*j*.44)
+ oval(0,15,17,4,ink);oval(0,16,13,2.6,rim);oval(0,16,8,1.6,'#fff')
+ oval(0,-10,23,20,ink)
+ oval(0,-11,20,17,metal(-28,22,'#efffff',rim,'#1779a2','#102248'))
+ oval(-8,-22,7,2.6,'#ffffffdd',-.45)
+ oval(10,-17,2,6,'#ffffff60',-.4)
+ oval(0,-6,42,10,ink)
+ oval(0,-5,41,9,metal(-15,13,'#fff',steel,paint?.[4]||'#405281'))
+ for(let j=-2;j<=2;j++)oval(j*10,-11+j*j*.48,2.3,1.6,ink)
+ oval(0,0,51,9,ink)
+ oval(0,-2,49,6,metal(-8,12,'#fff',steel,ink))
+ oval(0,1,48,6,ink)
+ for(let j=-4;j<=4;j++){
+  const on=reduced.matches||Math.cos(t*.005-j*1.5)>.2
+  oval(j*10,2-j*j*.13,3.1,2.4,on?'#fff3b1':rim)
+ }
+ ctx.restore()
+}
+function meadow(cx,scale,project){
+ for(const f of car.fields){
+  const x=cx+(f.x-car.x)*scale,y=project(f.z)
+  if(x< -scale*5||x>w+scale*5)continue
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
+  oval(0,1.25,4.4,1.1,'#152743')
+  oval(0,1,4.4,1.1,'#678934')
+  oval(0,1,3.9,.97,'#c7bc49')
+  for(let i=-3;i<=3;i++)oval(i,1,.16,.84-.045*i*i,'#978133')
+  for(const r of [2.2,3.55]){
+   ctx.lineWidth=.17;ctx.strokeStyle='#473a2a'
+   ctx.beginPath();ctx.ellipse(0,1,r,r*.23,0,0,2*Math.PI);ctx.stroke()
+   ctx.strokeStyle='#85fff0';ctx.beginPath();ctx.ellipse(0,1,r,r*.23,0,-1.57,-1.57+2*Math.PI*f.p);ctx.stroke()
+  }
+  const age=car.ticks-f.at
+  if(f.done){
+   if(age<105){ctx.fillStyle='#ffdd69';ctx.font='bold 1.1px system-ui';ctx.textAlign='center';ctx.fillText('+10',0,-.7)}
+   ctx.restore();continue
+  }
+  ctx.translate((cx-x)/scale*f.p,(project(car.z)-y)/scale*f.p)
+  ctx.rotate(-f.p*.65)
+  ctx.scale(1-f.p*.42,1-f.p*.42)
+  for(const a of [-.77,-.45,.48,.76])box(a,.26,.19,.59,'#182032')
+  oval(0,0,1.2,.72,'#17233c');oval(0,0,1.11,.62,'#fff5dc')
+  oval(-.61,-.16,.38,.41,'#28243a');oval(.24,.27,.29,.29,'#28243a')
+  for(const a of [-1,1]){
+   const u=1+a*.45
+   poly('#ffe590',u,-.65,u+.23*a,-1.2,u-.22*a,-.7)
+   oval(u,-.54,.34,.17,'#382940',a*.22)
+  }
+  oval(1,-.31,.61,.63,'#fff9e8');oval(1,.04,.57,.33,'#ff998c')
+  for(const u of [.78,1.22]){dot(u,-.47,.1,'#191a35');dot(u,.04,.07,'#683743')}
   ctx.restore()
+ }
 }
 function portal(x,y,r,t){
   ctx.save();ctx.translate(x,y);ctx.scale(.43,1)
@@ -2487,6 +2683,7 @@ function course(t){
     oval(x,project(gate.z),scale*.24,scale*.24,'#80ffcc')
   }
   beamView(cx,scale,project)
+  meadow(cx,scale,project)
   if(car.capsules.length)skyArmor(cx,scale,project)
   drawCoins(t,cx,scale,(_,z)=>project(z))
   if(finish-car.x<w/scale)portal(cx+(finish-car.x)*scale,project(4.5),scale*5,t)
@@ -2561,7 +2758,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('22',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('23',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
