@@ -340,9 +340,12 @@ body:not(.jet) #boost:enabled:not([data-phase=gold]){background:#17616a;color:#e
  body:not(.jet) :is(#panel,#garage,#signal){margin-top:max(0px,calc(env(safe-area-inset-top) - 16px))}
 }
 @media(max-height:580px){body:not(.jet) #signal{right:max(5%,env(safe-area-inset-right));max-width:48vw;white-space:normal}}
+#result .garageActions{display:flex;gap:8px}
+#result .garageActions button{flex:1;min-width:0;min-height:44px;height:auto;font-size:14px;line-height:1.15;padding:6px 4px;margin:0 0 7px}
+@media(max-width:370px){#result .garageActions button{font-size:12px}}
 </style>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>18 / ГРАВИТАЦИОННЫЙ ЛУЧ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>19 / ПАР И МАГНИТ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -384,7 +387,7 @@ body:not(.jet) #boost:enabled:not([data-phase=gold]){background:#17616a;color:#e
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="recordOpen">★ Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 18</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><b id="release">✦ ВЕРСИЯ 19</b><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -401,8 +404,12 @@ body:not(.jet) #boost:enabled:not([data-phase=gold]){background:#17616a;color:#e
   <div id="account"><small>ГАРАЖ / 01</small><b id="balance"></b></div>
   <h2></h2><p id="details"></p>
   <div id="distance"><div></div></div><div id="income"><label>За дистанцию</label><b id="reward"></b></div>
-  <button id="earnedNow" hidden></button><div id="part"></div><button id="paintOpen"><i></i>Расцветки →</button>
-  <button id="orbit" hidden></button><button id="switch" hidden></button><button id="again">На старт →</button>
+  <button id="earnedNow" hidden></button><div id="part"></div><div class="garageActions">
+  <button id="again">На старт →</button><button id="paintOpen"><i></i>Расцветки →</button>
+ </div>
+ <div class="garageActions">
+  <button id="orbit" hidden></button><button id="switch" hidden></button>
+ </div>
 <button id="home">← Главное меню</button></section>
 <dialog id="confirm" hidden><small>ГАРАЖ · УСТАНОВКА</small><h2 id="askName"></h2><p id="askEffect"></p><p id="remain"></p><div><button id="cancel">Отмена</button><button id="yes">Купить</button></div></dialog>
 <footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
@@ -450,11 +457,17 @@ const catalog=[
  [
   ['tank','Угольный бункер',[200],['Запас угля 100 → 140']],
   ['piston','Поршни',[260,390],['Тяга +8%','Тяга +8% → +16%']],
-  ['pads','Колодки',[160,240],['Сила торможения +20%','Торможение +20% → +40%']]
+  ['pads','Колодки',[160,240],['Сила торможения +20%','Торможение +20% → +40%']],
+  ['pressure','Мощность пара',[160,260],['Зона попадания 2,9 → 3,7 м','Зона попадания 3,7 → 4,5 м']],
+  ['steamTime','Длительность струи',[180,280],['Выстрел 0,4 → 0,5 с','Выстрел 0,5 → 0,6 с']],
+  ['valve','Перезарядка пушки',[140,220],['Пауза 1,5 → 1,15 с','Пауза 1,15 → 0,85 с']]
  ],[
   ['nozzle','Сопла',[300,450],['Высота прыжка 7,3 → 8,4 м','Высота прыжка 8,4 → 9,4 м']],
   ['cooler','Охлаждение',[180,270],['Пауза BOOST 4 → 3,5 с','Пауза BOOST 3,5 → 3 с']],
-  ['cell','Батарея',[220,330],['Заряд 100 → 115','Заряд 115 → 130']]
+  ['cell','Батарея',[220,330],['Заряд 100 → 115','Заряд 115 → 130']],
+  ['coil','Радиус магнита',[210,330],['Радиус на пике 24 → 27 м','Радиус на пике 27 → 30 м']],
+  ['force','Сила притяжения',[190,310],['Вдали от пика до +4 м','Вдали от пика до +8 м']],
+  ['pulse','Длина импульса',[230,350],['Поле действует ещё 0,2 с','Поле действует ещё 0,4 с']]
  ],[
   ['field','Фокус поля',[320,480],['Допуск ворот +0,3 м','Допуск +0,3 → +0,6 м']],
   ['gyro','Стабилизатор',[190,290],['Отклик по высоте ×1,5','Отклик ×1,5 → ×2']],
@@ -531,12 +544,24 @@ function magnet(c){
  if(!c.jet||c.status!=='running'||c.z<=0||c.spent)return false
  c.spent=true
  c.pulseAt=c.ticks
- c.radius=7+17*Math.max(0,1-Math.abs(c.vz)/gravity/1.05)
- c.pulled=c.drops.filter(d=>!d.taken&&Math.hypot(d.x-c.x,d.z-c.z)<=c.radius)
- for(const d of c.pulled)d.taken=true
- c.bonus+=5*c.pulled.length
- if(c.pulled.length)c.lastPickup=c.ticks
+ // Radius is set on activation. Force reduces the penalty away from the apex.
+ const offPeak=Math.min(1,Math.abs(c.vz)/gravity/1.05)
+ c.radius=24+3*c.parts.coil-(17-4*c.parts.force)*offPeak
+ c.pulseEnd=c.ticks+24*c.parts.pulse
+ c.pulled=[]
+ attract(c)
  return true
+}
+function attract(c){
+ if(!c.spent||c.ticks>c.pulseEnd||c.z<=0||c.status!=='running')return
+ for(const d of c.drops){
+  if(d.taken||Math.hypot(d.x-c.x,d.z-c.z)>c.radius)continue
+  d.taken=true
+  d.caughtAt=c.ticks
+  c.pulled.push(d)
+  c.bonus+=5
+  c.lastPickup=c.ticks
+ }
 }
 function fly(c,gas,brake,dt){
  if(c.status==='ready'&&gas&&!brake)c.status='running'
@@ -552,6 +577,7 @@ function fly(c,gas,brake,dt){
  c.zoom+=(Math.min(1,c.v/cruise)-c.zoom)*dt*3
  c.x+=c.v*dt
  c.fuel=Math.max(0,c.fuel-dt*rate(c)*(c.z>0?6.6:throttle?2.8:.7))
+  if(c.spent&&c.ticks<c.pulseEnd)attract(c)
   const gap=gates[c.next]-c.x
   if(Math.abs(gap)<=3 && c.z<3){
     c.hits++
@@ -791,9 +817,12 @@ function route(c,random=Math.random){
  return {drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
-const jetTicks=48,reloadTicks=180,chimney=1.3
+const chimney=1.3
+const steamTicks=c=>48+12*c.parts.steamTime
+const valveTicks=c=>[180,138,102][c.parts.valve]
+const steamRadius=c=>1.45+.4*c.parts.pressure
 function fireSteam(c){
- if(c.jet||c.ufo||c.status!=='running'||c.ticks-c.fired<reloadTicks)return false
+ if(c.jet||c.ufo||c.status!=='running'||c.ticks-c.fired<valveTicks(c))return false
  c.fired=c.ticks
  return true
 }
@@ -802,17 +831,18 @@ function targetGap(c){
 }
 function steamCollect(c){
  const gap=targetGap(c),age=c.ticks-c.fired
+ const jetTicks=steamTicks(c),radius=steamRadius(c),core=.42+.16*c.parts.pressure
  const live=age>=1&&age<=jetTicks
- if(live&&Math.abs(gap)<=1.45)c.clipped=true
- const direct=live&&Math.abs(gap)<=.42&&age>=12&&age<=38
+ if(live&&Math.abs(gap)<=radius)c.clipped=true
+ const direct=live&&Math.abs(gap)<=core&&age>=12&&age<=jetTicks-10
  // Wait until the core has passed before resolving a glancing hit.
- if(direct||(c.clipped&&(gap<-.42||age>=jetTicks))){
+ if(direct||(c.clipped&&(gap< -core||age>=jetTicks))){
   c.gain=direct?10:5
   c.bonus+=c.gain
   c.lastPickup=c.ticks
   c.cursor++
   c.clipped=false
- }else if(gap< -1.45)c.cursor++
+ }else if(gap< -radius)c.cursor++
 }
 
 function collect(c,held=false){
@@ -1710,7 +1740,7 @@ function jetHud(){
    b.textContent=car.spent?'ИМПУЛЬС':w>760?'МАГНИТ · пробел':'МАГНИТ'
    if(car.spent){
     const n=car.pulled.length
-    note=n?'Магнит · +'+(5*n)+' золота':'Вне радиуса'
+    note=n?'Магнит · +'+(5*n)+' золота':car.ticks<car.pulseEnd?'Магнит активен':'Вне радиуса'
     state=n?'gold':''
    }else if(peak){
     note='МАГНИТ сейчас!'
@@ -1734,14 +1764,20 @@ function jetHud(){
  return key
 }
 function flux(t,anchor,y){
- const f=(car.ticks-car.pulseAt)/54
- if(f<0||f>=1||reduced.matches)return
+ if(!car.spent||reduced.matches)return
  const cy=y-(car.z+1)*m
  ctx.save()
  ctx.strokeStyle='#a3ffff';ctx.lineWidth=2
- ctx.globalAlpha=1-f
- ctx.beginPath();ctx.arc(anchor,cy,car.radius*m*f,0,Math.PI*2);ctx.stroke()
+ for(let tick=car.pulseAt;tick<=car.pulseEnd;tick+=24){
+  const phase=(car.ticks-tick)/54
+  if(phase<0||phase>=1)continue
+  ctx.globalAlpha=1-phase
+  ctx.beginPath();ctx.arc(anchor,cy,car.radius*m*phase,0,Math.PI*2);ctx.stroke()
+ }
  for(const d of car.pulled){
+  const f=(car.ticks-d.caughtAt)/54
+  if(f<0||f>=1)continue
+  ctx.globalAlpha=1-f
   const x=anchor+(d.x-car.x)*m*(1-f)**2
   const py=cy+(car.z-d.z)*m*(1-f)**2
   ctx.beginPath();ctx.moveTo(x,py);ctx.lineTo(anchor,cy);ctx.stroke()
@@ -1751,6 +1787,7 @@ function flux(t,anchor,y){
 }
 
 function steamHud(){
+ const jetTicks=steamTicks(car),reloadTicks=valveTicks(car)
  const b=el('boost'),msg=el('signal'),age=car.ticks-car.fired
  const ready=car.status==='running'&&age>=reloadTicks
  const gap=targetGap(car),vx=car.v*Math.cos(angle(car.x))
@@ -1766,11 +1803,12 @@ function steamHud(){
  }
  if(car.ticks-car.lastPickup<84){
   msg.textContent=car.gain===10?'В яблочко! +10':'Попадание! +5'
- }else if(age>=jetTicks&&age<113&&car.lastPickup<car.fired)msg.textContent='Мимо · целься по метке'
+ }else if(age>=jetTicks&&age<Math.min(reloadTicks,jetTicks+65)&&car.lastPickup<car.fired)msg.textContent='Мимо · целься по метке'
  else if(ready&&gap<Math.max(5,vx*1.35))msg.textContent='Монета впереди · готовь пар'
  return false
 }
 function drawCannon(anchor,y){
+ const jetTicks=steamTicks(car),reloadTicks=valveTicks(car)
  const age=car.ticks-car.fired,x=anchor+chimney*m,top=y-7*m
  const a=angle(car.x),sx=anchor+m*(chimney*Math.cos(a)-3.8*Math.sin(a))
  const sy=y-m*(3.8*Math.cos(a)+chimney*Math.sin(a))
@@ -1779,7 +1817,7 @@ function drawCannon(anchor,y){
   ctx.strokeStyle=el('boost').dataset.phase==='gold'?'#ffde55':'#fff7d5'
   ctx.lineWidth=2
   ctx.setLineDash([4,4])
-  ctx.beginPath();ctx.arc(x,top,Math.max(13,m*.83),0,2*Math.PI);ctx.stroke()
+  ctx.beginPath();ctx.arc(x,top,Math.max(13,m*(.83+.16*car.parts.pressure)),0,2*Math.PI);ctx.stroke()
   ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(x,top+m);ctx.stroke()
   ctx.setLineDash([])
  }
@@ -1787,13 +1825,13 @@ function drawCannon(anchor,y){
   ctx.globalAlpha=.76
   ctx.lineCap='round'
   for(const [diameter,color] of [[1.4,'#7ddfff77'],[.74,'#fffbe6']]){
-   ctx.strokeStyle=color;ctx.lineWidth=diameter*m
+   ctx.strokeStyle=color;ctx.lineWidth=diameter*m*steamRadius(car)/1.45
    ctx.beginPath();ctx.moveTo(sx,sy);ctx.quadraticCurveTo(x,sy-m,x,top-.65*m);ctx.stroke()
   }
   if(!reduced.matches)for(let i=0;i<22;i++){
    const p=(age/29+i*.371)%1
    ctx.globalAlpha=.85*(1-p)
-   dot(sx+(x-sx)*p+Math.sin(i*65)*p*1.6*m,sy+(top-sy-m)*p,m*(.19+.59*p),'#fffdee')
+   dot(sx+(x-sx)*p+Math.sin(i*65)*p*(steamRadius(car)+.15)*m,sy+(top-sy-m)*p,m*(.19+.59*p),'#fffdee')
   }
  }
  const f=(car.ticks-car.lastPickup)/68
@@ -2259,7 +2297,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('18',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('19',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
