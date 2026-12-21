@@ -375,7 +375,7 @@ body.training #signal span{display:block;font-size:12px;margin-top:4px}
 </style>
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>23 / ШКОЛА ПИЛОТОВ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>24 / ЛАЗЕРНЫЕ РИСУНКИ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -417,7 +417,7 @@ body.training #signal span{display:block;font-size:12px;margin-top:4px}
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="recordOpen">★ Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 23</small></button><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 24</small></button><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -927,7 +927,7 @@ function route(c,random=Math.random){
   drop(hazards[2]+22,5.9)
   drop(hazards[2]+57,5.9)
  }
- return {fields:c.ufo?rings.slice(0,-1).map((g,i)=>({star:i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
+ return {fields:c.ufo?rings.slice(0,-1).map((g,i)=>({drawing:i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
 const chimney=1.3
@@ -2174,7 +2174,7 @@ function indicators(){
    const field=car.fields.find(f=>!f.done&&f.x-car.x<16&&f.x-car.x> -4)
    if(field){
     const delta=field.z+4.5-car.z
-    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними НЛО':'▼ Опусти НЛО'):field.star?'Держи ЛУЧ · нарисуй звезду +10':'Держи ЛУЧ · подними корову +10'
+    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними НЛО':'▼ Опусти НЛО'):field.drawing?'Держи ЛУЧ · '+artFor(field).name+' +10':'Держи ЛУЧ · подними корову +10'
     mark(Math.abs(delta)>1?delta>0?'gas':'brake':'boost')
    }
   }
@@ -2347,7 +2347,7 @@ const school=el('school')
 const drills=[
  ['Эра пара','Выстрели паром, разбей броню на скорости и затормози перед детонатором.'],
  ['RIFT GT','Перепрыгни барьер, пробей капсулу кузовом и притяни монеты магнитом.'],
- ['НЛО','Пройди ворота, собери монеты и капсулу лучом. Подними корову и начерти звезду лазером.']
+ ['НЛО','Пройди ворота, собери монеты и капсулу лучом. Подними корову и обведи рисунок лазером.']
 ]
 function schoolPage(title,note,items){
  release();motor(false);mark('')
@@ -2388,14 +2388,14 @@ function practice(i){
  Object.assign(car,start(),route(p,()=>.5),p.jet?newJet():p.ufo?newShip():newRun(),{
   x:i?0:22,z:i===2?4.5:0,jet:p.jet,ufo:p.ufo,parts:p.parts,cycle:3,guard:false,counted:true
  })
- if(i===2)car.fields.splice(1,0,{star:true,x:103,z:-2.5,p:0,done:false})
+ if(i===2)car.fields.splice(1,0,{drawing:true,x:103,z:-2.5,p:0,done:false})
  draw(performance.now())
 }
 function lessonReport(miss){
  const i=training.i
  const buttons=[[miss?'Повторить':'Ещё раз','',()=>practice(i)],['Выбрать урок','',chooseSchool]]
  if(!miss&&i<2)buttons.unshift(['Дальше · '+drills[i+1][0],'',()=>practice(i+1)])
- schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Монета собрана, броня разбита. Детонатор пройден на безопасной скорости.','Барьер позади! Кузов разбил капсулу, магнит собрал золото.','Ворота пройдены, золото и капсула собраны. Корова на борту, звезда нарисована!'][i],buttons)
+ schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Монета собрана, броня разбита. Детонатор пройден на безопасной скорости.','Барьер позади! Кузов разбил капсулу, магнит собрал золото.','Ворота пройдены, золото и капсула собраны. Корова на борту, рисунок готов!'][i],buttons)
 }
 function trainingRate(){
  if(car.ufo)return car.x<6||car.x>32?.44:.92
@@ -2418,9 +2418,9 @@ function coach(ended){
   const dz=rings[0].z-car.z
   if(car.fields[1].done)return lessonReport()
   if(car.fields[0].done){
-   if(car.x>110||car.locked)return lessonReport("Отпусти луч после захвата коровы и включи его снова над звездой.")
+   if(car.x>110||car.locked)return lessonReport("Отпусти луч после захвата коровы и включи его снова над рисунком.")
    if(car.x<94)return cue("","Отпусти ЛУЧ · корова на борту","Дальше — рисунок на склоне","go")
-   return cue("boost","Зажми ЛУЧ над звездой","Лазер обведёт рисунок на холме · +10","gold")
+   return cue("boost","Зажми ЛУЧ · "+artFor(car.fields[1]).name,"Обведи рисунок на холме · +10","gold")
   }
   if(car.x>rings[0].x+29)return lessonReport('Опусти тарелку до высоты ворот и держи луч без перерыва над коровой.')
   if(car.locked)return lessonReport('Луч перегрелся. Включи его по сигналу и отпусти после капсулы.')
@@ -2671,24 +2671,59 @@ function hills(cx,scale,project){
   ctx.lineWidth=j?1:2;ctx.strokeStyle=j?'#9697ff59':'#80eed1';ctx.stroke()
  }
 }
-function traceStar(f,x,y,cx,scale,project){
- const r=1.84*scale
- const point=i=>[x+r*Math.sin(i*4*Math.PI/5),y-r*.73*Math.cos(i*4*Math.PI/5)]
+// Precompute distance along each contour so the laser moves at a constant speed.
+const patterns=[
+ ['Сердце','#ff86bb',[[0,8],[-8,0],[-8,-4],[-5,-7],[-3,-7],[0,-4],[3,-7],[5,-7],[8,-4],[8,0]]],
+ ['Молния','#ffed66',[[1,-9],[7,-9],[2,-2],[7,-2],[-5,9],[-2,2],[-7,2]]],
+ ['Кристалл','#68faff',[[-9,-3],[-5,-7],[5,-7],[9,-3],[0,8],[-9,-3],[-4,-3],[0,-7],[4,-3],[0,8],[-4,-3],[9,-3]]],
+ ['Корона','#ffbc4c',[[-8,6],[-10,-6],[-4,0],[0,-8],[4,0],[10,-6],[8,6]]],
+ ['Бесконечность','#cb9aff',Array.from({length:64},(_,i)=>[10*Math.sin(i*Math.PI/32),5*Math.sin(i*Math.PI/16)])],
+ ['Звезда','#fff18b',Array.from({length:5},(_,i)=>[9*Math.sin(i*4*Math.PI/5),-9*Math.cos(i*4*Math.PI/5)])]
+].map(([name,color,points])=>{
+ let length=0
+ const segments=points.map(([x,y],i)=>{
+  const [a,b]=points[(i+1)%points.length],size=Math.hypot(a-x,b-y)
+  length+=size
+  return {x,y,dx:a-x,dy:b-y,size}
+ })
+ return {name,color,segments,length}
+})
+let artCursor=0
+try{
+ const saved=Number(localStorage.getItem('epoch-next-art'))
+ if(Number.isInteger(saved)&&saved>=0)artCursor=saved%patterns.length
+}catch{}
+// Only advance when a drawing comes into view. Garage previews never consume it.
+function artFor(field){
+ if(!field.art){
+  field.art=patterns[artCursor]
+  artCursor=(artCursor+1)%patterns.length
+  try{localStorage.setItem('epoch-next-art',String(artCursor))}catch{}
+ }
+ return field.art
+}
+function traceDrawing(f,x,y,cx,scale,project){
+ const {color,segments,length}=artFor(f),unit=scale*.235
  ctx.save();ctx.lineJoin=ctx.lineCap='round'
- for(const p of [1,f.p]){
-  ctx.beginPath();ctx.moveTo(...point(0))
-  let a=point(0)
-  for(let i=0;i<5*p;i++){
-   const b=point(i+1),q=Math.min(1,5*p-i)
-   a=a.map((v,j)=>v+(b[j]-v)*q);ctx.lineTo(...a)
+ for(const lit of [false,true]){
+  if(lit&&!f.p)continue
+  let left=length*(lit?f.p:1),u=x,v=y
+  ctx.beginPath();ctx.moveTo(x+segments[0].x*unit,y+segments[0].y*unit*.81)
+  for(const s of segments){
+   const k=Math.min(1,left/s.size)
+   u=x+(s.x+s.dx*k)*unit;v=y+(s.y+s.dy*k)*unit*.81
+   ctx.lineTo(u,v)
+   left-=s.size
+   if(left<=0)break
   }
-  ctx.strokeStyle=p===1&&!f.done?'#c0fcff91':'#ffed90'
-  ctx.lineWidth=p===1&&!f.done?1.8:3
-  ctx.shadowBlur=9;ctx.shadowColor='#ff47cb';ctx.stroke()
-  if(p>0&&p<1){
-   ctx.beginPath();ctx.moveTo(cx,project(car.z));ctx.lineTo(...a)
-   ctx.strokeStyle='#ff65dd';ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()
-   dot(...a,3,'#fff')
+  if(!lit||f.done)ctx.closePath()
+  ctx.strokeStyle=lit?color:'#d9ffffa8'
+  ctx.lineWidth=lit?3.2:1.8
+  ctx.shadowBlur=lit?10:0;ctx.shadowColor=color;ctx.stroke()
+  if(lit&&!f.done){
+   ctx.beginPath();ctx.moveTo(cx,project(car.z));ctx.lineTo(u,v)
+   ctx.strokeStyle=color;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()
+   dot(u,v,3,'#fff')
   }
  }
  ctx.restore()
@@ -2697,8 +2732,8 @@ function meadow(cx,scale,project){
  for(const f of car.fields){
   const x=cx+(f.x-car.x)*scale,y=project(f.z)
   if(x< -scale*5||x>w+scale*5)continue
-  if(f.star)traceStar(f,x,y+scale*2.15,cx,scale,project)
-  if(f.star&&!f.done)continue
+  if(f.drawing)traceDrawing(f,x,y+scale*2.35,cx,scale,project)
+  if(f.drawing&&!f.done)continue
   ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
   const age=car.ticks-f.at
   if(f.done){
@@ -2753,7 +2788,7 @@ function course(t){
     }
     oval(x,project(gate.z),scale*.24,scale*.24,'#80ffcc')
   }
-  if(!car.fields.some(f=>f.star&&f.p>0&&!f.done))beamView(cx,scale,project)
+  if(!car.fields.some(f=>f.drawing&&f.p>0&&!f.done))beamView(cx,scale,project)
   meadow(cx,scale,project)
   if(car.capsules.length)skyArmor(cx,scale,project)
   drawCoins(t,cx,scale,(_,z)=>project(z))
@@ -2829,7 +2864,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('23',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('24',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
