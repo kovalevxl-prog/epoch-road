@@ -648,7 +648,14 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #badLink{width:min(360px,92vw);border:1px solid #9887eb;border-radius:20px;background:#161539;color:white;padding:20px}
 #badLink button{width:100%;background:#80f5d6;color:#143341;height:48px}
 </style>
-<dialog id="evolution" aria-labelledby="evoTitle">
+<style>
+#pace:not([hidden]){display:flex;justify-content:space-between;gap:3px;margin-top:6px;line-height:1.25;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#delta{color:#d9e4ff}#delta[data-lead=ahead]{color:#67ffd1}#delta[data-lead=behind]{color:#ff989f}
+#target{color:#ffda71}
+@media(max-width:370px),(max-height:580px),(min-width:951px) and (max-width:1090px){#pace:not([hidden]){font-size:10px}}
+@media(min-height:581px) and (max-width:950px){body:has(#pace:not([hidden])) :is(#signal,#garage){top:179px}}
+@media(min-width:951px) and (min-height:581px){body:has(#pace:not([hidden])) #signal{top:max(102px,17%)}}
+</style><dialog id="evolution"  aria-labelledby="evoTitle">
 <button id="evoBack">В меню</button><small id="evoLabel"></small>
 <h2 id="evoTitle">Эволюция</h2><p id="evoIntro"></p>
 <aside><label><input type="checkbox" id="evoHelp"> Подсказки</label><button id="evoSchool">▶ 18 уроков</button></aside>
@@ -676,7 +683,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35.5 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.6 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -710,7 +717,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35.5 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.6 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -765,7 +772,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.5</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.6</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -788,7 +795,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </main>
 <header><section><strong>EPOCH ROAD</strong><small>01 / STEAM</small></section><output>0 м</output><button id="reset" aria-label="Сначала">↻</button></header>
 
-<div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Время заезда"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div></div>
+<div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Время заезда"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div><div id="pace" hidden><b id="delta"></b><b id="target"></b></div></div>
 
 <button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
@@ -814,7 +821,7 @@ function refuel(c,amount){
 }
 const units=n=>String(Math.round(n*10)/10).replace('.',',')
 const refillText=n=>n<.05?'Полный бак':'+'+units(n)
-const {timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
+const {paceSlot,paceTick,validSplits,timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
 const height = x => 2.7*Math.sin(x/10-1.5)+1.1*Math.sin(x/4.5)+0.32*Math.cos(x/2.2)
 // Both tracks meet with the same height and tangent.
 function rail(x,fork,upper=fork?.upper){
@@ -835,7 +842,7 @@ const routeLength=c=>c.jet?1300:c.ufo?1150:665
 const finish=665, hazards=[70,155,240], safeSpeed=28/3.6
 const burn=1.16, largeTank=140
 function newRun(capacity=100){
-  return {rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,centers:0,score:null,refilled:0,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
+  return {rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,splits:[0],centers:0,score:null,refilled:0,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
 }
 function update(car,gas,brake,dt){
   if(car.status==='ready' && gas && !brake)car.status='running'
@@ -966,9 +973,19 @@ function goalMet(c){
  return c.ufo?c.delivered:c.jet?c.landed:c.warned>=2
 }
 // Scores compare the same era and difficulty tier. Layout jitter and garage upgrades are part of the race.
+const paceSlot=c=>3*(Math.min(6,c.cycle)-1)+(c.ufo?2:c.jet?1:0)
+// First passage of each 50 m checkpoint at 120 Hz. Portal jumps cross several marks in one tick.
+function paceTick(c){
+ if(c.x>=50*c.splits.length||c.status==='won')c.splits.push(c.ticks)
+}
+function validSplits(v,i){
+ const a=v.splits
+ return Array.isArray(a)&&a.length===[15,27,24][i%3]&&a[0]===0&&a.at(-1)===v.ticks&&
+  a.every((n,j)=>Number.isSafeInteger(n)&&(!j||n>=a[j-1]))
+}
 const timeLimits=run=>run.jet?(run.cycle===1?[95,84,77]:[81,71,64]):[90,76,67]
 function scoreFinish(player,run){
- const i=3*(Math.min(6,run.cycle)-1)+(run.ufo?2:run.jet?1:0)
+ const i=paceSlot(run)
  const table=player.paces??=Array(18).fill(null)
  const prev=table[i],best=prev?.ticks||0
  const limits=timeLimits(run)
@@ -983,10 +1000,17 @@ function scoreFinish(player,run){
  const reference=Math.min(best,limits[0]*120)
  const extra=run.ufo||!record?0:Math.min(80,10*Math.max(0,Math.floor((reference-run.ticks)*100/reference)))
  table[i]={ticks:best?Math.min(best,run.ticks):run.ticks,medal:Math.max(paid,medal)}
+ if(!best||best>=run.ticks){
+  if(validSplits(run,i))table[i].splits=run.splits.slice()
+  else if(best===run.ticks&&prev.splits)table[i].splits=prev.splits
+ }else if(prev.splits)table[i].splits=prev.splits
  const display=t=>(t/120).toFixed(2).replace('.',',')+' с'
  const medalText=['Без медали','Бронза','Серебро','Золото'][medal]+(podium?' +'+podium:'')
- const change=!best?'Первый финиш':record?'Рекорд · быстрее на '+(improvement<.1?'<0,1':units(improvement))+'%'+(extra?' · +'+extra:''):'Лучшее '+display(best)
- run.score={medalText,change,extra,podium,summary:display(run.ticks)+' · '+medalText,accuracy:'По центру '+(run.centers||0)+'/'+run.next+(run.pairs?.length?' · Порталы '+run.transits+'/'+run.pairs.length:'')}
+ const change='Первый финиш'
+ const diff=best?run.ticks-best:0
+ const comparison=!best?change:diff===0?'Повтор рекорда':diff>0?'Позже на '+display(diff)+' · рекорд '+display(best):
+  'Рекорд · −'+display(-diff)+' ('+(improvement<.1?'<0,1':units(improvement))+'%)'+(extra?' · +'+extra:'')
+ run.score={medalText,change:comparison,extra,podium,summary:display(run.ticks)+' · '+medalText,accuracy:'По центру '+(run.centers||0)+'/'+run.next+(run.pairs?.length?' · Порталы '+run.transits+'/'+run.pairs.length:'')}
  return podium+extra
 }
 function settle(player,run){
@@ -1194,7 +1218,7 @@ function rewind(player,c){
   return true
 }
 
-return {timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
+return {paceSlot,paceTick,validSplits,timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
 const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d')
 function readLocal(key,fallback){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
@@ -1316,7 +1340,7 @@ function normalizeGame(data){
  p.schema=35
  if(Array.isArray(data?.paces))p.paces=Array.from({length:18},(_,i)=>{
   const v=data.paces[i]
-  return Number.isSafeInteger(v?.ticks)&&v.ticks>0&&Number.isInteger(v.medal)&&v.medal>=0&&v.medal<=3?{ticks:v.ticks,medal:v.medal}:null
+  return Number.isSafeInteger(v?.ticks)&&v.ticks>0&&Number.isInteger(v.medal)&&v.medal>=0&&v.medal<=3?{ticks:v.ticks,medal:v.medal,...(validSplits(v,i)?{splits:v.splits.slice()}:{})}:null
  })
  const replay=data?.replay
  if(typeof replay?.key==='string'&&replay.key.length<150&&Number.isInteger(replay.ticks)&&
@@ -1992,7 +2016,7 @@ function wagon(t){
  if(car.cycle>=4)for(const y of [-60,-55]){
   box(-15,y,11,2,'#ffb242');poly('#ffe07b',-7,y+1,0,y-2,0,y+4)
  }
- ctx.fillStyle='#ffe39b';ctx.fillText('34',-41,-30.5)
+ ctx.fillStyle='#ffe39b';ctx.fillText('ER',-41,-30.5)
  poly(ink,-74,-62,-67,-66,-22,-66,-18,-58,-67,-58)
  poly(red,-72,-62,-65,-65,-23,-65,-20,-61)
  box(-71,-62,51,1.6,trim)
@@ -2192,7 +2216,7 @@ function report(s,finishNow=false){
  el('recapTitle').textContent=s.done?'Разлом открыт!':'Круг в пути'
  el('lapRoute').textContent=s.done?'3 эпохи · '+(s.course?s.course+' м':'смена трасс'):'Эпох пройдено: '+(player.orbit?2:player.unlocked?1:0)+' из 3'
  if(s.done&&s.id<=5)el('lapRoute').textContent='Дальше · '+lessons[s.id].map(l=>l[0]).join(' / ')
- if(finishNow&&car.ufo&&car.score)el('lapRoute').textContent=el('lapRoute').textContent+' · UFO '+car.score.summary+' · '+car.score.accuracy
+ if(finishNow&&car.ufo&&car.score)el('lapRoute').textContent=el('lapRoute').textContent+' · UFO '+car.score.summary+' · '+car.score.accuracy+' · '+car.score.change
  el('lapDust').innerHTML=finishNow?Array.from({length:38},(_,i)=>'<i style="left:'+((i*37)%100)+'%;top:'+((i*13)%56)+'%;--fall:'+(30+i*9%95)+'px;animation-delay:'+(i%11*.05)+'s;background:'+['#f9ca70','#8bfadd','#fa96be'][i%3]+'"></i>').join(''):''
  el('medalStars').setAttribute('aria-label',s.done?stars+' из 3 звёзд':'Оценка после финиша')
  Array.from(el('medalStars').querySelectorAll('b')).forEach((node,i)=>node.classList.toggle('lit',i<stars))
@@ -2343,7 +2367,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 куска угля паром','2 дальних баллона магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35.5 / MEMORIES   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.6 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -3292,7 +3316,31 @@ function comboHud(){
  badge.dataset.combo=mode
  if(n&&!reduced.matches)badge.animate?.([{transform:'scale(.95)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],210)
 }
+function paceHud(){
+ const row=el('pace')
+ row.hidden=!!(training||outing)
+ if(row.hidden)return
+ const best=player.paces?.[paceSlot(car)],a=best?.splits
+ const delta=el('delta'),goal=el('target')
+ const fmt=t=>(t/120).toFixed(1).replace('.',',')+' с'
+ let lead='',label=best?'Рекорд '+fmt(best.ticks):'Первый заезд'
+ if(a&&car.splits.length>1){
+  const m=car.splits.length-1
+  const gap=Math.round((car.splits[m]-a[m])/12)*12
+  lead=gap>0?'behind':gap<0?'ahead':''
+  label=gap?(gap>0?'Позади +':'Впереди −')+fmt(Math.abs(gap)):'Вровень с рекордом'
+ }
+ if(delta.dataset.lead!==lead)delta.dataset.lead=lead
+ if(delta.textContent!==label)delta.textContent=label
+ if(car.ufo){
+  delta.textContent=car.hits?'Был удар':'Без ударов'
+  delta.dataset.lead=car.hits?'behind':'ahead'
+ }
+ const target=car.ufo?(car.hits?'Золото упущено':'★ Центр '+car.centers+'/'+Math.ceil(rings.length*.75)+(car.pairs.length?' · Порталы '+Math.min(2,car.transits)+'/2':'')):'Золото ≤ '+timeLimits(car)[2]+' с'
+ if(goal.textContent!==target)goal.textContent=target
+}
 function indicators(){
+  paceHud()
   comboHud()
   el('gold').textContent=(car.ticks/120).toFixed(1).replace('.',',')+' с'
   document.body.classList.toggle('jet',car.jet || car.ufo)
@@ -4162,7 +4210,7 @@ function frame(t){
      const accelerating=inputs.gas.size&&!inputs.brake.size&&car.v>oldSpeed
      car.draft=Math.max(0,Math.min(1,car.draft+dt*(accelerating?6:-3)))
     }
-    if(active||car.status==='running'){car.ticks++;collect(car,beamKeys.size>0);if(car.ufo)sampleFlight(car)}
+    if(active||car.status==='running'){car.ticks++;if(!training&&!outing)paceTick(car);collect(car,beamKeys.size>0);if(car.ufo)sampleFlight(car)}
     acc-=dt
   }
   if(car.ufo&&car.warpTick!==previousWarp){
@@ -4484,7 +4532,42 @@ function drawCow(lift=0,run=0){
  ctx.restore()
 }
 // Angles are absolute for the limbs so gravity still pulls on them as the chest rises.
+// Coordinates relative to the hips. Upper body rolls back, lower legs and hair keep hanging.
+function rescueWoman(p,t){
+ const q=Math.min(1,p*1.22),lift=q*q*(3-2*q),down=1-lift
+ const drift=lift*Math.sin(.82*t),roll=-1.43*down+.022*drift
+ const near='#111343',far='#252259',rim='#574d97'
+ ctx.save();ctx.scale(.017,.017);ctx.translate(-14*lift,-12*lift)
+ ctx.lineJoin=ctx.lineCap='round'
+ function leg(back){
+  const a=(back?-.09:.15)*down+(back?1.43:1.31)*lift
+  ctx.save();ctx.translate(back?5:-5,back?1:0);ctx.rotate(a)
+  ink('M-7 -3 Q-10 7 -6 18 L-4 31 Q0 36 5 31 C6 16 11 4 6 -4Z',back?far:near)
+  ctx.translate(0,30);ctx.rotate(-a+(back?-.10:-.05)*lift+.03*drift)
+  ink('M-4 -1 Q-4 -5 2 -4 Q5 -3 3 10 L2.5 30 5 34 4 36 -12 36 Q-14 34 -11 33 L-3 30 Q-2 18 -4 13Z',back?far:near)
+  ctx.restore()
+ }
+ function arm(back){
+  ctx.save();ctx.rotate(roll);ctx.translate(back?40:28,back?-2:-3)
+  const a=back?.68:.62
+  ctx.rotate(-roll+(back?.24:-2.34)*down+a*lift+.03*drift)
+  ink('M-4 0 Q-3 -6 2 -4 Q6 -3 4 5 L2 24 Q0 27 -2 24 L-4 7Z',back?far:near)
+  ctx.translate(0,23);ctx.scale(1,back?.85:1.18);ctx.rotate((back?.12:.36)*lift+.035*drift)
+  ink('M-2 0 Q0 -3 2 0 L2.6 7 1.8 20 3 24 2 31 0 32 -2 31 -3 26 -2 20Z',back?far:near)
+  ctx.restore()
+ }
+ leg(true);arm(true);leg(false)
+ ctx.save();ctx.rotate(roll)
+ ink('M-7 5 Q-13 -5 -4 -8 Q5 -11 17 -10 L23 -10 Q29 -16 36 -12 L46 -6 54 -9 56 0 43 2 Q33 8 24 3 Q19 0 15 5 Q10 11 -7 5Z',near)
+ ink('M-4 -7 Q8 -10 20 -9 L13 -7Z M25 -10 Q32 -15 39 -9 L32 -10Z',rim)
+ ctx.translate(59,-1)
+ ctx.rotate(-roll+.05*drift)
+ ink('M-9 -5 L-11 -8 -9 -11 -5 -10 -3 -14 0 -12 Q10 -14 13 -8 C16 0 12 4 15 12 L14 22 10 27 Q1 28 -8 22 L-12 17 Q-8 18 -10 8 Q-12 3 -9 -5Z',near)
+ ink('M9 -8 Q15 -3 11 17 Q12 0 9 -8 M-7 6 Q-8 21 -2 23 L-5 21Z',far)
+ ctx.restore();arm(false);ctx.restore()
+}
 function traveler(woman,p,t){
+ if(woman)return rescueWoman(p,t)
  const q=p*p*(3-2*p),sway=Math.sin(t)*q
  const tilt=q*(woman?1.49:-.34)+.035*sway
  const shadow='#0d1027',edge=woman?'#b2afff':'#ffd791',skin=woman?'#80517c':'#ad6d57'
@@ -4759,7 +4842,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('34',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('ER',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
