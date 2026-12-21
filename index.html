@@ -372,10 +372,80 @@ body:not(.jet) #signal[data-phase=late]{color:white;background:#a32136;border:1p
 body.training #signal{width:max-content;max-width:92vw;white-space:normal;pointer-events:none;font:bold 15px/1.25 system-ui}
 body.training #signal span{display:block;font-size:12px;margin-top:4px}
 @media(max-height:580px){body.training #signal{max-width:49vw;font-size:13px;top:55px;padding:5px 10px}}
+#menu #artOpen{position:absolute;top:calc(max(5%,env(safe-area-inset-top)) + 52px);right:6%;height:44px;width:203px;color:#f6cbff;border-color:#cf8bff;background:#201c3bea;font-size:15px;padding:0}
+#artCount{color:#f2aeff;font-weight:900}
+@media(min-aspect-ratio:4/5) and (max-width:960px){
+ #menu #recordOpen{width:112px}
+ #menu #artOpen{width:128px;right:calc(6% + 120px);top:calc(max(5%,env(safe-area-inset-top)) + 50px)}
+}
+@media(max-aspect-ratio:4/5){
+ #menu #awards,#menu #recordOpen,#menu #artOpen{top:auto;bottom:calc(max(3%,env(safe-area-inset-bottom)) + clamp(56px,10vh,80px) + 8px);font-size:clamp(11px,3.2vw,15px);padding:0;gap:4px}
+ #menu #awards{left:5%;width:35%}
+ #awards svg{display:none}
+ #menu #artOpen{right:28%;width:30%}
+ #menu #recordOpen{width:21%}
+ #awardCount,#artCount{font-size:inherit}
+}
+#albumBox{border:1px solid #526488;border-radius:24px;padding:18px;color:#f5f8ff;background:radial-gradient(ellipse at top left,#30305b,transparent 65%),#0a142b;width:min(94vw,480px);box-sizing:border-box;max-height:90dvh;overflow:auto;overscroll-behavior:contain;font:600 14px/1.4 system-ui}
+#albumBox,#albumBox *{touch-action:pan-y}
+#albumBox::backdrop{background:#04091ad9}
+#albumBox small{color:#9cf5ff;margin:0}
+#albumBox h2{font:italic 900 clamp(21px,6vw,30px) Arial;margin:6px 0}
+#albumClose{float:right;border:1px solid #7083ab;width:44px;height:44px;border-radius:50%;font-size:24px;background:#111c37;box-shadow:none}
+#albumBox p{color:#ccd5ef;margin:12px 0}
+#artGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#artGrid article{background:#0c162b;border:1px solid #304361;border-radius:15px;text-align:center;padding:10px 2px;color:#a4b5cf;font-size:clamp(12px,3.4vw,15px)}
+#artGrid article.found{color:white;border-color:var(--ink);background:linear-gradient(155deg,#1a2444,#101b37)}
+#artGrid svg{display:block;width:76px;height:48px;margin:0 auto 5px;color:#607192;stroke-dasharray:2 1.4}
+#artGrid .found svg{color:var(--ink);filter:drop-shadow(0 0 4px var(--ink));stroke-dasharray:none}
+#artGrid span{display:block;font:600 12px system-ui;margin-top:3px}
+#artGrid .found span{color:var(--ink)}
+#artReward{background:#392c27;color:#ffd681;border:1px solid #906d44;padding:11px;border-radius:12px;text-align:center;margin-top:12px}
+#artReward.complete{background:#103b39;color:#89ffcf;border-color:#4edcbe}
+@media(max-height:550px) and (min-width:560px){#albumBox{width:90vw;padding:10px 16px}#artGrid{grid-template-columns:repeat(3,1fr)}#artGrid article{padding:4px}#artGrid svg{width:55px;height:32px}#albumBox p{margin:6px 0}#artReward{margin-top:6px;padding:6px}}
+#menu h1{color:#f1ffff;text-shadow:0 .045em #0c344c,0 0 .26em #59faff70}
+#menu h1 i{color:#ff81cc;text-shadow:0 .045em #5e174c,0 0 .26em #ff44bd94}
+#menu .edition #release{transform:none;box-shadow:0 0 14px #54ffe749;border-radius:13px}
+#menu .actions #play{box-shadow:inset 0 1px #ffffffb0,0 3px 0 #0b1a34,0 0 15px color-mix(in srgb,var(--accent) 35%,transparent)}
+#menu .actions button:not(#play),#menu nav button,#menu #recordOpen,#menu #awards,#menu #artOpen{background:#0c1830ef}
+#menu nav button[aria-pressed=true]{background:linear-gradient(135deg,#293860,#111d30);box-shadow:inset 0 -3px var(--accent),0 0 14px #6df7fe33}
+#menu #rule{color:#f3ffff;text-shadow:0 2px 4px #06132a,0 0 8px #06132a}
+#menu nav button:disabled{color:#b1bed4}
+#artMeter{display:flex;gap:5px;clear:both;padding-top:6px}
+#artMeter i{height:5px;flex:1;border-radius:8px;background:#344061}
+#albumBox #artReward{font-size:14px}
+#albumBox p{font-size:14px;line-height:1.3}
+#albumBox #albumClose:focus:not(:focus-visible){outline:none}
+#albumBox #albumClose:focus-visible{outline:2px solid #8eeaff;outline-offset:1px}
+#artGrid article.found{background:radial-gradient(ellipse at top,color-mix(in srgb,var(--ink) 17%,#111934),#0c162b 85%)}
+@media(max-aspect-ratio:4/5){
+ #menu .brand{top:max(4%,env(safe-area-inset-top))}
+ #menu nav b{font-size:clamp(10px,2.7vw,13px)}
+ #menu nav span{font-size:clamp(13px,3.7vw,17px)}
+ #menu #awards,#menu #recordOpen,#menu #artOpen{font-size:clamp(11px,3.35vw,15px)}
+ #menu .actions{gap:6px}
+ #menu .actions button{font-size:clamp(12px,3.55vw,16px)}
+}
+@media(max-height:550px) and (min-width:560px){
+ #albumBox #artMeter{padding-top:1px}
+ #albumBox h2{margin:2px 0}
+ #albumBox p{font-size:12px}
+ #albumBox #artReward{font-size:12px}
+ #menu nav{bottom:max(3%,env(safe-area-inset-bottom))}
+ #menu .actions{bottom:calc(max(3%,env(safe-area-inset-bottom)) + clamp(55px,12vh,90px) + 9px)}
+}
 </style>
+<dialog id="albumBox" aria-labelledby="albumTitle">
+<button id="albumClose" aria-label="Закрыть коллекцию">×</button>
+<small>НЛО · ЛАЗЕРНЫЙ АЛЬБОМ</small>
+<h2 id="albumTitle"></h2><div id="artMeter" aria-hidden="true"></div>
+<p>В полёте на НЛО держи ЛУЧ до конца контура. В обучении рисунки не сохраняются.</p>
+<div id="artGrid"></div><div id="artReward"></div>
+</dialog>
+
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>24 / ЛАЗЕРНЫЕ РИСУНКИ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>25 / КОЛЛЕКЦИЯ РИСУНКОВ</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">Следующий трек ›</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -415,9 +485,9 @@ body.training #signal span{display:block;font-size:12px;margin-top:4px}
 <p role="status" id="transferMessage"></p>
 <button hidden id="confirmTransfer">Перенести и открыть игру</button>
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
-<main id="menu"><button id="recordOpen">★ Рекорды</button>
+<main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 24</small></button><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
+  <div class="brand"><div class="edition"><button id="release">▶ Обучение <small>✦ ВЕРСИЯ 25</small></button><button id="chapter"></button></div><h1>EPOCH<i>ROAD</i></h1><p id="rule"></p></div>
   <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>Эра пара</span></button>
@@ -779,6 +849,7 @@ function load(){
 function normalizeGame(data){
  const p=profile(data)
  p.aimLessons=Number.isInteger(data?.aimLessons)?Math.max(0,Math.min(3,data.aimLessons)):0
+ p.album=Number.isInteger(data?.album)&&data.album>=0&&data.album<=63?data.album:0
  p.honors=restoreHonors(data,p)
  p.lap=lapData(p.cycle,data?.lap,!!(p.unlocked||p.coins||p.upgraded||p.cycle>1))
  if(!p.orbit||!p.ufo)p.lap.done=false
@@ -927,7 +998,7 @@ function route(c,random=Math.random){
   drop(hazards[2]+22,5.9)
   drop(hazards[2]+57,5.9)
  }
- return {fields:c.ufo?rings.slice(0,-1).map((g,i)=>({drawing:i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
+ return {artNotice:"",artTick:-1000,fields:c.ufo?rings.slice(0,-1).map((g,i)=>({drawing:i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
 const chimney=1.3
@@ -1004,7 +1075,7 @@ window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
   if(el('school').open)return
   if(training&&e.code==='Escape')return leaveSchool()
-  if(transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
+  if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
   if(!menu.hidden){
     if(e.code==='Enter' && e.target===document.body)el('play').click()
     return
@@ -1439,7 +1510,7 @@ function showMenu(){
   eras.forEach((b,i)=>{
     b.disabled=![true,player.unlocked,player.orbit][i]
     b.setAttribute('aria-pressed',i===current)
-    b.querySelector('b').textContent='0'+(i+1)+' / '+(b.disabled?'Закрыто':i===current?'Выбрано':'Открыто')
+    b.querySelector('b').textContent=b.disabled?(i===1?'После эры пара':'После RIFT GT'):'0'+(i+1)+' / '+(i===current?'Выбрано':'Открыто')
   })
 }
 eras.forEach((b,i)=>b.onclick=()=>{
@@ -1779,6 +1850,7 @@ function openGarage(ended){
       el('earnedNow').hidden=false
       el('earnedNow').textContent='★ '+fresh.join(' · ')+'  ›'
     }
+    if(car.artNotice)el('details').textContent+=' · Рисунки '+car.artNotice
     const coins=settle(player,car)
     bankRun(player,car,coins)
     rememberLap(player,player.lap)
@@ -2174,9 +2246,14 @@ function indicators(){
    const field=car.fields.find(f=>!f.done&&f.x-car.x<16&&f.x-car.x> -4)
    if(field){
     const delta=field.z+4.5-car.z
-    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними НЛО':'▼ Опусти НЛО'):field.drawing?'Держи ЛУЧ · '+artFor(field).name+' +10':'Держи ЛУЧ · подними корову +10'
+    el('signal').textContent=Math.abs(delta)>1?(delta>0?'▲ Подними НЛО':'▼ Опусти НЛО'):field.drawing?((player.album&(1<<patterns.indexOf(artFor(field))))?'✓ ':'Новый · ')+field.art.name+' · ЛУЧ +10':'Держи ЛУЧ · подними корову +10'
     mark(Math.abs(delta)>1?delta>0?'gas':'brake':'boost')
    }
+  }
+  if(!training&&car.ufo&&!ended){
+   const tracing=car.fields.find(f=>f.drawing&&f.p>0&&!f.done)
+   if(tracing)el('signal').textContent=artFor(tracing).name+' · держи ЛУЧ · '+Math.floor(tracing.p*100)+'%'
+   if(car.ticks-car.artTick<185)el('combo').textContent=car.artNotice
   }
   if(training)return coach(ended)
   if(ended && result.hidden)openGarage(true)
@@ -2380,7 +2457,7 @@ function leaveSchool(){
 }
 function practice(i){
  const p={...profile(null),cycle:3,jet:i===1,ufo:i===2}
- training={i,movie:training?.movie??movie}
+ training={i,movie:training?.movie??movie,previewIndex:artCursor}
  school.close();release();menu.hidden=true;movie=-1;acc=0
  document.body.classList.add('training')
  el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из обучения')
@@ -2388,7 +2465,7 @@ function practice(i){
  Object.assign(car,start(),route(p,()=>.5),p.jet?newJet():p.ufo?newShip():newRun(),{
   x:i?0:22,z:i===2?4.5:0,jet:p.jet,ufo:p.ufo,parts:p.parts,cycle:3,guard:false,counted:true
  })
- if(i===2)car.fields.splice(1,0,{drawing:true,x:103,z:-2.5,p:0,done:false})
+ if(i===2)car.fields.splice(1,car.fields.length-1,{drawing:true,x:103,z:-2.5,p:0,done:false})
  draw(performance.now())
 }
 function lessonReport(miss){
@@ -2458,7 +2535,7 @@ function coach(ended){
 
 function frame(t){
   if(el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
-  if(transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
+  if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
   acc+=Math.min(.1,(t-last)/1000)*(training?trainingRate():1);last=t
   if(!menu.hidden || !result.hidden){
     acc=0
@@ -2483,6 +2560,7 @@ function frame(t){
     if(active||car.status==='running'){car.ticks++;collect(car,beamKeys.size>0)}
     acc-=dt
   }
+  if(car.ufo&&!training&&car.bonus>beforeBonus)recordDrawings()
   if(previous==='ready'&&car.status==='running')beginRadio()
   if(car.capIndex!==oldCaps)fx(car.capsules[oldCaps].broken?'shatter':'clang')
   if(car.ufo&&!wasLocked&&car.locked)fx('overheat')
@@ -2688,6 +2766,47 @@ const patterns=[
  })
  return {name,color,segments,length}
 })
+// Save bits in the original six-pattern order. A full mask also records payment.
+const albumBox=el('albumBox'),albumReward=300
+const albumSize=()=>patterns.filter((_,i)=>player.album&(1<<i)).length
+function albumCount(){
+ el('artCount').textContent=albumSize()+'/6'
+}
+albumCount()
+el('artOpen').onclick=()=>{
+ const count=albumSize(),complete=count===patterns.length
+ el('albumTitle').textContent='Рисунки · '+count+' из 6'
+ el('artMeter').innerHTML=patterns.map(({color},i)=>'<i style="'+(player.album&(1<<i)?'background:'+color:'')+'"></i>').join('')
+ el('artGrid').innerHTML=patterns.map(({name,color,segments},i)=>{
+  const done=!!(player.album&(1<<i))
+  const pts=segments.map(s=>s.x+','+s.y*.81).join(' ')
+  return '<article class="'+(done?'found':'')+'" style="--ink:'+color+'"><svg aria-hidden="true" viewBox="-13 -9 26 18"><polygon points="'+pts+'" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="none"/></svg>'+name+'<span>'+(done?'✓ Нарисовано':'Ещё не собрано')+'</span></article>'
+ }).join('')
+ el('artReward').classList.toggle('complete',complete)
+ el('artReward').textContent=complete?'✓ Бонус получен · +300 монет':'За полный набор +300 монет'
+ albumBox.showModal()
+ albumBox.scrollTop=0
+}
+el('albumClose').onclick=()=>albumBox.close()
+function recordDrawings(){
+ for(const f of car.fields){
+  if(!f.drawing||!f.done||f.logged)continue
+  f.logged=true
+  const art=artFor(f),bit=1<<patterns.indexOf(art)
+  if(player.album&bit)continue
+  player.album|=bit
+  car.artTick=car.ticks
+  car.artNotice='✓ '+albumSize()+'/6'
+  if(albumSize()===patterns.length){
+   player.coins+=albumReward
+   car.artNotice='6/6 · +300'
+   fx('coin')
+  }
+  albumCount()
+  save()
+ }
+}
+
 let artCursor=0
 try{
  const saved=Number(localStorage.getItem('epoch-next-art'))
@@ -2696,6 +2815,7 @@ try{
 // Only advance when a drawing comes into view. Garage previews never consume it.
 function artFor(field){
  if(!field.art){
+  if(training)return field.art=patterns[training.previewIndex??artCursor]
   field.art=patterns[artCursor]
   artCursor=(artCursor+1)%patterns.length
   try{localStorage.setItem('epoch-next-art',String(artCursor))}catch{}
@@ -2769,7 +2889,7 @@ function portal(x,y,r,t){
   ctx.restore()
 }
 function course(t){
-  const scale=Math.min(h/25,w/27),cx=w*.28,base=h*(h<540?.565:.64)
+  const scale=Math.min(h/25,w/27),cx=w*.28,base=h*(h<540?.52+.028*Math.max(0,car.z-2):.64)
   const project=z=>base-z*scale
   hills(cx,scale,project)
   for(const gate of rings){
@@ -2864,7 +2984,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('24',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('25',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
