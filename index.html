@@ -608,6 +608,14 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #mem #mStatus{color:#ffdd92}
 #mem [hidden],#result #keepRace[hidden]{display:none!important}
 
+
+.moveHelp{margin:10px 0;border:1px solid #7166ae;background:#10142f;border-radius:14px;text-align:left;color:#f5f4ff;overflow-wrap:anywhere}
+.moveHelp summary{padding:14px 12px;color:#98f5ef;font:800 15px/1.35 system-ui;cursor:pointer}
+.moveHelp h3,.moveHelp p{padding:0 12px;font:750 16px/1.4 system-ui}
+.moveHelp h3{margin:14px 0 4px;color:#ffb2da}
+.moveHelp ol{padding:0 14px 0 32px;margin:6px 0 16px;font:500 15px/1.45 system-ui}
+.moveHelp li+li{margin-top:10px}
+.moveHelp li::marker{color:#90ecff;font-weight:bold}
 </style>
 <dialog id="evolution" aria-labelledby="evoTitle">
 <button id="evoBack">В меню</button><small id="evoLabel"></small>
@@ -619,8 +627,20 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.1 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
+<details class="moveHelp">
+<summary>Как перенести игру на новый телефон?</summary>
+<p><b>Карьера и заезды сохраняются отдельно.</b> Не стирай старый телефон, пока не проверишь обе копии на новом.</p>
+<h3>Памятные заезды</h3>
+<ol><li>В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
+<li>Если файл скачался, перемести его из «Загрузок» в iCloud Drive. Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне.</li>
+<li>Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из iCloud / Файлов». Выбери файл JSON и проверь «Проехать вместе».</li></ol>
+<h3>Карьера и монеты</h3>
+<ol><li>Выбери игрока. В настройках нажми «Перенести прогресс» → «Скопировать текущий прогресс». Сохрани код целиком в личной заметке. Для каждого игрока нужен свой код.</li>
+<li>На новом телефоне создай или выбери профиль. <b>Импорт заменит его прогресс.</b> Если он важен, сначала скопируй и этот код.</li>
+<li>Открой «Перенести прогресс», вставь весь код, сверь круг и монеты. Нажми «Перенести и открыть игру». Проверь гараж и рекорды.</li></ol>
+</details>
 <label for="mWho">Игрок на этом устройстве</label>
 <select id="mWho"></select>
 <div class="mRow"><button id="mAdd">＋ Игрок</button><button id="mEdit">Изменить имя</button></div>
@@ -640,7 +660,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.1 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -675,6 +695,18 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
  <div id="paintCheck" hidden><button id="paintNo">Отмена</button><button id="paintYes"></button></div>
 </dialog>
 <dialog id="transferBox" aria-label="Перенос сохранения"><h2>Перенос прогресса</h2>
+<details class="moveHelp">
+<summary>Как перенести игру на новый телефон?</summary>
+<p><b>Карьера и заезды сохраняются отдельно.</b> Не стирай старый телефон, пока не проверишь обе копии на новом.</p>
+<h3>Памятные заезды</h3>
+<ol><li>В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
+<li>Если файл скачался, перемести его из «Загрузок» в iCloud Drive. Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне.</li>
+<li>Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из iCloud / Файлов». Выбери файл JSON и проверь «Проехать вместе».</li></ol>
+<h3>Карьера и монеты</h3>
+<ol><li>Выбери игрока. В настройках нажми «Перенести прогресс» → «Скопировать текущий прогресс». Сохрани код целиком в личной заметке. Для каждого игрока нужен свой код.</li>
+<li>На новом телефоне создай или выбери профиль. <b>Импорт заменит его прогресс.</b> Если он важен, сначала скопируй и этот код.</li>
+<li>Открой «Перенести прогресс», вставь весь код, сверь круг и монеты. Нажми «Перенести и открыть игру». Проверь гараж и рекорды.</li></ol>
+</details>
 <p id="transferHelp">Вставь код из старой игры и проверь круг и монеты перед переносом.</p>
 <textarea id="transferCode" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Удерживай палец здесь и нажми «Вставить»"></textarea>
 <p role="status" id="transferMessage"></p>
@@ -682,7 +714,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.1</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -2216,7 +2248,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35 / MEMORIES   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.1 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -4608,7 +4640,7 @@ function parseRun(raw){
 }
 function describeGame(d){return 'Круг '+d.cycle+' · '+d.coins+' мон. · рекордов '+d.history.length}
 function startTransfer(){
- transferBox.showModal()
+ transferBox.showModal();transferBox.scrollTop=0
  transferCode.value=''
  msg.textContent='Сейчас · '+describeGame(player)
  el('confirmTransfer').hidden=true
