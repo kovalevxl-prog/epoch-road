@@ -8,7 +8,14 @@
 <meta name="theme-color" content="#0b2131">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Epoch Road">
-<title>Epoch Road · Перевал</title>
+<title>Epoch Road · Проедем вместе ещё раз?</title>
+<meta name="description" content="Гонка сквозь три эпохи. Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину.">
+<meta property="og:title" content="Epoch Road · Проедем вместе ещё раз?">
+<meta property="og:description" content="Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kovalevxl-prog.github.io/epoch-road/">
+<meta property="og:image" content="https://kovalevxl-prog.github.io/epoch-road/icon.png">
+<meta property="og:image:alt" content="Epoch Road">
 <style>
 *{box-sizing:border-box;user-select:none;-webkit-user-select:none;touch-action:none}
 body{margin:0;background:#18383c;color:#fff4d6;font: bold 16px system-ui;overflow:hidden}
@@ -616,6 +623,23 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 .moveHelp ol{padding:0 14px 0 32px;margin:6px 0 16px;font:500 15px/1.45 system-ui}
 .moveHelp li+li{margin-top:10px}
 .moveHelp li::marker{color:#90ecff;font-weight:bold}
+#options .inviteGame,#mem .inviteGame{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin:6px 0 12px;border:1px solid #c693ff;background:linear-gradient(110deg,#46206a,#262055);color:#ffeaff;box-shadow:none;border-radius:12px;font:800 15px system-ui}
+.inviteGame svg{color:#ffaddf}
+#invite{padding:20px;background:radial-gradient(ellipse at 0 0,#372062,transparent 65%),#0c1030;color:white;width:min(400px,94vw);max-height:90dvh;border:1px solid #9887eb;border-radius:22px;overflow:auto;overscroll-behavior:contain}
+#invite,#invite *{touch-action:pan-y}
+#invite .top{display:flex;align-items:center;gap:12px}
+#invite img{border-radius:13px}
+#invite h2{margin:0;font-size:23px}
+#invite small{color:#ffaddf;letter-spacing:.12em;font-size:11px}
+#invite button{height:48px;font:800 15px system-ui;min-height:46px;border-radius:12px;margin:7px 0 0;width:100%;background:#242049;border:1px solid #7062ab;color:white}
+#invite #inviteClose{width:44px;flex:none;margin:0 0 0 auto;font-size:24px}
+#invite #inviteSend{background:linear-gradient(110deg,#88fcdf,#70ccff);color:#101432;border:0}
+#invite #inviteText,#inviteText span{user-select:text;-webkit-user-select:text}
+#inviteText{font:500 16px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#090e29;border-radius:15px;border:1px solid #59518f;margin:18px 0 8px}
+#inviteText span{color:#86f5ff;font-size:clamp(11px,3.25vw,14px)}
+#invite p{font:500 14px/1.35 system-ui;color:#d6d7f1;margin:10px 0 0}
+#invite #inviteStatus{color:#ffe098}
+#invite #inviteStatus:empty{margin:0}
 </style>
 <dialog id="evolution" aria-labelledby="evoTitle">
 <button id="evoBack">В меню</button><small id="evoLabel"></small>
@@ -626,8 +650,23 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
+<dialog id="invite" aria-labelledby="inviteHeading">
+<div class="top"><img src="./icon.png" width="48" height="48" alt=""><div><small>EPOCH ROAD</small><h2 id="inviteHeading">Приглашение</h2></div><button id="inviteClose" aria-label="Закрыть">×</button></div>
+<div id="inviteText">Проедем вместе ещё раз? 💜
+
+В Epoch Road можно прокатиться на паровозе, взлететь на родстере и пересесть на НЛО.
+
+Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину.
+
+Играй прямо в браузере 👇
+<span>https://kovalevxl-prog.github.io/epoch-road/</span></div>
+<button id="inviteSend">Поделиться…</button>
+<button id="inviteCopy">Скопировать текст и ссылку</button>
+<p id="inviteStatus" role="status"></p>
+<p>В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
+</dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35.1 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.2 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -649,6 +688,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mHint"></p>
 <button id="mGuest" class="mHot">Дать поиграть · RIFT GT ▶</button>
 <p>Гость сразу садится за руль. Прогресс хозяина не меняется.</p>
+<button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <label>Общий альбом · RIFT GT</label>
 <div id="mList"></div>
 <button id="mImport">Открыть файл из iCloud / Файлов</button><input id="mFile" type="file" hidden accept=".json,application/json">
@@ -660,7 +700,8 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35.1 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.2 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -714,7 +755,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.1</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.2</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -2248,7 +2289,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35.1 / MEMORIES   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.2 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -4684,6 +4725,39 @@ el('confirmTransfer').onclick=()=>{
 
 
 // A memory is independent of the profile's best time. Shared files carry no career data.
+const invite=el('invite')
+const inviteText=el('inviteText')
+const inviteStatus=el('inviteStatus')
+const gameUrl=document.querySelector('meta[property="og:url"]').content
+const invitation={title:document.title,text:inviteText.firstChild.textContent.trim(),url:gameUrl}
+for(const button of document.querySelectorAll('.inviteGame')){
+ button.onclick=()=>{
+  inviteStatus.textContent=''
+  el('inviteSend').hidden=typeof navigator.share!=='function'
+  invite.showModal()
+  invite.scrollTop=0
+ }
+}
+el('inviteClose').onclick=()=>invite.close()
+el('inviteSend').onclick=async()=>{
+ inviteStatus.textContent=''
+ try{await navigator.share(invitation)}
+ catch(error){
+  if(error.name!=='AbortError')inviteStatus.textContent='Меню недоступно. Скопируй приглашение кнопкой ниже.'
+ }
+}
+el('inviteCopy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(inviteText.textContent)}
+ catch{
+  const selection=window.getSelection()
+  selection.selectAllChildren(inviteText)
+  let copied=false
+  try{copied=document.execCommand('copy')}catch{}
+  if(!copied){inviteStatus.textContent='Выдели приглашение вместе со ссылкой и выбери «Скопировать».';return}
+  selection.removeAllRanges()
+ }
+ inviteStatus.textContent='Приглашение скопировано. Вставь его в сообщение другу.'
+}
 const mem=el('mem'), albumPrefix='epoch-keepsake-'
 let task='',mPending=null
 const brief=r=>new Date(r.date).toLocaleDateString('ru-RU')+' · '+(r.ticks/120).toFixed(2)+' с · '+(r.won?'Финиш':Math.floor(r.end/10)+' м')
