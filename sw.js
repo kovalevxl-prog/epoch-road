@@ -1,5 +1,5 @@
 const prefix='epoch-road:'+self.registration.scope+':'
-const key=prefix+'4438584a91fe2611'
+const key=prefix+'316fbb431038210b'
 const page=new URL('./index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
@@ -8,7 +8,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   const res=await fetch(url.href+'?build='+key.slice(-16),{cache:'no-store'})
   if(!res.ok)throw Error(file)
   if(file.endsWith('.mp3')&&(await res.clone().arrayBuffer()).byteLength!==10366612)throw Error('Incomplete music')
-  if(file==='index.html'&&!(await res.clone().text()).includes('✦ ВЕРСИЯ 28'))throw Error('Stale HTML')
+  if(file==='index.html'&&!(await res.clone().text()).includes('✦ ВЕРСИЯ 29'))throw Error('Stale HTML')
   await cache.put(url.href,res)
  }))
  await self.skipWaiting()
