@@ -640,6 +640,11 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #invite p{font:500 14px/1.35 system-ui;color:#d6d7f1;margin:10px 0 0}
 #invite #inviteStatus{color:#ffe098}
 #invite #inviteStatus:empty{margin:0}
+#racePreview{white-space:pre-line;overflow-wrap:anywhere;font:700 16px/1.5 system-ui;margin:16px 0;padding:15px;background:#101031;border-radius:15px;border:1px solid #61458e}
+#raceUrl{width:100%;height:48px;font:16px system-ui;color:#9df8fc;background:#111533;border:1px solid #6466a5;border-radius:10px;padding:8px;user-select:text;-webkit-user-select:text;touch-action:auto}
+#result #challengeNow,#mem #challengeAgain,#mem .raceLink{background:#382259;color:#ffe5fb;border:1px solid #e890ed;margin-top:7px}
+#badLink{width:min(360px,92vw);border:1px solid #9887eb;border-radius:20px;background:#161539;color:white;padding:20px}
+#badLink button{width:100%;background:#80f5d6;color:#143341;height:48px}
 </style>
 <dialog id="evolution" aria-labelledby="evoTitle">
 <button id="evoBack">В меню</button><small id="evoLabel"></small>
@@ -650,6 +655,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
+<dialog id="badLink"><form method="dialog"><h2>Ссылка неполная или устарела</h2><p>Попроси друга ещё раз скопировать ссылку на заезд целиком. Твой прогресс сохранён.</p><button>В меню</button></form></dialog>
 <dialog id="invite" aria-labelledby="inviteHeading">
 <div class="top"><img src="./icon.png" width="48" height="48" alt=""><div><small>EPOCH ROAD</small><h2 id="inviteHeading">Приглашение</h2></div><button id="inviteClose" aria-label="Закрыть">×</button></div>
 <div id="inviteText">Проедем вместе ещё раз? 💜
@@ -660,13 +666,15 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 Играй прямо в браузере 👇
 <span>https://kovalevxl-prog.github.io/epoch-road/</span></div>
+<div id="racePreview" hidden></div><input id="raceUrl" aria-label="Ссылка на заезд" hidden readonly>
 <button id="inviteSend">Поделиться…</button>
 <button id="inviteCopy">Скопировать текст и ссылку</button>
 <p id="inviteStatus" role="status"></p>
-<p>В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
+<p id="racePrivacy" hidden>По ссылке любой сможет увидеть имя, трассу, настройки родстера и движение машины. Личная подпись и прогресс останутся у тебя.</p>
+<p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35.2 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.3 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -696,11 +704,11 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </div>
 <form id="mForm" hidden><label for="mName">Имя игрока</label><input id="mName" maxlength="24" required autocomplete="off" placeholder="Например, Папа"><div id="mCourse"><label for="mDifficulty">Маршрут для гостя</label><select id="mDifficulty"><option value="1">Прогулка · без барьеров</option><option value="6">Полёт · с барьерами</option></select></div><div id="mNoteBox"><label for="mNote">Подпись · по желанию</label><input id="mNote" maxlength="100" placeholder="Наш первый заезд"></div>
 <p id="mInfo"></p><button class="mHot" id="mSubmit">Сохранить</button><button type="button" id="mCancel">Назад</button></form>
-<div id="mEnd" hidden><p id="mOutcome"></p><button id="mKeep" class="mHot">♡ Сохранить на память</button><button id="mRetry">Ещё раз ▶</button><button id="mLeave">В главное меню</button></div>
+<div id="mEnd" hidden><p id="mOutcome"></p><button id="challengeAgain">Вызвать на гонку ↗</button><button id="mKeep" class="mHot">♡ Сохранить на память</button><button id="mRetry">Ещё раз ▶</button><button id="mLeave">В главное меню</button></div>
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35.2 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.3 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -755,7 +763,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.2</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.3</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -783,7 +791,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
   <div id="account"><small>ГАРАЖ / 01</small><b id="balance"></b></div>
-  <h2></h2><p id="details"></p><button id="keepRace" hidden>♡ Сохранить на память</button>
+  <h2></h2><p id="details"></p><button id="challengeNow" hidden>Вызвать на гонку ↗</button><button id="keepRace" hidden>♡ Сохранить на память</button>
   <div id="distance"><div></div></div><div id="income"><label><span id="breakdown"></span><span id="chainReport"></span><span id="capReport"></span></label><b id="reward"></b></div>
   <button id="earnedNow" hidden></button><div class="garageActions">
   <button id="again">На старт →</button><button id="paintOpen"><i></i>Расцветки →</button>
@@ -1632,14 +1640,14 @@ function holdRush(seconds){
 function release(){inputs.gas.clear();inputs.brake.clear();beamKeys.clear();rushKeys.clear();car.rushHold=0}
 let training=null
 function reset(){
- if(outing){location.reload();return}
+ if(outing){exitOuting();return}
  if(training)return leaveSchool()
  if(car.status==='running'&&!car.counted){bankRun(player,car,0);save()}
  release();motor(false);mark("");impact=victory=-1e5;Object.assign(car,start());result.hidden=true}
 document.querySelector('#reset').onclick=reset
 window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
-  if(el('mem').open||el('school').open||el('evolution').open)return
+  if(el('invite').open||el('badLink').open||el('mem').open||el('school').open||el('evolution').open)return
   if(training&&e.code==='Escape')return leaveSchool()
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
   if(!menu.hidden){
@@ -2289,7 +2297,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35.2 / MEMORIES   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.3 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -2700,7 +2708,7 @@ function refresh(){
 }
 function openGarage(ended){
   if(outing)return finishOuting()
-  el('keepRace').hidden=!(ended&&car.jet&&car.ticks&&car.ticks<=21600)
+  el('challengeNow').hidden=el('keepRace').hidden=!(ended&&car.jet&&car.ticks&&car.ticks<=21600)
   release()
   result.hidden=false;result.scrollTop=0
   el('distance').hidden=!ended
@@ -3328,7 +3336,10 @@ function indicators(){
   if(!training&&(car.cycle>=6||outing)&&!ended)controlHud()
   if(outing){
    document.querySelector('header small').textContent=outing.kind==='guest'?'RIFT GT · ГОСТЬ':outing.kind==='race'?'RIFT GT · ГОНКА':'RIFT GT · ВМЕСТЕ'
-   if(car.status==='ready')el('signal').dataset.goal=outing.r?'На трассе · '+outing.r.name:'Гость · '+outing.name
+   if(outing.linked&&car.status==='ready'){
+    el('signal').textContent='Жми ГАЗ · гонка с тенью'
+    el('signal').dataset.goal=outing.r.name.slice(0,18)+' · '+(outing.r.won?(outing.r.ticks/120).toFixed(2)+' с':Math.floor(outing.r.end/10)+' м')
+   }else if(car.status==='ready')el('signal').dataset.goal=outing.r?'На трассе · '+outing.r.name:'Гость · '+outing.name
   }
   if(ended && result.hidden)openGarage(true)
 }
@@ -3338,7 +3349,7 @@ function controlHud(){
   if(!car.rival)return
   if(outing?.kind==='together'){el('gold').textContent='♡ Вместе';return}
   const lead=car.x-shadowAt(car.rival,car.ticks).x
-  el('gold').textContent=(car.rival.coach?'Учебный':'Тень')+' '+(lead>=0?'+':'−')+Math.round(Math.abs(lead))+' м'
+  el('gold').textContent=(car.rival.coach?'Учебный':'Тень')+' '+(Math.abs(lead)<.5?'вровень':(lead>0?'+':'−')+Math.round(Math.abs(lead))+' м')
  }else if(car.ufo){
   const a=car.scanners.find(s=>!s.done)
   if(a&&car.x>=a.start-14){
@@ -4730,33 +4741,41 @@ const inviteText=el('inviteText')
 const inviteStatus=el('inviteStatus')
 const gameUrl=document.querySelector('meta[property="og:url"]').content
 const invitation={title:document.title,text:inviteText.firstChild.textContent.trim(),url:gameUrl}
+let raceInvite=null
+function showInvitation(){
+ const race=!!raceInvite
+ el('inviteHeading').textContent=race?'Вызов другу':'Приглашение'
+ inviteText.hidden=el('gamePrivacy').hidden=race
+ el('racePreview').hidden=el('racePrivacy').hidden=el('raceUrl').hidden=!race
+ el('raceUrl').value=raceInvite?.url||''
+ el('inviteCopy').textContent=race?'Скопировать ссылку на заезд':'Скопировать текст и ссылку'
+ inviteStatus.textContent=''
+ el('inviteSend').hidden=typeof navigator.share!=='function'
+ invite.showModal();invite.scrollTop=0
+}
+el('raceUrl').onclick=e=>e.target.select()
 for(const button of document.querySelectorAll('.inviteGame')){
- button.onclick=()=>{
-  inviteStatus.textContent=''
-  el('inviteSend').hidden=typeof navigator.share!=='function'
-  invite.showModal()
-  invite.scrollTop=0
- }
+ button.onclick=()=>{raceInvite=null;showInvitation()}
 }
 el('inviteClose').onclick=()=>invite.close()
 el('inviteSend').onclick=async()=>{
  inviteStatus.textContent=''
- try{await navigator.share(invitation)}
+ try{await navigator.share(raceInvite||invitation)}
  catch(error){
   if(error.name!=='AbortError')inviteStatus.textContent='Меню недоступно. Скопируй приглашение кнопкой ниже.'
  }
 }
 el('inviteCopy').onclick=async()=>{
- try{await navigator.clipboard.writeText(inviteText.textContent)}
+ try{await navigator.clipboard.writeText(raceInvite?.url||inviteText.textContent)}
  catch{
   const selection=window.getSelection()
-  selection.selectAllChildren(inviteText)
+  if(raceInvite){el('raceUrl').focus();el('raceUrl').select()}else selection.selectAllChildren(inviteText)
   let copied=false
   try{copied=document.execCommand('copy')}catch{}
-  if(!copied){inviteStatus.textContent='Выдели приглашение вместе со ссылкой и выбери «Скопировать».';return}
+  if(!copied){inviteStatus.textContent=raceInvite?'Нажми на поле ссылки и выбери «Скопировать».':'Выдели приглашение вместе со ссылкой и выбери «Скопировать».';return}
   selection.removeAllRanges()
  }
- inviteStatus.textContent='Приглашение скопировано. Вставь его в сообщение другу.'
+ inviteStatus.textContent=raceInvite?'Ссылка скопирована. Отправь её другу.':'Приглашение скопировано. Вставь его в сообщение другу.'
 }
 const mem=el('mem'), albumPrefix='epoch-keepsake-'
 let task='',mPending=null
@@ -4833,6 +4852,8 @@ function library(){
   card.append(name,info)
   buttonHere(card,'Проехать вместе ▶',()=>beginOuting('together',r),true)
   buttonHere(card,'Гонка с тенью',()=>beginOuting('race',r))
+  buttonHere(card,'Вызвать на гонку ↗',()=>challenge(r))
+  card.lastElementChild.className='raceLink'
   buttonHere(card,'Поделиться · iCloud Drive',()=>exportRace(r,false))
   const row=document.createElement('div');row.className='mRow';card.append(row)
   buttonHere(row,'Скачать файл',()=>exportRace(r,true))
@@ -4899,9 +4920,13 @@ el('mFile').onchange=async e=>{
  }catch{notifyMem('Не удалось открыть запись. Проверь файл и свободное место.')}
 }
 
-function rememberRun(){
- mPending={format:'ER-GT-1',name:outing?.name||users.names[uid],note:'',date:Date.now(),cycle:car.cycle,seed:car.routeSeed,
+function currentRace(){
+ return {format:'ER-GT-1',name:outing?.name||users.names[uid],note:'',date:Date.now(),cycle:car.cycle,seed:car.routeSeed,
  gates:[...gates],paint:player.paint[1].active,parts:{...car.parts},ticks:car.ticks,points:car.trace.slice(),end:Math.round(car.x*10),alt:Math.round(car.z*10),won:car.status==='won'}
+}
+el('challengeAgain').onclick=el('challengeNow').onclick=()=>challenge(currentRace())
+function rememberRun(){
+ mPending=currentRace()
  editing('keep')
 }
 el('keepRace').onclick=el('mKeep').onclick=rememberRun
@@ -4925,10 +4950,11 @@ function finishOuting(){
   line+=delta>0?' · Ты впереди':delta<0?' · Впереди '+r.name:' · Ничья'
  }
  el('mOutcome').textContent=line+' · Прогресс карьеры сохранён'
- el('mKeep').hidden=outing.saved||!car.ticks||car.ticks>21600
+ el('challengeAgain').hidden=!car.ticks||car.ticks>21600
+ el('mKeep').hidden=outing.saved||el('challengeAgain').hidden
 }
 el('mRetry').onclick=()=>beginOuting(outing.kind,outing.r,outing.name)
-el('mLeave').onclick=()=>location.reload()
+el('mLeave').onclick=exitOuting
 function backMem(){
  if(!el('mForm').hidden&&task!=='keep')return library()
  if(outing)return finishOuting()
@@ -4938,7 +4964,87 @@ el('mCancel').onclick=el('mClose').onclick=backMem
 mem.oncancel=e=>{e.preventDefault();backMem()}
 
 
-resumeFinish()
+// GT1: store each 10 Hz axis as signed differences. Repeated steps use one count byte.
+// Keep this list stable across garage updates. No profile, diary note or date travels.
+const gtParts=['nozzle','cooler','cell','coil','force','pulse','pad','dynamo','projector']
+function encodeAxis(a,axis){
+ const bytes=[]
+ for(let i=axis+2;i<a.length;){
+  const delta=a[i]-a[i-2]
+  let n=1
+  while(n<128&&i+2*n<a.length&&a[i+2*n]-a[i+2*n-2]===delta)n++
+  if(n>1)bytes.push(126+n)
+  if(delta>=-63&&delta<=63)bytes.push(delta+63)
+  else bytes.push(127,(delta>>8)&255,delta&255)
+  i+=2*n
+ }
+ return btoa(String.fromCharCode(...bytes)).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+}
+function decodeAxis(str,count){
+ const data=atob(str.replaceAll('-','+').replaceAll('_','/'))
+ const values=[0]
+ for(let i=0;i<data.length;){
+  let v=data.charCodeAt(i++),n=1
+  if(v>=128){n=v-126;v=data.charCodeAt(i++)}
+  if(!(v<128)||values.length+n>count)throw Error()
+  let delta=v-63
+  if(v===127){
+   if(i+2>data.length)throw Error()
+   delta=(data.charCodeAt(i++)<<8)|data.charCodeAt(i++)
+   if(delta>=32768)delta-=65536
+  }
+  for(let j=0;j<n;j++)values.push(values.at(-1)+delta)
+ }
+ if(values.length!==count)throw Error()
+ return values
+}
+function ghostLink(r){
+ const meta=[r.name,r.cycle,r.seed,r.ticks,r.paint,r.won,r.end,r.alt,r.gates,gtParts.map(k=>r.parts[k])]
+ const header=btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(meta)))).replaceAll('+','-').replaceAll('/','_').replace(/=+$/,'')
+ const body=[header,encodeAxis(r.points,0),encodeAxis(r.points,1)].join('.')
+ return gameUrl+'#gt1.'+body+'.'+checksum(body)
+}
+function readGhost(fragment){
+ if(fragment.length>16000)throw Error()
+ const [tag,header,x,z,check,...extra]=fragment.split('.')
+ if(tag!=='#gt1'||extra.length||!check||header.length>1200||checksum([header,x,z].join('.'))!==check)throw Error()
+ const bytes=Uint8Array.from(atob(header.replaceAll('-','+').replaceAll('_','/')),ch=>ch.charCodeAt(0))
+ const [name,cycle,seed,ticks,paint,won,end,alt,gates,levels]=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes))
+ if(typeof name!=='string'||/[\u0000-\u001f\u202a-\u202e\u2066-\u2069]/.test(name)||!Number.isInteger(ticks)||ticks<1||ticks>21600||!Array.isArray(levels)||levels.length!==gtParts.length)throw Error()
+ const count=1+Math.floor(ticks/12),xs=decodeAxis(x,count),zs=decodeAxis(z,count)
+ const points=xs.flatMap((v,i)=>[v,zs[i]])
+ const parts=profile(null).parts
+ gtParts.forEach((key,i)=>parts[key]=levels[i])
+ return validateRace({format:'ER-GT-1',name,cycle,seed,ticks,paint,won,end,alt,gates,parts,points,date:0,note:''})
+}
+function challenge(r){
+ const url=ghostLink(r)
+ const score=r.won?(r.ticks/120).toFixed(2)+' с':Math.floor(r.end/10)+' м'
+ const text='🏁 Вызов в Epoch Road!\n'+r.name+' · RIFT GT · '+score+'\nСможешь обогнать мою тень? Открой ссылку и жми газ!'
+ raceInvite={title:'Epoch Road · Гонка с тенью',text,url}
+ el('racePreview').textContent=text
+ showInvitation()
+}
+function exitOuting(){
+ if(location.hash.startsWith('#gt'))history.replaceState(null,'',location.pathname+location.search)
+ location.reload()
+}
+function enterGhost(){
+ try{
+  const rival=readGhost(location.hash)
+  beginOuting('race',rival)
+  outing.linked=true
+ }catch{
+  el('badLink').showModal()
+ }
+}
+window.addEventListener('hashchange',()=>{
+ if(location.hash.startsWith('#gt')&&!menu.hidden&&!document.querySelector('dialog[open]'))enterGhost()
+})
+
+el('badLink').onclose=exitOuting
+if(location.hash.startsWith('#gt'))enterGhost()
+else resumeFinish()
 </script>
 <script>
 (async()=>{
