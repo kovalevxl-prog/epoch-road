@@ -538,6 +538,23 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
  #menu .actions button{height:44px}
 }
 #neonCredit a{color:#91ffe6}
+#mem,#mem *{touch-action:pan-y}
+#mem{color:#fafaff;background:radial-gradient(ellipse at 0 0,#332260,transparent 50%),#0e102c;border:1px solid #8176d9;border-radius:24px;width:min(418px,94vw);max-height:90dvh;overflow:auto;padding:20px;text-align:left;overscroll-behavior:contain}
+#mem::backdrop{background:#030321bd}
+#mem .mTop,#mem .mRow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#mem small,#mem label{font:800 12px system-ui;letter-spacing:.05em;color:#8eecff;display:block;margin-top:14px}
+#mem small{margin:0;color:#ff99d7;letter-spacing:.14em}
+#mem h2{font:900 23px system-ui;margin:3px 0;color:white}
+#mem p{font:500 14px/1.4 system-ui;color:#c4c7e5;margin:8px 0 12px;overflow-wrap:anywhere}
+#mem button,#mem select,#mem input,#options #memOpen,#result #keepRace{margin:6px 0 0;border-radius:13px;border:1px solid #7364b7;width:100%;height:auto;min-height:46px;padding:10px;color:white;background:#27214b;box-shadow:none;font:750 15px system-ui;white-space:normal;box-sizing:border-box}
+#mem input,#mem select{background:#0c0d25;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#mem #mClose{width:44px;font-size:22px;padding:4px}
+#mem .mHot,#result #keepRace,#options #memOpen{background:linear-gradient(110deg,#88fcdf,#70ccff);color:#0b1536;font-weight:900}
+#mem article{border:1px solid #555494;border-radius:18px;background:linear-gradient(140deg,#262b58,#181534);margin:10px 0;padding:14px;overflow-wrap:anywhere}
+#mem article b{font:900 20px system-ui}
+#mem #mStatus{color:#ffdd92}
+#mem [hidden],#result #keepRace[hidden]{display:none!important}
+
 </style>
 <dialog id="albumBox" aria-labelledby="albumTitle">
 <button id="albumClose" aria-label="Закрыть коллекцию">×</button>
@@ -574,6 +591,23 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #evoSchool{color:#101331;background:#77f5e5;border:none}
 @media(max-width:610px){#evoGrid{grid-template-columns:1fr}#evoGrid section{display:grid;grid-template-columns:78px 1fr;align-items:center;margin-top:6px;padding-top:5px}#evoGrid p{grid-column:2;font-size:12px}#evoGrid strong{margin:0}#evoGrid article{padding:9px}#evolution aside{position:static;padding:0;background:#10132fee;border-radius:14px}}
 @media(max-height:500px){#evoGrid p{display:none}#evoGrid section{padding-top:4px;margin-top:4px}#evoGrid article{padding:8px}#evolution aside{margin:0 0 6px}#evolution h2{font-size:22px;margin-bottom:4px}}
+#mem,#mem *{touch-action:pan-y}
+#mem{color:#fafaff;background:radial-gradient(ellipse at 0 0,#332260,transparent 50%),#0e102c;border:1px solid #8176d9;border-radius:24px;width:min(418px,94vw);max-height:90dvh;overflow:auto;padding:20px;text-align:left;overscroll-behavior:contain}
+#mem::backdrop{background:#030321bd}
+#mem .mTop,#mem .mRow{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#mem small,#mem label{font:800 12px system-ui;letter-spacing:.05em;color:#8eecff;display:block;margin-top:14px}
+#mem small{margin:0;color:#ff99d7;letter-spacing:.14em}
+#mem h2{font:900 23px system-ui;margin:3px 0;color:white}
+#mem p{font:500 14px/1.4 system-ui;color:#c4c7e5;margin:8px 0 12px;overflow-wrap:anywhere}
+#mem button,#mem select,#mem input,#options #memOpen,#result #keepRace{margin:6px 0 0;border-radius:13px;border:1px solid #7364b7;width:100%;height:auto;min-height:46px;padding:10px;color:white;background:#27214b;box-shadow:none;font:750 15px system-ui;white-space:normal;box-sizing:border-box}
+#mem input,#mem select{background:#0c0d25;font-size:16px;user-select:text;-webkit-user-select:text;touch-action:manipulation}
+#mem #mClose{width:44px;font-size:22px;padding:4px}
+#mem .mHot,#result #keepRace,#options #memOpen{background:linear-gradient(110deg,#88fcdf,#70ccff);color:#0b1536;font-weight:900}
+#mem article{border:1px solid #555494;border-radius:18px;background:linear-gradient(140deg,#262b58,#181534);margin:10px 0;padding:14px;overflow-wrap:anywhere}
+#mem article b{font:900 20px system-ui}
+#mem #mStatus{color:#ffdd92}
+#mem [hidden],#result #keepRace[hidden]{display:none!important}
+
 </style>
 <dialog id="evolution" aria-labelledby="evoTitle">
 <button id="evoBack">В меню</button><small id="evoLabel"></small>
@@ -584,7 +618,29 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>34 / EVOLUTION</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="mem" aria-labelledby="memTitle">
+<div class="mTop"><div><small>35 / MEMORIES</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div id="mHub">
+<label for="mWho">Игрок на этом устройстве</label>
+<select id="mWho"></select>
+<div class="mRow"><button id="mAdd">＋ Игрок</button><button id="mEdit">Изменить имя</button></div>
+<label for="mMode">Тень в карьере RIFT GT · с круга 6</label>
+<select id="mMode"><option value="auto">Мой рекорд или учебная тень</option><option value="own">Только мой рекорд</option><option value="off">Без тени</option></select>
+<p id="mHint"></p>
+<button id="mGuest" class="mHot">Дать поиграть · RIFT GT ▶</button>
+<p>Гость сразу садится за руль. Прогресс хозяина не меняется.</p>
+<label>Общий альбом · RIFT GT</label>
+<div id="mList"></div>
+<button id="mImport">Открыть файл из iCloud / Файлов</button><input id="mFile" type="file" hidden accept=".json,application/json">
+<p>Записи хранятся на устройстве. Для копии в iCloud выбери «Сохранить в Файлы» → iCloud Drive. Профили и монеты в файл не входят.</p>
+</div>
+<form id="mForm" hidden><label for="mName">Имя игрока</label><input id="mName" maxlength="24" required autocomplete="off" placeholder="Например, Папа"><div id="mCourse"><label for="mDifficulty">Маршрут для гостя</label><select id="mDifficulty"><option value="1">Прогулка · без барьеров</option><option value="6">Полёт · с барьерами</option></select></div><div id="mNoteBox"><label for="mNote">Подпись · по желанию</label><input id="mNote" maxlength="100" placeholder="Наш первый заезд"></div>
+<p id="mInfo"></p><button class="mHot" id="mSubmit">Сохранить</button><button type="button" id="mCancel">Назад</button></form>
+<div id="mEnd" hidden><p id="mOutcome"></p><button id="mKeep" class="mHot">♡ Сохранить на память</button><button id="mRetry">Ещё раз ▶</button><button id="mLeave">В главное меню</button></div>
+<p id="mStatus" role="status"></p>
+</dialog>
+
+<dialog id="options"><form method="dialog"><small>35 / MEMORIES</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -626,7 +682,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 34</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -654,7 +710,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
   <div id="account"><small>ГАРАЖ / 01</small><b id="balance"></b></div>
-  <h2></h2><p id="details"></p>
+  <h2></h2><p id="details"></p><button id="keepRace" hidden>♡ Сохранить на память</button>
   <div id="distance"><div></div></div><div id="income"><label><span id="breakdown"></span><span id="chainReport"></span><span id="capReport"></span></label><b id="reward"></b></div>
   <button id="earnedNow" hidden></button><div class="garageActions">
   <button id="again">На старт →</button><button id="paintOpen"><i></i>Расцветки →</button>
@@ -810,7 +866,7 @@ function goalMet(c){
  if(c.cycle===2)return c.ufo?c.cows>=2:c.jet?c.far>=2:c.drops.filter(d=>d.taken).length>=3
  if(c.cycle===3)return c.ufo?c.fields.some(f=>f.drawing&&f.done):c.jet?c.doubleHit:c.rushHit
  if(c.cycle>=6){
-  if(c.jet)return c.status==='won'&&c.ticks<c.rival.ticks
+  if(c.jet)return !!c.rival&&c.status==='won'&&c.ticks<c.rival.ticks
   if(c.ufo)return c.hiddenScans>=2
   return c.status==='won'&&c.trailer&&!c.emergencies
  }
@@ -1019,7 +1075,22 @@ function rewind(player,c){
 
 return {magnet,award,skipCoin,windowGT,rings,glide,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
 const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d')
-const saveKey='epoch-road-v1'
+function readLocal(key,fallback){
+ try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
+}
+const usersKey='epoch-players-35'
+const users=readLocal(usersKey,{active:'main',names:{main:'Игрок 1'}})
+const uid=users.active
+const saveKey='epoch-road-v1'+(uid==='main'?'':':'+uid)
+const prefKey='ride-options'+(uid==='main'?'':':'+uid)
+const modeKey=saveKey+'-ghost'
+let ghostMode=readLocal(modeKey,'auto'),outing=null
+function persist(key,value){
+ const json=JSON.stringify(value)
+ localStorage.setItem(key,json)
+ if(localStorage.getItem(key)!==json)throw Error()
+}
+
 const honors=[
  ['steam','Первый пар','Заверши заезд на повозке, даже если кончился уголь.',1,'M5 15h13l-1 4H6z M8 15V9h6v6 M18 15v-5h-2v5 M9 6Q6 3 10 2 M15 7Q12 5 16 3 M8 21h1m6 0h1'],
  ['care','Бережливый машинист','Доведи повозку до финиша без ударов.',1,'M12 2L3 6v5q0 7 9 11 9-4 9-11V6z M8 12l3 3 5-6'],
@@ -1114,21 +1185,21 @@ function colors(i){
 function load(){
  let data=window.initialProfile
  if(!data)try{data=JSON.parse(localStorage.getItem(saveKey))}catch{}
- if(data&&data.schema!==34)try{
-  if(!localStorage.getItem(saveKey+'-before34'))localStorage.setItem(saveKey+'-before34',JSON.stringify(data))
+ if(data&&data.schema!==35)try{
+  if(!localStorage.getItem(saveKey+'-before35'))localStorage.setItem(saveKey+'-before35',JSON.stringify(data))
  }catch{}
  return normalizeGame(data)
 }
 function normalizeGame(data){
  const p=profile(data)
- p.schema=34
+ p.schema=35
  const replay=data?.replay
  if(typeof replay?.key==='string'&&replay.key.length<150&&Number.isInteger(replay.ticks)&&
     replay.ticks>=6600&&replay.ticks<=21600&&Array.isArray(replay.points)&&
     replay.points.length===2*(1+Math.floor(replay.ticks/12))&&
     replay.points.every((v,i)=>Number.isInteger(v)&&v>=0&&(i%2?v<=120:v<=13000&&(!i||v>=replay.points[i-2]))))
   p.replay={key:replay.key,ticks:replay.ticks,points:replay.points.slice()}
- p.legacyFlight=[32,33,34].includes(data?.schema)?!!data.legacyFlight:!!(p.unlocked||p.cycle>1)
+ p.legacyFlight=[32,33,34,35].includes(data?.schema)?!!data.legacyFlight:!!(p.unlocked||p.cycle>1)
  p.goals=Number.isInteger(data?.goals)?data.goals&262143:0
  p.skills=Number.isInteger(data?.skills)&&data.skills>=0&&data.skills<262144?data.skills:0
  p.aimLessons=Number.isInteger(data?.aimLessons)?Math.max(0,Math.min(3,data.aimLessons)):0
@@ -1140,10 +1211,12 @@ function normalizeGame(data){
  collections(p,data)
  return p
 }
-const player=load()
+let player=load()
+const homePaint=player.paint
 function save(){
+  if(outing)return
   window.epochProfile=JSON.stringify({...player,prefs})
-  try{localStorage.setItem(saveKey,JSON.stringify({...player,prefs}))}catch{}
+  try{persist(saveKey,{...player,prefs})}catch{if(!window.fullWarn){window.fullWarn=true;alert('Прогресс не записан. Освободи место и сохрани код прогресса в настройках.')}}
 }
 const capacity=()=>player.parts.tank?largeTank:100
 // One set of coordinates is shared by simulation, prompts, pickups and rendering.
@@ -1264,9 +1337,9 @@ function sampleRace(c){
 }
 function shadowAt(replay,tick){
  const a=replay.points,i=Math.floor(tick/12)*2
- if(tick>=replay.ticks)return {x:1300,z:a.at(-1)/10}
+ if(tick>=replay.ticks)return {x:(replay.end??13000)/10,z:(replay.alt??a.at(-1))/10}
  const t=(tick%12)/Math.min(12,replay.ticks-i*6)
- return {x:(a[i]+t*((a[i+2]??13000)-a[i]))/10,z:(a[i+1]+t*((a[i+3]??a[i+1])-a[i+1]))/10}
+ return {x:(a[i]+t*((a[i+2]??replay.end??13000)-a[i]))/10,z:(a[i+1]+t*((a[i+3]??replay.alt??a[i+1])-a[i+1]))/10}
 }
 // The instructor uses the same barriers and flight physics, with gentle braking at charge strips.
 function instructor(zones){
@@ -1283,8 +1356,9 @@ function instructor(zones){
 function route(c,random=Math.random){
  let raceKey='',rival=null
  const scanners=[]
- if(c.jet&&c.cycle>=6){
-  let seed=(c.cycle%2147483646)+13457
+ const routeSeed=outing?.r?.seed||(c.cycle>=6?(c.cycle%2147483646+13456)%2147483646+1:Math.floor(random()*2147483645)+1)
+ if(c.jet){
+  let seed=routeSeed
   random=()=>((seed=seed*16807%2147483647)/2147483647)
  }
  const pick=(lo,hi)=>lo+Math.floor(random()*(hi-lo+1))
@@ -1308,7 +1382,11 @@ function route(c,random=Math.random){
   }
   if(c.cycle>=6){
    raceKey=['GT34',c.cycle,...gates,...zones.map(a=>a.start),c.parts.nozzle,c.parts.cooler,c.parts.cell,c.parts.dynamo].join('/')
-   rival=c.replay?.key===raceKey?c.replay:instructor(zones)
+   if(!outing&&ghostMode!=='off')rival=c.replay?.key===raceKey?c.replay:ghostMode==='own'?null:instructor(zones)
+  }
+  if(outing?.r){
+   rival=outing.r
+   gates.splice(0,gates.length,...rival.gates)
   }
   for(const x of gates){
    const peak=(10.84+.72*c.parts.nozzle)**2/16
@@ -1342,7 +1420,7 @@ function route(c,random=Math.random){
   drop(612,5.9)
  }
  return {emergencies:0,exitStop:-999,trailer:false,depotPassed:false,
- raceKey,rival,trace:[0,0],scanners,hiddenScans:0,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
+ routeSeed,raceKey,rival,trace:[0,0],scanners,hiddenScans:0,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
  fork,zones,pairs,cargo:false,charges:0,chargeTick:-1000,regenerating:false,transits:0,warpTick:-1000,streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
  crossings:!c.jet&&!c.ufo&&c.cycle>=4?[hazards[0]+59,hazards[5]+67].map(x=>({x,clear:false})):[],
  artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({tourist:c.cycle>=4&&(i===2||i===8||i===12),drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})).filter((_,i)=>!pairs.some(pair=>pair.i===i)&&!scanners.some(a=>a.i===i)):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.filter(d=>!fork||d.x<454||d.x>507).filter(d=>c.jet||c.ufo||c.cycle<4||[hazards[0]+59,hazards[5]+67].every(x=>d.x<x-36||d.x>x+9)).sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
@@ -1408,7 +1486,7 @@ function bodyPickup(c){
 }
 
 function collect(c,held=false){
- if(c.raceKey)sampleRace(c)
+ if(c.jet)sampleRace(c)
  if(c.jet&&c.status==="running")bodyPickup(c)
  if(c.ufo)tractor(c,c.cycle>=2&&held,1/120)
  else if(!c.jet){strike(c);return steamCollect(c)}
@@ -1481,13 +1559,14 @@ function holdRush(seconds){
 function release(){inputs.gas.clear();inputs.brake.clear();beamKeys.clear();rushKeys.clear();car.rushHold=0}
 let training=null
 function reset(){
+ if(outing){location.reload();return}
  if(training)return leaveSchool()
  if(car.status==='running'&&!car.counted){bankRun(player,car,0);save()}
  release();motor(false);mark("");impact=victory=-1e5;Object.assign(car,start());result.hidden=true}
 document.querySelector('#reset').onclick=reset
 window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
-  if(el('school').open||el('evolution').open)return
+  if(el('mem').open||el('school').open||el('evolution').open)return
   if(training&&e.code==='Escape')return leaveSchool()
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
   if(!menu.hidden){
@@ -1844,8 +1923,8 @@ function wagon(t){
  ctx.restore()
 }
 // Right-facing side profile. The lifting jets are visual and follow actual jump height.
-function roadster(t,altitude=car.z||0){
- const style=colors(1),ink='#070b16',body=style?.[2]||'#e0edf3',edge=style?.[3]||'#fcffff'
+function roadster(t,altitude=car.z||0,paint){
+ const style=paint===undefined?colors(1):paint?finishes[paint]:null,ink='#070b16',body=style?.[2]||'#e0edf3',edge=style?.[3]||'#fcffff'
  const shadow=style?.[4]||'#9bafbe',time=reduced.matches?0:t
  ctx.save()
  const lift=Math.min(1,altitude/2.6)
@@ -2137,7 +2216,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='34 / EVOLUTION   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35 / MEMORIES   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -2216,15 +2295,18 @@ el('home').onclick=showMenu
 el('again').onclick=reset
 // Local preferences also travel with a Scriptable save.
 const prefs={music:true,musicLevel:55,fxLevel:72,guide:true,sfx:true,buzz:true,...window.initialProfile?.prefs}
-try{if(!window.initialProfile)Object.assign(prefs,JSON.parse(localStorage.getItem('ride-options')))}catch{}
+try{if(!window.initialProfile)Object.assign(prefs,JSON.parse(localStorage.getItem(prefKey)))}catch{}
 const options=el('options')
-el('settings').onclick=()=>options.showModal()
+el('settings').onclick=()=>{
+ el('memOpen').textContent='Игроки и заезды · '+users.names[uid]
+ options.showModal();options.scrollTop=0
+}
 for(const id of ['guide','sfx','buzz']){
  const toggle=el(id)
  toggle.checked=prefs[id]
  toggle.onchange=()=>{
   prefs[id]=toggle.checked
-  try{localStorage.setItem('ride-options',JSON.stringify(prefs))}catch{}
+  try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}
   save();mix()
   if(id==='sfx'&&prefs.sfx){unlockFx();fx('coin')}
   if(id==='buzz'){
@@ -2544,6 +2626,8 @@ function refresh(){
   el('home').setAttribute('aria-label','Вернуться в главное меню')
 }
 function openGarage(ended){
+  if(outing)return finishOuting()
+  el('keepRace').hidden=!(ended&&car.jet&&car.ticks&&car.ticks<=21600)
   release()
   result.hidden=false;result.scrollTop=0
   el('distance').hidden=!ended
@@ -2572,11 +2656,11 @@ function openGarage(ended){
     if(car.artNotice)el('details').textContent+=' · Рисунки '+car.artNotice
     if(car.emergencies)el('details').textContent+=' · Автостопов '+car.emergencies+' · разгон с нуля'
     if(car.cycle>=6&&car.status==='won'){
-     if(car.jet){
+     if(car.jet&&car.rival){
       const diff=car.rival.ticks-car.ticks
       el('details').textContent+=(diff===0?' · Ничья':(diff>0?' · Победа на ':' · Отставание ')+(Math.abs(diff)/120).toFixed(2)+' с')
      }else if(car.ufo)el('details').textContent+=' · Скрытно '+car.hiddenScans+'/3'
-     else el('details').textContent+=car.trailer?' · Вагон доставлен':' · Без вагона'
+     else if(!car.jet)el('details').textContent+=car.trailer?' · Вагон доставлен':' · Без вагона'
     }
     const coins=settle(player,car)
     bankRun(player,car,coins)
@@ -3087,7 +3171,7 @@ function indicators(){
   document.querySelector('header small').textContent=(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+' · КРУГ '+player.cycle+' · '+climates[climateIndex()].name
   el('boost').hidden=car.cycle<2
   el('signal').removeAttribute('data-goal')
-  if(car.status==='ready'&&!training){
+  if(car.status==='ready'&&!training&&!outing&&!(car.jet&&car.cycle>=6&&!car.rival)){
    const ix=(Math.min(6,car.cycle)-1)*3+(car.ufo?2:car.jet?1:0)
    el('signal').dataset.goal=(player.goals&(1<<ix)?'✓ ':'+50 · ')+goals[ix]
   }
@@ -3115,7 +3199,7 @@ function indicators(){
       (Math.abs(car.z-gate.z)<=Math.max(1,tolerance(car)-.5)?'✓ Держи высоту':gate.z>car.z?'▲ Вверх':'▼ Вниз')+' · '+Math.max(0,Math.ceil(gate.x-car.x))+' м'
     el('coal').style.background=car.fuel<20?'#ff6941':'#77ffe0'
   }
-  el('garage').hidden=car.status!=='ready'
+  el('garage').hidden=!!outing||car.status!=='ready'
   if(car.jet||car.ufo)el('boost').style.backgroundImage=''
   const aim=!car.jet&&!car.ufo&&steamHud()
   lesson(aim?'boost':jetKey)
@@ -3168,12 +3252,18 @@ function indicators(){
    }
   }
   if(car.status==='running'&&car.cycle>=5)choiceHud()
-  if(!training&&car.cycle>=6&&!ended)controlHud()
+  if(!training&&(car.cycle>=6||outing)&&!ended)controlHud()
+  if(outing){
+   document.querySelector('header small').textContent=outing.kind==='guest'?'RIFT GT · ГОСТЬ':outing.kind==='race'?'RIFT GT · ГОНКА':'RIFT GT · ВМЕСТЕ'
+   if(car.status==='ready')el('signal').dataset.goal=outing.r?'На трассе · '+outing.r.name:'Гость · '+outing.name
+  }
   if(ended && result.hidden)openGarage(true)
 }
 function controlHud(){
  const msg=el('signal')
  if(car.jet){
+  if(!car.rival)return
+  if(outing?.kind==='together'){el('gold').textContent='♡ Вместе';return}
   const lead=car.x-shadowAt(car.rival,car.ticks).x
   el('gold').textContent=(car.rival.coach?'Учебный':'Тень')+' '+(lead>=0?'+':'−')+Math.round(Math.abs(lead))+' м'
  }else if(car.ufo){
@@ -3355,25 +3445,26 @@ function drawTrailer(anchor,road){
 }
 function drawGhost(t,anchor,y){
  const other=shadowAt(car.rival,car.ticks),dx=(other.x-car.x)*m
+ const lane=car.rival.name?2.8:1.05
  const x=anchor+dx,color=car.rival.coach?'#ffad61':'#69fff4'
  ctx.save()
- if(car.parts.projector){
+ if(car.parts.projector&&outing?.kind!=='together'){
   const px=Math.max(12,Math.min(w-12,x))
   box(px-2,y,4,1.85*m,color)
   ctx.textAlign='center';ctx.font='bold 12px system-ui';ctx.fillStyle=color
   ctx.fillText(Math.round(Math.abs(dx/m))+' м',Math.max(24,Math.min(w-24,px)),y+2*m+12)
  }
  if(x>=-6*m&&x<=w+6*m){
-  ctx.translate(x,y-other.z*m-1.05*m)
-  ctx.globalAlpha=.37
+  ctx.translate(x,y-other.z*m-lane*m)
+  ctx.globalAlpha=car.rival.name?.63:.37
   ctx.scale(m*gtScale,m*gtScale)
   ctx.shadowColor=color;ctx.shadowBlur=12
-  roadster(t,other.z)
+  roadster(t,other.z,car.rival.paint)
   ctx.globalAlpha=.86
   box(-50,-33,89,1.4,color)
   ctx.scale(1/(m*gtScale),1/(m*gtScale))
   ctx.fillStyle=color;ctx.textAlign='center';ctx.font='900 11px system-ui'
-  ctx.fillText(car.rival.coach?'УЧЕБНЫЙ':'ТЕНЬ',0,-3*m-8)
+  if(!car.rival.name)ctx.fillText(car.rival.coach?'УЧЕБНЫЙ':'ТЕНЬ',0,-3*m-8)
  }
  ctx.restore()
 }
@@ -3524,7 +3615,7 @@ function draw(t){
     box(-4.2*m,0,8.4*m,.2*m,'#100e2e99',5)
     ctx.translate(0,-car.z*m);ctx.rotate(-car.vz*.019);ctx.scale(m*gtScale,m*gtScale)
     roadster(t)
-    if(car.rival){
+    if(car.rival&&outing?.kind!=='together'){
      const delta=car.x-shadowAt(car.rival,car.ticks).x
      box(-16,-17,32,4,'#151730',1)
      box(-16,-17,Math.min(32,Math.max(1,16+delta)),4,delta>=0?'#00e6bd':'#ff635b',1)
@@ -3538,6 +3629,20 @@ function draw(t){
      box(-8,-20,16,7,'#62fcff',2);box(-1,-19,2,5,'#123364');box(-3,-17,6,1.5,'#123364')
     }
     ctx.restore()
+    if(car.rival?.name&&car.status==='running'){
+     const other=shadowAt(car.rival,car.ticks),offset=(other.x-car.x)*m
+     const bx=anchor+offset
+     if(bx>=-5*m&&bx<w+5*m){
+      ctx.save()
+      ctx.font='900 12px system-ui';ctx.textAlign='center'
+      const label=car.rival.name, width=Math.min(136,ctx.measureText(label).width+20)
+      const cx=Math.min(w-width/2-6,Math.max(width/2+6,bx))
+      const cy=y-(Math.abs(offset)<12*m?Math.max(car.z,other.z+2.8):other.z+2.8)*m-3.1*m-16
+      box(cx-width/2,cy-14,width,22,'#0a1537ed',10)
+      ctx.fillStyle='#7dffe9';ctx.fillText(label,cx,cy+1,width-12)
+      ctx.restore()
+     }
+    }
   }else{
     ctx.save();ctx.translate(anchor,y);ctx.rotate(-angle(car.x,car.fork));ctx.scale(m/20,m/20)
     wagon(t);ctx.restore()
@@ -3690,7 +3795,7 @@ function coach(ended){
 }
 
 function frame(t){
-  if(el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
+  if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
   const speedScale=training?trainingRate():1
   acc+=Math.min(.1,(t-last)/1000)*speedScale;last=t
@@ -4397,7 +4502,7 @@ async function loadSong(k){
  score()
 }
 function remember(){
- try{localStorage.setItem('ride-options',JSON.stringify(prefs))}catch{}
+ try{localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}
  save()
 }
 function mix(){
@@ -4537,13 +4642,195 @@ el('confirmTransfer').onclick=()=>{
   const incoming=parseRun(transferCode.value)
   const saved=JSON.stringify(incoming)
   const original=localStorage.getItem(saveKey)
-  if(original)localStorage.setItem('epoch-road-backup',original)
+  if(original)localStorage.setItem(saveKey+'-transfer-backup',original)
   localStorage.setItem(saveKey,saved)
   if(localStorage.getItem(saveKey)!==saved)throw Error()
-  try{localStorage.setItem('ride-options',JSON.stringify(incoming.prefs))}catch{}
+  try{localStorage.setItem(prefKey,JSON.stringify(incoming.prefs))}catch{}
   location.reload()
  }catch{msg.textContent='Не удалось импортировать. Проверь код и свободное место.'}
 }
+
+
+// A memory is independent of the profile's best time. Shared files carry no career data.
+const mem=el('mem'), albumPrefix='epoch-keepsake-'
+let task='',mPending=null
+const brief=r=>new Date(r.date).toLocaleDateString('ru-RU')+' · '+(r.ticks/120).toFixed(2)+' с · '+(r.won?'Финиш':Math.floor(r.end/10)+' м')
+function validateRace(r){
+ const int=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max
+ if(r?.format!=='ER-GT-1'||!int(r.date,8640000000000000)||typeof r.name!=='string'||!r.name.trim()||r.name.length>24||
+ typeof r.note!=='string'||r.note.length>100||!int(r.cycle,Number.MAX_SAFE_INTEGER)||!r.cycle||!int(r.seed,2147483646)||!r.seed||
+ !int(r.ticks,21600)||!r.ticks||!int(r.paint,finishes.length-1)||typeof r.won!=='boolean'||!int(r.end,13000)||!int(r.alt,150)||
+ !Array.isArray(r.points)||r.points.length!==2*(1+Math.floor(r.ticks/12))||r.points[0]!==0||r.points[1]!==0||
+ !r.points.every((n,i)=>int(n,i%2?150:r.end)&&(i%2||!i||n>=r.points[i-2]))||
+ !Array.isArray(r.gates)||r.gates.length!==(r.cycle<3?9:r.cycle<5?10:7)||!r.gates.every((n,i)=>int(n,1500)&&n>(r.gates[i-1]||0))||!r.parts||typeof r.parts!=='object')throw Error()
+ const parts=profile({coins:0,upgraded:false,parts:r.parts}).parts
+ for(const k of Object.keys(parts))if(parts[k]!==r.parts[k])throw Error()
+ return {...r,parts}
+}
+function packRace(r){
+ const json=JSON.stringify(r)
+ return JSON.stringify({memory:r,check:checksum(json)})
+}
+function stash(r){
+ validateRace(r)
+ const key=albumPrefix+crypto.randomUUID()
+ persist(key,r)
+ return key
+}
+function notifyMem(text){
+ el('mStatus').textContent=text
+ el('mStatus').scrollIntoView({block:'nearest'})
+}
+function panel(id,title){
+ for(const page of ['mHub','mForm','mEnd'])el(page).hidden=page!==id
+ el('memTitle').textContent=title
+ el('mStatus').textContent=''
+ if(!mem.open)mem.showModal()
+ mem.scrollTop=0
+}
+function buttonHere(parent,title,action,hot=false){
+ const b=document.createElement('button')
+ b.textContent=title;b.onclick=action
+ if(hot)b.className='mHot'
+ parent.append(b)
+}
+async function exportRace(r,download){
+ const file=new File([packRace(r)],'Epoch-Road-'+new Date(r.date).toISOString().slice(0,10)+'-'+checksum(packRace(r))+'.json',{type:'application/json'})
+ try{
+  if(!download&&navigator.share&&navigator.canShare?.({files:[file]})){
+   await navigator.share({files:[file]})
+   return
+  }
+ }catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(file);a.download=file.name
+ mem.append(a);a.click();a.remove()
+ setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ notifyMem('Перемести скачанный файл в iCloud Drive через приложение «Файлы».')
+}
+function library(){
+ panel('mHub','Заезды на память')
+ const who=el('mWho'), list=el('mList')
+ who.replaceChildren()
+ for(const [id,name] of Object.entries(users.names))who.add(new Option(name,id,false,id===uid))
+ el('mMode').value=ghostMode
+ hintMode()
+ list.replaceChildren()
+ const rows=[]
+ try{for(const key of Object.keys(localStorage))if(key.startsWith(albumPrefix)){
+  try{rows.push([key,validateRace(readLocal(key,null))])}catch{notifyMem('Одна запись не читается. Оригинал оставлен на устройстве.')}
+ }}catch{notifyMem('Хранилище устройства недоступно')}
+ if(!rows.length)list.textContent='После заезда RIFT GT нажми «Сохранить на память». Можно сохранить даже первую попытку.'
+ for(const [key,r] of rows.sort((a,b)=>b[1].date-a[1].date)){
+  const card=document.createElement('article'),name=document.createElement('b'),info=document.createElement('p')
+  name.textContent=r.name;info.textContent=brief(r)+(r.note?' · '+r.note:'')
+  card.append(name,info)
+  buttonHere(card,'Проехать вместе ▶',()=>beginOuting('together',r),true)
+  buttonHere(card,'Гонка с тенью',()=>beginOuting('race',r))
+  buttonHere(card,'Поделиться · iCloud Drive',()=>exportRace(r,false))
+  const row=document.createElement('div');row.className='mRow';card.append(row)
+  buttonHere(row,'Скачать файл',()=>exportRace(r,true))
+  buttonHere(row,'Удалить',()=>{
+   if(window.confirm('Удалить запись «'+r.name+'» от '+brief(r)+' с этого устройства? Файл в iCloud останется.')){
+    localStorage.removeItem(key);library()
+   }
+  })
+  list.append(card)
+ }
+}
+el('memOpen').onclick=library
+function hintMode(){
+ el('mHint').textContent=ghostMode==='off'?'Без соперника цель за обгон недоступна.':ghostMode==='own'?'Тень появится после первого финиша на этой трассе.':'Пока нет рекорда на этом маршруте, едет учебный соперник.'
+}
+el('mMode').onchange=e=>{
+ try{persist(modeKey,e.target.value);ghostMode=e.target.value;hintMode()}catch{e.target.value=ghostMode;notifyMem('Не удалось сохранить выбор')}
+}
+function switchUser(id,names){
+ try{
+  if(!Object.hasOwn(names,id))throw Error()
+  persist(usersKey,{active:id,names})
+  location.reload()
+ }catch{notifyMem('Не удалось выбрать игрока')}
+}
+el('mWho').onchange=e=>switchUser(e.target.value,users.names)
+function editing(kind){
+ task=kind
+ panel('mForm',({rename:'Имя игрока',add:'Новый игрок',guest:'Гостевой заезд',keep:'Сохранить на память'})[kind])
+ el('mName').value=kind==='rename'?users.names[uid]:kind==='keep'?outing?.name||users.names[uid]:''
+ el('mCourse').hidden=kind!=='guest';el('mNoteBox').hidden=kind!=='keep';el('mNote').value=''
+ el('mInfo').textContent=kind==='guest'?'Зажми ГАЗ. На прогулке тормози до 50 км/ч у радаров. В полёте нажимай BOOST перед барьером.':kind==='keep'?brief(mPending):kind==='add'?'Отдельный прогресс с первого круга. Переключайся между игроками в настройках.':'Ранее подписанные заезды сохранят свои имена.'
+ el('mSubmit').textContent=kind==='guest'?'На старт ▶':'Сохранить'
+}
+el('mAdd').onclick=()=>editing('add')
+el('mEdit').onclick=()=>editing('rename')
+el('mGuest').onclick=()=>editing('guest')
+el('mForm').onsubmit=e=>{
+ e.preventDefault()
+ const name=el('mName').value.trim()
+ if(!name)return notifyMem('Введи имя')
+ if(task==='guest')return beginOuting('guest',null,name)
+ if(task==='keep'){
+  try{stash({...mPending,name,note:el('mNote').value.trim()})}
+  catch{return notifyMem('Не удалось сохранить заезд. Проверь свободное место.')}
+  if(outing)outing.saved=true
+  el('keepRace').hidden=el('mKeep').hidden=true
+  library();notifyMem('♡ Запись сохранена на устройстве. Для копии выбери «Поделиться · iCloud Drive».')
+  return
+ }
+ if(Object.entries(users.names).some(([id,n])=>(task==='add'||id!==uid)&&n.toLowerCase()===name.toLowerCase()))return notifyMem('Это имя уже занято')
+ const id=task==='add'?crypto.randomUUID():uid
+ switchUser(id,{...users.names,[id]:name})
+}
+el('mImport').onclick=()=>el('mFile').click()
+el('mFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f)return
+ try{
+  if(f.size>100000)throw Error()
+  const {memory:r,check}=JSON.parse(await f.text())
+  if(check!==checksum(JSON.stringify(r)))throw Error()
+  stash(r);library();notifyMem('Заезд добавлен. Прогресс сохранён.')
+ }catch{notifyMem('Не удалось открыть запись. Проверь файл и свободное место.')}
+}
+
+function rememberRun(){
+ mPending={format:'ER-GT-1',name:outing?.name||users.names[uid],note:'',date:Date.now(),cycle:car.cycle,seed:car.routeSeed,
+ gates:[...gates],paint:player.paint[1].active,parts:{...car.parts},ticks:car.ticks,points:car.trace.slice(),end:Math.round(car.x*10),alt:Math.round(car.z*10),won:car.status==='won'}
+ editing('keep')
+}
+el('keepRace').onclick=el('mKeep').onclick=rememberRun
+function beginOuting(kind,r,name=users.names[uid]){
+ // Load an isolated vehicle. Neither the career nor its record is settled in this mode.
+ outing={kind,r,name}
+ player=normalizeGame({coins:0,upgraded:false,seen:true,jet:true,unlocked:true,cycle:r?.cycle||Number(el('mDifficulty').value),parts:r?.parts,paint:homePaint})
+ movie=-1;menu.hidden=true;result.hidden=true
+ release();mem.close();options.close()
+ el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из заезда')
+ Object.assign(car,start())
+ mark('');impact=victory=-1e5
+}
+function finishOuting(){
+ release();motor(false)
+ const {kind,r,name}=outing
+ panel('mEnd',kind==='together'?'Вместе · '+r.name:kind==='race'?'Гонка · '+r.name:name)
+ let line=car.status==='won'?'Финиш!':Math.floor(car.x)+' м · '+(car.status==='crash'?'Барьер':'Заряд закончился')
+ if(kind==='race'){
+  const delta=r.won&&car.status==='won'?r.ticks-car.ticks:car.x-r.end/10
+  line+=delta>0?' · Ты впереди':delta<0?' · Впереди '+r.name:' · Ничья'
+ }
+ el('mOutcome').textContent=line+' · Прогресс карьеры сохранён'
+ el('mKeep').hidden=outing.saved||!car.ticks||car.ticks>21600
+}
+el('mRetry').onclick=()=>beginOuting(outing.kind,outing.r,outing.name)
+el('mLeave').onclick=()=>location.reload()
+function backMem(){
+ if(!el('mForm').hidden&&task!=='keep')return library()
+ if(outing)return finishOuting()
+ mem.close()
+}
+el('mCancel').onclick=el('mClose').onclick=backMem
+mem.oncancel=e=>{e.preventDefault();backMem()}
+
 
 resumeFinish()
 </script>
