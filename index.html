@@ -298,7 +298,7 @@ footer button.hint{outline:3px solid white;outline-offset:3px;box-shadow:0 0 19p
 #sampleCar{position:static;display:block;width:100%;height:auto;background:radial-gradient(ellipse,#326072,#102633 70%);border-radius:16px;margin:12px 0}
 #samples,#paintCheck{display:flex;gap:6px;margin:10px 0}
 #samples button,#paintCheck button{width:auto;flex:1}
-#samples button{height:66px;font-size:13px;color:#ffce6b;padding:6px;border:1px solid #456071;background:#112b39}
+#samples button{min-width:0;padding-inline:2px!important;height:66px;font-size:13px;color:#ffce6b;padding:6px;border:1px solid #456071;background:#112b39}
 #samples button[aria-pressed=true]{border:2px solid #86ffdf}
 #samples i{display:block;height:24px;border-radius:7px;background:var(--swatch);margin-bottom:5px}
 #wallet{color:#ffc35f}
@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>40 / MEMORIES EDITION</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>40 / MEMORIES EDITION · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,7 +731,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>40 / MEMORIES EDITION</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>40 / MEMORIES EDITION · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1051,7 +1051,12 @@ catalog[2].push(['radar','Метеорадар',[760],['Раннее преду�
 catalog[0].push(['rearValve','Задний клапан',[800],['Окно выстрела по бандитам шире на 5 м']])
 catalog[1].push(['decoy','Ложный номер',[850],['Тоннель открывается за 0,08 с торможения вместо 0,2 с']])
 catalog[2].push(['flare','Тепловая ловушка',[900],['Отводит первую ракету за заезд автоматически']])
+catalog[0].push(['shock','Амортизатор',[850],['Защищает первую пломбу при ударе']],['rails','Огни пути',[1050],['Световые метки вдоль рельсов']])
+catalog[1].push(['chill','Радиатор',[890],['Охлаждение накатом на 58% быстрее']],['reserve','Расчёт заряда',[1100],['Прогноз нитро при посадке в грозу']])
+catalog[2].push(['safeBeacon','Тихий маяк',[860],['Подсказывает, где можно включить луч']],['dock','Стыковка',[1080],['Зона захвата спутника длиннее на 10 м']])
 function required(id){
+ if(['shock','chill','safeBeacon'].includes(id))return 8
+ if(['rails','reserve','dock'].includes(id))return 9
  if(['rearValve','decoy','flare'].includes(id))return 8
  if(['clockwork','jammer','radar'].includes(id))return 7
  if(['trailerBrake','projector','veil'].includes(id))return 6
@@ -1166,7 +1171,11 @@ function settle(player,run){
   }
   run.score=null
   const prize=run.status==='won'?scoreFinish(player,run):0
-  const reward=run.goalGold+roadPay(run)+prize
+  run.jobGold=0
+  if(run.status==='won'&&jobOK(run)&&!(player.jobs&(1<<run.job.id))){
+   player.jobs|=1<<run.job.id;run.jobGold=50
+  }
+  const reward=run.jobGold+run.goalGold+roadPay(run)+prize
   player.coins+=reward
   return reward
 }
@@ -1191,7 +1200,7 @@ function launch(c){
  if(c.cycle===2&&!(Math.abs(windowGT(c).gap-windowGT(c).ideal)<=9))return
  c.grab=c.shot=false;c.glideTime=0
  c.vz=lift(c)
- c.v=thrust(c)
+ c.v=c.job?.lock?Math.min(cruise,thrust(c)):thrust(c)
  c.cool=4-.5*c.parts.cooler
  c.spent=false
 }
@@ -1289,6 +1298,7 @@ function fly(c,gas,brake,dt){
   }
   if(c.spent&&c.ticks<c.pulseEnd)attract(c)
   const gap=gates[c.next]-c.x
+  if(c.job?.id===7&&airborne&&!c.z&&Math.abs(c.x-gates.at(-1)-43)<=9+5*c.parts.pad)c.job.landing=true
   if(airborne&&!c.z&&c.hoops>=2&&Math.abs(c.x-c.padX)<=9+5*c.parts.pad&&!c.landed){
    c.landed=true;c.landingTick=c.ticks
    c.padFuel=refuel(c,10);c.cool=0
@@ -1473,11 +1483,12 @@ function raceTime(ticks){
  return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')
 }
 
+const specialPaint=[['Чёрное золото',1500,'#262235','#ffd865','#ce8c30'],['Перламутр',1500,'#ffeaff','#9ef8ff','#946def'],['Звёздный купол',1500,'#7973f9','#ffe1fa','#50edfa']]
 const finishes=[
  ['Заводская',0,'#e44a36','#ffb568','#732b37'],
  ['Лагуна',120,'#19d6b8','#afffe6','#126374'],
  ['Ультрафиолет',220,'#a273ff','#ffbafd','#622d9c'],
- ['Солнечная',350,'#ffbb28','#fff5a0','#b44817']
+ ['Солнечная',350,'#ffbb28','#fff5a0','#b44817'],specialPaint[1]
 ]
 function rememberLap(p,s){
  if(!s?.done||s.id<1||s.id>p.cycle||!Number.isSafeInteger(s.id)||p.history.some(r=>r.id===s.id))return
@@ -1496,7 +1507,7 @@ function collections(p,data){
 let preview=null
 function colors(i){
  const n=preview===null?player.paint[i].active:preview
- return n?finishes[n]:null
+ return n===finishes.length-1?specialPaint[i]:n?finishes[n]:null
 }
 
 function load(){
@@ -1509,7 +1520,7 @@ function load(){
 }
 function normalizeGame(data){
  const p=profile(data)
- p.schema=35
+ p.schema=35;p.jobs=Number.isInteger(data?.jobs)?data.jobs&511:0
  if(Array.isArray(data?.paces))p.paces=Array.from({length:30},(_,i)=>{
   const v=data.paces[i]
   return Number.isSafeInteger(v?.ticks)&&v.ticks>0&&Number.isInteger(v.medal)&&v.medal>=0&&v.medal<=3?{ticks:v.ticks,medal:v.medal,...(validSplits(v,i)?{splits:v.splits.slice()}:{})}:null
@@ -1659,6 +1670,7 @@ function strike(c){
  cap.hitSpeed=c.v*3.6
  cap.broken=cap.hitSpeed>=cap.speed
  if(cap.broken){cap.added=refuel(c,cap.fuel);c.brokenCaps++}
+ if(c.job&&cap.broken&&cap.name==="Золото"&&c.usedRush===c.next)c.job.argo=true
  if(cap.broken&&c.capIndex>0&&c.usedRush===c.next)c.rushHit=true
  c.capIndex++
  c.capAt=c.ticks
@@ -1787,6 +1799,7 @@ function missionSound(c,last){
 function missionHud(c){
  const q=c.mission,msg=el('signal'),b=el('boost')
  if(!q||c.status!=='running')return
+ if(c.job?.id===5&&c.job.until>=c.x&&!q.rocket){msg.textContent='Спутник · держи ЛУЧ';msg.dataset.goal='Детали '+c.job.modules+'/2';mark(prefs.guide?'boost':'');return}
  const show=(label,key='',phase='soon',extra=missionReport(c))=>{
   msg.textContent=label;msg.dataset.goal=extra;msg.dataset.phase=phase
   mark(training||prefs.guide?key:'')
@@ -1818,6 +1831,7 @@ function missionHud(c){
  const gap=q.marks[q.count]-c.x
  if(c.jet&&gap<=49){
   const air=q.boss&&q.count===1,ground=q.farm||q.boss&&q.count===0
+  if(q.tunnel&&c.job?.id===1&&!c.zones[q.count]?.used&&c.v>4)return show('Держи ТОРМОЗ до заряда','brake','go')
   if(q.tunnel)return show('✓ Тоннель · ГАЗ','gas','go')
   if(c.z>0)return show(ground?'Снижайся':'Держи ГАЗ',ground?'brake':'gas')
   const jump=!ground&&gap<45&&gap>10&&!c.cool
@@ -1833,6 +1847,7 @@ function missionHud(c){
  }
 }
 function missionSchool(c,n,i){
+ c.job=null
  const q=c.mission
  Object.assign(c,{risks:[],crossings:[],drops:[],fields:[],pairs:[],capsules:[],trailer:!i,depotPassed:true,rival:null,next:0})
  q.total=n===10?3:1
@@ -2125,6 +2140,125 @@ function riskLights(cx,s,y){
  ctx.restore()
 }
 
+// Optional career objectives. Visits, lessons and link races retain their original physics.
+const translations={ru:{contracts:[
+ ['Хрупкий груз','Довези вагон с двумя пломбами. Удары, автостоп и резкое торможение с высокой скорости срывают пломбу.'],
+ ['Тепловой режим','Охлаждай мотор накатом. Заряди нитро на двух синих полосах без перегрева. Базовый прыжок доступен всегда.'],
+ ['Тихая эвакуация','Довези туриста через ворота, пройди все сканеры скрытно.'],
+ ['Ночная доставка','Возьми вагон, держи газ на верхнюю ветку и довези все три пломбы.'],
+ ['Гроза','Уйди от дрона и сохрани не менее 25% нитро. На синей полосе тормози или перелети разряд.'],
+ ['Спутники','После портала держи ЛУЧ 0,3 с у спутника. Собери два модуля.'],
+ ['Последний рейс','На верхней ветке забери груз. Довези вагон и разбей золотую капсулу рывком.'],
+ ['Последняя погоня','Оторвись от дрона и приземлись на последнюю зелёную полосу после барьера.'],
+ ['Возвращение','Довези туриста, нарисуй знак и долети до разлома без перегрева.']
+]}}
+const contractsRU=translations[document.documentElement.lang.split("-")[0]]?.contracts||translations.ru.contracts
+const contractIndex=c=>3*(Math.min(c.cycle,10)-8)+(c.ufo?2:c.jet?1:0)
+function newJob(c){
+ if(c.cycle<8||outing)return null
+ return {id:contractIndex(c),seals:3,shock:!!c.parts.shock,impacts:0,hard:false,hot:0,lock:false,charges:0,
+ modules:0,until:-1,via:0,held:0,over:false,landing:false,argo:false}
+}
+function jobOK(c){
+ const j=c.job
+ if(!j)return false
+ switch(j.id){
+ case 0:return c.trailer&&j.seals>=2
+ case 1:return j.charges>=2
+ case 2:return c.delivered&&!c.scanners.some(s=>s.seen)
+ case 3:return c.cargo&&c.trailer&&j.seals===3
+ case 4:return c.riskCount>=1&&c.fuel>=c.capacity/4
+ case 5:return j.modules>=2
+ case 6:return c.cargo&&c.trailer&&j.argo
+ case 7:return c.riskCount>=1&&j.landing
+ case 8:return c.delivered&&!j.over&&c.fields.some(f=>f.done&&f.drawing)
+ }
+}
+function jobTick(c,brake,gas){
+ const j=c.job
+ if(!j||training||outing||!['running','won'].includes(c.status))return
+ if(!c.jet&&!c.ufo){
+  const hard=brake&&c.v>13.4
+  const n=c.hits+c.emergencies
+  if(c.trailer&&(n>j.impacts||hard&&!j.hard)){
+   if(j.shock)j.shock=false
+   else j.seals=Math.max(0,j.seals-1)
+  }
+  j.hard=hard;j.impacts=n
+ }else if(j.id===1){
+  j.hot=Math.min(1,Math.max(0,j.hot+(gas&&!brake?(c.z?.135:.061):c.parts.chill?-.82:-.52)/120))
+  if(j.hot>=1)j.lock=true
+  if(j.hot<=.48)j.lock=false
+  if(c.charges>0&&c.chargeTick===c.ticks-1&&!j.lock)j.charges++
+ }else if(c.ufo){
+  if(c.locked)j.over=true
+  if(j.id!==5)return
+  if(c.transits>j.via){j.via=c.transits;j.until=c.x+(c.parts.dock?31:21);j.held=0}
+  if(c.x<=j.until){
+   j.held=c.activeBeam?j.held+1:0
+   if(j.held>=36){j.modules++;j.until=-1;j.held=0;fx('pickup')}
+  }
+ }
+}
+function jobOverlay(c){
+ const j=c.job
+ if(!j||training||outing||c.status!=='running')return
+ let label=''
+ const ok=jobOK(c)
+ if(!c.jet&&!c.ufo){
+  label=!c.depotPassed?'ГАЗ · возьми вагон':!c.trailer?'Без вагона':j.id===6?(c.cargo?'Груз ✓':'Груз · верх')+(j.argo?' · золото ✓':' · рывок'):'Пломбы '+j.seals+'/3'+(j.shock?' +1':'')+(j.id===3?(c.cargo?' · груз ✓':' · верх'):'')
+ }else if(j.id===1)label=(j.lock?'Перегрев · отпусти газ':j.hot>.75?'Накат · остуди мотор':'Нагрев '+Math.round(j.hot*100)+'%')+' · '+j.charges+'/2'
+ else if(j.id===2)label=c.scanners.some(a=>a.seen)?'Тревога':(c.delivered?'Спасён':'Турист')+' · скрытно '+c.hiddenScans+'/3'+(c.parts.safeBeacon&&!c.scanners.some(a=>!a.done&&Math.abs(c.x-a.start)<21)?' · луч ✓':'')
+ else if(j.id===4)label=(c.riskCount?'Дрон ✓':'Уйди от дрона')+' · '+Math.floor(c.fuel/c.capacity*100)+'% / 25%'+(c.parts.reserve&&c.z?' · посадка ≈ '+Math.max(0,Math.floor(c.fuel-(c.vz+Math.sqrt(c.vz*c.vz+16*c.z))/8*rate(c)*330/1300*5.7)):'')
+ else if(j.id===5)label=(j.until>=c.x?'▰ ЛУЧ '+Math.floor(j.held*100/36)+'%':'Спутники')+' · '+j.modules+'/2'
+ else if(j.id===7)label=(c.riskCount?'Дрон ✓':'Погоня')+' · '+(j.landing?'Посадка ✓':'Сядь у финиша')
+ else label=j.over?'Перегрев':(c.delivered?'Турист ✓':'Турист')+' · '+(c.fields.some(f=>f.done&&f.drawing)?'Знак ✓':'Знак')
+ ctx.save()
+ const size=Math.max(11,Math.min(15,w/71))
+ ctx.font='800 '+size+'px system-ui';ctx.textAlign='center';ctx.textBaseline='middle'
+ const length=Math.min(w*.64,ctx.measureText(label).width+22)
+ const x=w/2,y=h-(h<500?96:Math.min(h*.27,138))
+ box(x-length/2,y-12,length,24,'#070d29eb',9)
+ ctx.fillStyle=ok?'#76ffd4':j.lock?'#ff8969':'#ffe5aa'
+ ctx.fillText(label,x,y,length-12)
+ if(j.id===8&&c.x>1060){
+  ctx.lineWidth=2
+  for(let k=0;k<3;k++){
+   ctx.strokeStyle=['#ffc86a','#a1fff5','#fd90dc'][k]
+   ctx.beginPath();ctx.ellipse(w*.77+(k-1)*Math.max(0,1120-c.x),h*.48,14+k*4,24+k*5,0,0,Math.PI*2);ctx.stroke()
+  }
+ }
+ if(j.id===5&&c.x<=j.until){
+  ctx.translate(x,y-45);ctx.rotate(.3)
+  for(const a of [-1,1]){box(a*16-10,-6,20,12,'#4289f5');for(let k=-1;k<=1;k++)box(a*16+k*6,-5,1,10,'#90edff')}
+  box(-6,-9,12,18,'#ffae47',2);dot(0,0,4,'#ffffdf')
+ }
+ ctx.restore()
+}
+// Standard controller mapping for the race. Keep touch and keyboard sources independent.
+let padLive=false,padHeld=false
+function samplePad(p){
+ const down=i=>!!p?.buttons[i]?.pressed
+ const axis=p?.axes[1]||0
+ const axisX=p?.axes[0]||0
+ const gas=down(7)||down(12)||down(15)||axis<-.55||axisX>.55
+ const brake=down(6)||down(13)||down(14)||axis>.55||axisX<-.55
+ inputs.gas[gas?'add':'delete']('pad')
+ inputs.brake[brake?'add':'delete']('pad')
+ const trigger=down(0)
+ if(trigger&&!padHeld)pressAction('pad')
+ if(!trigger&&padHeld)releaseAction('pad')
+ padHeld=trigger
+}
+window.addEventListener('gamepadconnected',()=>{padLive=true})
+window.addEventListener('gamepaddisconnected',()=>{samplePad(null)})
+function pollPad(){
+ if(!padLive)return
+ if(document.hidden||!menu.hidden||!result.hidden||movie>=0||document.querySelector('dialog[open]'))return samplePad(null)
+ try{samplePad(Array.from(navigator.getGamepads()).find(p=>p?.mapping==='standard'))}
+ catch{samplePad(null);padLive=false}
+}
+
 function route(c,random=Math.random){
  let raceKey='',rival=null
  const scanners=[]
@@ -2203,7 +2337,7 @@ function route(c,random=Math.random){
   drop(hazards.at(-1)+36,5.9)
   drop(612,5.9)
  }
- return {mission:makeMission(c,scanners,zones),risks:risks(c),riskCount:0,emergencies:0,exitStop:-999,trailer:false,depotPassed:false,
+ return {job:newJob(c),jobGold:0,mission:makeMission(c,scanners,zones),risks:risks(c),riskCount:0,emergencies:0,exitStop:-999,trailer:false,depotPassed:false,
  routeSeed,raceKey,rival,trace:[0,0],scanners,hiddenScans:0,scanLoss:0,alarmTick:-999,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
  fork,zones,pairs,legacyPortals,warpChain:0,warpAdded:0,warpExtra:0,warpKind:"",cargo:false,charges:0,chargeTick:-1000,regenerating:false,transits:0,warpTick:-1000,streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,padFuel:0,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
  crossings:!c.jet&&!c.ufo&&c.cycle>=4?[hazards[0]+59,hazards[5]+67].map(x=>({x,clear:false})):[],
@@ -2898,7 +3032,7 @@ const studio=el('studio'),board=el('board')
 let chosen=0
 function showColor(n){
  chosen=n
- const i=eraIndex(),set=player.paint[i],item=finishes[n]
+ const i=eraIndex(),set=player.paint[i],item=n===finishes.length-1?specialPaint[i]:finishes[n]
  const cost=item[1],owned=set.owned[n],selected=set.active===n
  el('shade').textContent=item[0]
  el('wallet').textContent='● '+player.coins+' мон.'
@@ -2908,6 +3042,10 @@ function showColor(n){
  el('paintCheck').hidden=true;el('paintAction').hidden=false
  el('samples').replaceChildren()
  finishes.forEach(([name,price,c],j)=>{
+  if(j===finishes.length-1){
+   if(player.cycle<10&&!set.owned[j])return
+   ;[name,price,c]=specialPaint[i]
+  }
   const b=document.createElement('button')
   b.setAttribute('aria-label',name)
   b.setAttribute('aria-pressed',String(n===j))
@@ -2940,6 +3078,7 @@ function equip(buy){
  if(!studio.open)return
  const set=player.paint[eraIndex()],cost=finishes[chosen][1]
  if(!set.owned[chosen]){
+  if(chosen===finishes.length-1&&player.cycle<10)return
   if(!buy||player.coins<cost||el('paintCheck').hidden)return
   player.coins-=cost;set.owned[chosen]=true;fx('purchase')
  }
@@ -3022,14 +3161,14 @@ lessons.push([
 goals.push('Отбей 2 налёта','Оторвись дважды','2 защиты UFO','2 доставки','2 тихих проезда','2 сигнала','Победи Барона','Обыграй патруль','Одолей Стража')
 
 function showEvolution(){
- el('evoLabel').textContent='40 / MEMORIES EDITION   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='40 / MEMORIES EDITION · 10 КРУГОВ   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<10?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
   const locked=player.cycle<i+1,active=Math.min(10,player.cycle)===i+1
   return '<article class="'+(locked?'lock':active?'current':'')+'"><h3>КРУГ '+String(i+1).padStart(2,'0')+(i===9?'+':'')+'<span>'+(locked?'Закрыто':active?'Сейчас':'Открыто')+'</span></h3>'+rows.map(([title,desc],j)=>{
    const done=player.skills&(1<<(3*i+j))
-   return '<section><b>'+['STEAM','RIFT GT','UFO'][j]+'</b><strong>'+(done?'✓ ':'')+title+'</strong><p>'+desc+'</p><em>'+((player.goals&(1<<(3*i+j)))?'✓ ':'+50 · ')+goals[3*i+j]+'</em></section>'
+   return '<section><b>'+['STEAM','RIFT GT','UFO'][j]+'</b><strong>'+(done?'✓ ':'')+title+'</strong><p>'+desc+'</p><em>'+((player.goals&(1<<(3*i+j)))?'✓ ':'+50 · ')+goals[3*i+j]+'</em>'+(i>=7?'<strong>'+contractsRU[3*i+j-21][0]+'</strong><p>'+contractsRU[3*i+j-21][1]+'</p><em>'+((player.jobs&(1<<(3*i+j-21)))?'✓ Выполнено':'+50 · дополнительная цель')+'</em>':'')+'</section>'
   }).join('')+'</article>'
  }).join('')
  el('evolution').showModal();el('evolution').scrollTop=0
@@ -3288,6 +3427,11 @@ function steamWhistle(ctx,bus,duration){
  air.start(t);air.stop(end+.43)
 }
 function fx(event,strength=1){
+ if(ac&&musicBus&&prefs.music&&prefs.sfx&&prefs.fxLevel&&['victory','cannon','overheat','crash','memory'].includes(event)){
+  const p=musicBus.gain,t=ac.currentTime,level=prefs.musicLevel/100
+  p.cancelScheduledValues(t);p.setTargetAtTime(level*.55,t,.03);p.setTargetAtTime(level,t+.23,.13)
+ }
+
  if(event==='crash'){
   const a=Math.round(2+6*strength)
   pulse(strength>.7?[68,48,92]:[Math.round(28+strength*45)])
@@ -3539,7 +3683,7 @@ function openGarage(ended){
     rememberLap(player,player.lap)
     if(car.score&&!car.ufo)el('details').textContent+=' · Медали до '+timeLimits(car).join(' / ').replace('.',',')+' с'+(car.jet?'':' · Золото без взрывов')
     if(car.refilled>.05)el('details').textContent+=' · '+(car.jet?'Нитро':car.ufo?'Плазма':'Уголь')+' +'+units(car.refilled)
-    el('breakdown').textContent='Путь +'+roadPay(car)+(car.goalGold?' · Цель +50':'')
+    el('breakdown').textContent='Путь +'+roadPay(car)+(car.goalGold?' · Цель +50':'')+(car.jobGold?' · Задание +50':'')
     el('chainReport').textContent=car.score?.summary||'До финиша '+Math.ceil(routeLength(car)-car.x)+' м'
     el('capReport').textContent=car.score?.change||'Финиш даёт 400 монет'
     el('reward').textContent='+'+coins+' мон.'
@@ -3549,6 +3693,7 @@ function openGarage(ended){
       else if(!car.ufo&&!car.jet&&!player.upgraded)el('details').textContent+=player.coins>=catalog[0][0][2][0]?' · Купи бункер и повтори заезд':' · Копи 200 монет на бункер'
     }
     if(car.mission)el('details').textContent+=' · '+missionReport(car)
+    if(car.job)el('details').textContent+=' · '+contractsRU[car.job.id][0]+(car.status==='won'&&jobOK(car)?' ✓':' · '+contractsRU[car.job.id][1])
     if(car.ufo&&car.scanLoss)el('details').textContent+=' · Сканеры −'+units(car.scanLoss)+' плазмы'
     save()
   }
@@ -4497,7 +4642,16 @@ function drawTrailer(anchor,road,trainY){
  box(-54,-27,108,6,ink,1);box(-53,-26,106,2.3,red)
  for(let j=-48;j<=48;j+=8)dot(j,-22.5,.75,trim)
  box(-15,-51,30,22,ink,3);box(-13,-49,26,18,trim,2);box(-12,-48,24,16,ink,1)
- ctx.fillStyle='#ffe8ad';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('06',0,-40)
+ ctx.fillStyle='#ffe8ad';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(car.cycle>=10?'10':'06',0,-40)
+ if(car.job){
+  for(let n=0;n<3;n++){
+   const x=-22+n*22
+   box(x-9,-69,18,10,'#16233e',2)
+   box(x-7,-67,14,6,n<car.job.seals?'#a7f6ff':'#b83953',1)
+   box(x-1,-68,2,8,'#ffa64b')
+   dot(x,-55,2,n<car.job.seals?'#ffdb89':'#982449')
+  }
+ }
  // Handrail and ruby tail lamp.
  bar([-56,-49],[-56,-25],3,ink);bar([-56,-49],[-56,-25],1.1,trim)
  for(const v of [-49,-40,-31])box(-56,v,6,1.2,trim)
@@ -4699,6 +4853,20 @@ function draw(t){
   ctx.shadowBlur=10;ctx.lineWidth=2;ctx.stroke();ctx.restore()
   surface(k,t,anchor,road)
   headlights(k,anchor,y,road)
+  if(car.job?.id===4)lightning(t)
+  if(car.jet&&car.job&&car.z>0){
+   ctx.save()
+   const x=anchor-4.6*m,cy=y-(car.z+1)*m
+   if(car.job.id===1){
+    ctx.shadowColor='#ff791e';ctx.shadowBlur=9;dot(x,cy,1+car.job.hot*4,'#ffb650')
+   }else if(car.job.id===4){
+    for(let i=0;i<5;i++)box(x-i*8,cy+(i%2)*2,8,1.6,'#ecfdff')
+   }else{
+    for(const sign of [-1,1]){const g=ctx.createLinearGradient(x-90,0,x,0);g.addColorStop(0,'transparent');g.addColorStop(1,sign>0?'#ff60df':'#5afcff');box(x-90,cy+sign*4,90,2,g)}
+   }
+   ctx.restore()
+  }
+  if(car.job&&!car.jet&&car.parts.rails)for(let d=4-car.x%4;d<30;d+=4){const x=anchor+d*m;dot(x,road(x)+6,2.6,'#ffec9f')}
   markers(anchor,road)
   if(car.cycle>=5)drawChoice(anchor,road,y)
   if(car.cycle>=6&&!car.jet)drawTrailer(anchor,road,y)
@@ -4711,9 +4879,10 @@ function draw(t){
     ctx.strokeStyle='#59ffda';ctx.lineWidth=.19
     ctx.beginPath();ctx.ellipse(0,-8.2,1.4,3.2,0,0,Math.PI*2);ctx.stroke()
     ctx.restore()
-    if(car.hoops>=2&&car.padX===d+43&&(!car.landed||car.ticks-car.landingTick<120)){
+    const lastPad=car.job?.id===7&&d===gates.at(-1)
+    if(lastPad||car.hoops>=2&&car.padX===d+43&&(!car.landed||car.ticks-car.landingTick<120)){
      const a=9+5*car.parts.pad,left=x+(43-a)*m
-     roadBand(left,2*a*m,y,'#4effcc',car.landed?'✓ ПОСАДКА':'↓ ПОСАДКА · +10 МАКС ↓',car.landed?1:0)
+     roadBand(left,2*a*m,y,'#4effcc',lastPad?(car.job.landing?'✓ ФИНИШНАЯ ПОСАДКА':'↓ ФИНИШНАЯ ПОСАДКА ↓'):car.landed?'✓ ПОСАДКА':'↓ ПОСАДКА · +10 МАКС ↓',(lastPad?car.job.landing:car.landed)?1:0)
      for(let j=0;j<2*a;j+=2)box(left+j*m,y-.64*m,.85*m,.22*m,'#fff')
     }
    }
@@ -5107,6 +5276,7 @@ function coach(ended){
 }
 
 function frame(t){
+  pollPad()
   if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
   const speedScale=training?trainingRate():portalRate()
@@ -5140,7 +5310,7 @@ function frame(t){
      const accelerating=inputs.gas.size&&!inputs.brake.size&&car.v>oldSpeed
      car.draft=Math.max(0,Math.min(1,car.draft+dt*(accelerating?6:-3)))
     }
-    if(active||car.status==='running'){car.ticks++;if(!training&&!outing)paceTick(car);if(!paused)collect(car,beamKeys.size>0);riskStep(car,beamKeys.size>0,inputs.brake.size);missionStep(car,inputs.brake.size);if(car.ufo)sampleFlight(car)}
+    if(active||car.status==='running'){car.ticks++;if(!training&&!outing)paceTick(car);if(!paused)collect(car,beamKeys.size>0);riskStep(car,beamKeys.size>0,inputs.brake.size);missionStep(car,inputs.brake.size);jobTick(car,inputs.brake.size,inputs.gas.size);if(car.ufo)sampleFlight(car)}
     acc-=dt
   }
   if(car.mission)missionSound(car,oldTicks)
@@ -5164,6 +5334,7 @@ function frame(t){
   }else if(car.bonus>beforeBonus)fx('pickup')
   if(previous==='running' && car.status==='won')victory=t
   draw(t)
+  jobOverlay(car)
   effects(t)
   requestAnimationFrame(frame)
 }
