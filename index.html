@@ -635,7 +635,13 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #invite small{color:#ffaddf;letter-spacing:.12em;font-size:11px}
 #invite button{height:48px;font:800 15px system-ui;min-height:46px;border-radius:12px;margin:7px 0 0;width:100%;background:#242049;border:1px solid #7062ab;color:white}
 #invite #inviteClose{width:44px;flex:none;margin:0 0 0 auto;font-size:24px}
-#invite #inviteSend{background:linear-gradient(110deg,#88fcdf,#70ccff);color:#101432;border:0}
+#invite.duelOnly>:is(#inviteText,#inviteSend,#inviteCopy,#gamePrivacy,#addBest){display:none!important}
+#invite:has(#duelSetup:not([hidden])){box-sizing:border-box;margin:auto}
+#duelSetup{width:100%;margin-top:14px;border:1px solid #48e7ea77;border-radius:16px;background:linear-gradient(125deg,#173458,#241849);padding:14px}
+#duelSetup label{font:800 11px system-ui;letter-spacing:.16em;color:#8ffff2}
+#invite #duelInfo,#mOutcome{white-space:pre-line;line-height:1.55}
+#duelEra,#duelCycle{display:block;margin-top:8px;width:100%;height:46px;padding:0 10px;font:700 16px system-ui;color:white;background:#101431;border:1px solid #8971ce;border-radius:10px}
+#invite #duelStart,#invite #inviteSend{background:linear-gradient(110deg,#88fcdf,#70ccff);color:#101432;border:0}
 #invite #inviteText,#inviteText span{user-select:text;-webkit-user-select:text}
 #inviteText{font:500 16px/1.4 system-ui;white-space:pre-wrap;overflow-wrap:anywhere;padding:15px;background:#090e29;border-radius:15px;border:1px solid #59518f;margin:18px 0 8px}
 #inviteText span{color:#86f5ff;font-size:clamp(11px,3.25vw,14px)}
@@ -667,7 +673,13 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <dialog id="badLink"><form method="dialog"><h2>Ссылка неполная или устарела</h2><p>Попроси друга ещё раз скопировать ссылку на заезд целиком. Твой прогресс сохранён.</p><button>В меню</button></form></dialog>
 <dialog id="invite" aria-labelledby="inviteHeading">
 <div class="top"><img src="./icon.png" width="48" height="48" alt=""><div><small>EPOCH ROAD</small><h2 id="inviteHeading">Приглашение</h2></div><button id="inviteClose" aria-label="Закрыть">×</button></div>
-<div id="inviteText">Проедем вместе ещё раз? 💜
+<section id="duelSetup" hidden>
+<label for="duelEra">ВЫЗОВ ДРУГУ</label>
+<select id="duelEra" aria-label="Транспорт для вызова"><option value="0">STEAM · Паровоз</option><option value="1">RIFT GT · Родстер</option><option value="2">UFO · Тарелка</option></select>
+<select id="duelCycle" aria-label="Круг соревнования"></select><p id="duelInfo"></p>
+<button id="duelStart">Начать заезд ▶</button>
+<p>Финишируй и отправь ссылку. Друг получит твою трассу и улучшения. Карьера не изменится.</p>
+</section><button type="button" id="plainGame" hidden>Поделиться игрой без заезда</button><div id="inviteText">Проедем вместе ещё раз? 💜
 
 В Epoch Road можно прокатиться на паровозе, взлететь на родстере и пересесть на НЛО.
 
@@ -684,7 +696,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>35.7 / POLISH</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>35.8 / CHALLENGE</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -718,7 +730,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>35.7 / POLISH</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>35.8 / CHALLENGE</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -807,7 +819,7 @@ body:not(.jet):not(.ship) footer #boost[data-phase=gold]:enabled{animation:rushR
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.7</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 35.8</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1541,8 +1553,8 @@ function instructor(zones){
 function route(c,random=Math.random){
  let raceKey='',rival=null
  const scanners=[]
- const routeSeed=outing?.r?.seed||(c.cycle>=6?(c.cycle%2147483646+13456)%2147483646+1:Math.floor(random()*2147483645)+1)
- if(c.jet){
+ const routeSeed=outing?.duel?.seed||outing?.r?.seed||(c.cycle>=6?(c.cycle%2147483646+13456)%2147483646+1:Math.floor(random()*2147483645)+1)
+ if(c.jet||outing?.duel){
   let seed=routeSeed
   random=()=>((seed=seed*16807%2147483647)/2147483647)
  }
@@ -2402,7 +2414,7 @@ lessons.push([
 ])
 const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 куска угля паром','2 дальних баллона магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода']
 function showEvolution(){
- el('evoLabel').textContent='35.7 / POLISH   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='35.8 / CHALLENGE   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<6?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -3358,7 +3370,7 @@ function paceHud(){
  const best=player.paces?.[paceSlot(car)],a=best?.splits
  const delta=el('delta'),goal=el('target')
  const fmt=t=>(t/120).toFixed(1).replace('.',',')+' с'
- let lead='',label=best?(a||car.ufo?'Рекорд ':'Рекорд ')+fmt(best.ticks):'Первый заезд'
+ let lead='',label=best?'Рекорд '+fmt(best.ticks):'Первый заезд'
  if(a&&car.splits.length>1){
   const m=car.splits.length-1
   const gap=Math.round((car.splits[m]-a[m])/12)*12
@@ -3466,9 +3478,20 @@ function indicators(){
    }
   }
   if(car.status==='running'&&car.cycle>=5)choiceHud()
-  if((car.cycle>=6||outing)&&!ended)controlHud()
+  if((car.cycle>=6||outing?.r)&&!ended)controlHud()
   if(training)return exerciseHud(ended,jetKey)
-  if(outing){
+  if(outing?.duel){
+   const d=outing.duel
+   document.querySelector('header small').textContent=duelTitle(d)+' · ВЫЗОВ'
+   if(car.status==='ready'){
+    el('signal').textContent=d.ticks?'Друг · '+scoreLabel(d):'Финишируй и вызови друга'
+    el('signal').dataset.goal=car.ufo?'▲ или ▼ · лети через центр ворот':'Жми ГАЗ · лучшее время побеждает'
+   }else if(!ended){
+    el('pace').hidden=false
+    el('delta').textContent=car.ufo?'По центру '+car.centers:'Вызов'
+    el('target').textContent=d.ticks?'Друг · '+scoreLabel(d):'До финиша '+Math.ceil(routeLength(car)-car.x)+' м'
+   }
+  }else if(outing){
    document.querySelector('header small').textContent=outing.kind==='guest'?'RIFT GT · ГОСТЬ':outing.kind==='race'?'RIFT GT · ГОНКА':'RIFT GT · ВМЕСТЕ'
    if(outing.linked&&car.status==='ready'){
     el('signal').textContent='Жми ГАЗ · гонка с тенью'
@@ -3527,7 +3550,7 @@ function nearPortal(){
  return car.pairs.find(a=>!a.passed&&a.entry-car.x<=22)
 }
 function portalRate(){
- if(!prefs.guide||!car.ufo)return 1
+ if(outing?.duel||!prefs.guide||!car.ufo)return 1
  if(car.firstWarp&&car.ticks-car.warpTick<64)return .58
  if(player.portalLessons>=3)return 1
  const pair=nearPortal()
@@ -4234,10 +4257,11 @@ function frame(t){
   }
   for(const id of Object.keys(inputs))document.getElementById(id).classList.toggle('on',!!inputs[id].size)
   const wasLocked=car.locked,wasBeaming=car.activeBeam
+  if(outing?.duel&&car.status==="ready"&&!inputs.gas.size&&!inputs.brake.size)acc=0
   const previousWarp=car.warpTick
   const oldCaps=car.capIndex,beforeBonus=car.bonus,collisionSpeed=car.v,hits=car.hits,previous=car.status,oldGate=car.next,oldZ=car.z
   while(acc>=dt){
-    if(car.jet)car.coinRadius=coinSize(gtMeter(car))/gtMeter(car)
+    if(car.jet)car.coinRadius=outing?.duel ? .47 : coinSize(gtMeter(car))/gtMeter(car)
     holdRush(dt/speedScale)
     const active=car.status==='running',oldSpeed=car.v
     ;(car.ufo?glide:car.jet?fly:update)(car,inputs.gas.size,inputs.brake.size,dt)
@@ -4253,7 +4277,7 @@ function frame(t){
    car.firstWarp=!training&&!player.portalLessons
    if(!training&&player.portalLessons<3){player.portalLessons++;save()}
   }
-  if(car.ufo&&!training&&car.bonus>beforeBonus)recordDrawings()
+  if(car.ufo&&!training&&!outing&&car.bonus>beforeBonus)recordDrawings()
   if(previous==='ready'&&car.status==='running')beginRadio()
   if(car.capIndex!==oldCaps)fx(car.capsules[oldCaps].broken?'shatter':'clang')
   if(car.ufo&&!wasLocked&&car.locked)fx('overheat')
@@ -4495,6 +4519,7 @@ try{
 // Only advance when a drawing comes into view. Garage previews never consume it.
 function artFor(field){
  if(!field.art){
+  if(outing?.duel)return field.art=patterns[(car.routeSeed+car.fields.indexOf(field))%patterns.length]
   if(training)return field.art=patterns[training.previewIndex??artCursor]
   field.art=patterns[artCursor]
   artCursor=(artCursor+1)%patterns.length
@@ -5273,7 +5298,7 @@ let shipInvite=null
 function shipMessage(personal){
  const ticks=player.paces?.[0]?.ticks
  const time=ticks?(ticks/120).toFixed(2).replace('.',',')+' с':''
- const opening=personal&&time?'Мой рекорд на первом этапе STEAM в Epoch Road — '+time+'. Сможешь быстрее? 🏁':'Кто быстрее доведёт паровоз до финиша без единого взрыва? 🏁'
+ const opening=personal&&time?'Мой рекорд на первом этапе STEAM в Epoch Road — '+time+'. Сможешь быстрее? 🏁':'Сыграем в Epoch Road? 🏁'
  const text=opening+'\n\nПервый круг Epoch Road. Перед детонаторами тормози до 28 км/ч. Пришли своё время!\n\nИграть в браузере 👇'
  shipInvite={title:'Epoch Road · Вызов другу',text,url:gameUrl}
  inviteText.firstChild.textContent=text+'\n'
@@ -5286,14 +5311,36 @@ function showInvitation(fromShip=false){
  shipInvite=null
  addBest.hidden=true
  inviteText.firstChild.textContent=generalText
- if(fromShip&&!raceInvite)shipMessage(false)
+ el('plainGame').hidden=el('duelSetup').hidden=!fromShip||!!raceInvite
+ invite.classList.toggle('duelOnly',!el('duelSetup').hidden)
+ el('plainGame').onclick=()=>{
+  const setup=invite.classList.toggle('duelOnly')
+  el('duelSetup').hidden=!setup
+  el('plainGame').textContent=setup?'Поделиться игрой без заезда':'← К соревнованию'
+  el('inviteHeading').textContent=setup?'Challenge':'Приглашение'
+  inviteStatus.textContent=''
+  invite.scrollTop=0
+ }
+ el('plainGame').textContent='Поделиться игрой без заезда'
+ if(fromShip&&!raceInvite){
+  selectEra.value=String(player.ufo?2:player.jet?1:0)
+  const level=el('duelCycle'),max=Math.min(6,player.cycle)
+  level.replaceChildren()
+  for(let i=1;i<=max;i++)level.add(new Option('Круг '+i+' · '+climates[(i-1)%climates.length].name,String(i)))
+  level.value=String(max)
+  level.disabled=max===1
+  describeDuel()
+  shipMessage(false)
+ }
  const race=!!raceInvite
- el('inviteHeading').textContent=race?'Вызов другу':shipInvite?'Кто быстрее?':'Приглашение'
+ el('inviteHeading').textContent=race?'Вызов другу':shipInvite?'Challenge':'Приглашение'
  inviteText.hidden=el('gamePrivacy').hidden=race
  el('racePreview').hidden=el('racePrivacy').hidden=el('raceUrl').hidden=!race
  el('raceUrl').value=raceInvite?.url||''
+ el('racePrivacy').textContent=raceInvite?.duel?'В ссылке только трасса, уровни улучшений и результат. Без имени и сохранений.':'По ссылке видны имя, трасса, настройки и движение родстера. Подпись и прогресс остаются у тебя.'
  el('inviteCopy').textContent=race?'Скопировать ссылку на заезд':'Скопировать текст и ссылку'
  inviteStatus.textContent=''
+ el('inviteSend').textContent='Поделиться…'
  el('inviteSend').hidden=typeof navigator.share!=='function'
  invite.showModal();invite.scrollTop=0
 }
@@ -5485,6 +5532,7 @@ function beginOuting(kind,r,name=users.names[uid]){
  mark('');impact=victory=-1e5
 }
 function finishOuting(){
+ if(outing?.duel)return finishDuel()
  release();motor(false)
  const {kind,r,name}=outing
  panel('mEnd',kind==='together'?'Вместе · '+r.name:kind==='race'?'Гонка · '+r.name:name)
@@ -5497,9 +5545,10 @@ function finishOuting(){
  el('challengeAgain').hidden=!car.ticks||car.ticks>21600
  el('mKeep').hidden=outing.saved||el('challengeAgain').hidden
 }
-el('mRetry').onclick=()=>beginOuting(outing.kind,outing.r,outing.name)
+el('mRetry').onclick=()=>outing?.duel?beginDuel(outing.duel):beginOuting(outing.kind,outing.r,outing.name)
 el('mLeave').onclick=exitOuting
 function backMem(){
+ if(outing?.duel)return exitOuting()
  if(!el('mForm').hidden&&task!=='keep')return library()
  if(outing)return finishOuting()
  mem.close()
@@ -5569,8 +5618,82 @@ function challenge(r){
  el('racePreview').textContent=text
  showInvitation()
 }
+// ER Challenge v1. Only the selected vehicle's levels travel, in a stable order.
+const kitKeys=catalog.map(items=>items.map(([id])=>id).sort())
+const vehicles=['STEAM','RIFT GT','UFO']
+const timeLabel=n=>(n/120).toFixed(2).replace('.',',')+' с'
+const scoreLabel=d=>(d.era===2?d.centers+' по центру · ':'')+timeLabel(d.ticks)
+const duelTitle=d=>vehicles[d.era]+' · Круг '+d.cycle
+function duelURL(d){
+ const raw=[d.era,d.cycle,d.seed,d.kit,d.ticks,d.centers].join('.')
+ return gameUrl+'#er1.'+raw+'.'+checksum(raw)
+}
+function parseDuel(hash){
+ if(hash.length>100||!/^#er1\.\d\.\d\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
+ const [,e,c,s,kit,t,n]=hash.split('.')
+ const d={era:+e,cycle:+c,seed:+s,kit,ticks:+t,centers:+n}
+ const keys=kitKeys[d.era]
+ if(!keys||!d.cycle||d.cycle>6||!d.seed||d.seed>=2147483647||kit.length!==keys.length||
+   !d.ticks||d.ticks>216000||d.centers>(d.era===2?15+Math.floor(Math.min(4,d.cycle-1)/2):0)||
+   duelURL(d)!==gameUrl+hash)throw Error()
+ for(const [id,,cost] of catalog[d.era])if(+kit[keys.indexOf(id)]>cost.length)throw Error()
+ return d
+}
+function beginDuel(d){
+ const parts=Object.fromEntries(kitKeys[d.era].map((id,i)=>[id,+d.kit[i]]))
+ outing={kind:'duel',duel:d}
+ player=normalizeGame({schema:35,coins:0,seen:true,upgraded:!!parts.tank,parts,cycle:d.cycle,
+   orbit:true,unlocked:true,jet:d.era===1,ufo:d.era===2})
+ player.portalLessons=3
+ movie=-1;release();motor(false);mem.close();invite.close();menu.hidden=true;result.hidden=true
+ mark('');impact=victory=-1e5;acc=0
+ el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из вызова')
+ Object.assign(car,start())
+ indicators()
+}
+function finishDuel(){
+ release();motor(false)
+ const d=outing.duel
+ const win=car.status==='won'
+ const mine={...d,ticks:car.ticks,centers:car.centers}
+ const points=mine.centers-d.centers,delta=d.ticks-mine.ticks
+ const ahead=points||delta
+ const heading=!win?'Попробуй ещё раз':!d.ticks?'Вызов готов':ahead>0?'Ты победил!':ahead<0?'Друг впереди':'Ничья!'
+ panel('mEnd',heading)
+ const gap=points?Math.abs(points)+' по центру':timeLabel(Math.abs(delta))
+ el('mOutcome').textContent=[duelTitle(d),win?'Ты · '+scoreLabel(mine):Math.floor(car.x)+' м · '+(car.status==='empty'?'Топливо закончилось':'Столкновение'),
+ d.ticks?'Друг · '+scoreLabel(d):'',win&&d.ticks&&ahead?'Разница · '+gap:'','Карьера без изменений'].filter(Boolean).join('\n')
+ el('mKeep').hidden=true
+ const share=el('challengeAgain')
+ share.hidden=!win
+ share.textContent=d.ticks?'Отправить свой результат ↗':'Вызвать друга ↗'
+ share.onclick=()=>{
+  const text='🏁 '+duelTitle(d)+' · '+scoreLabel(mine)+'\n'+(d.era===2?'Кто точнее? При равенстве решает время.':'Сможешь быстрее?')+' Трасса и улучшения одинаковые. Открой ссылку и стартуй!'
+  raceInvite={title:'Epoch Road · Challenge',url:duelURL(mine),text,duel:true}
+  el('racePreview').textContent=text
+  showInvitation()
+ }
+}
+const selectEra=el('duelEra')
+function describeDuel(){
+ const era=+selectEra.value
+ const count=kitKeys[era].reduce((sum,k)=>sum+player.parts[k],0)
+ el('duelInfo').textContent=(count?'Улучшения из твоего гаража · '+count:'Базовая комплектация')+
+  '\n'+(era===2?'Больше ворот по центру. При равенстве решает время.':'Побеждает лучшее время на финише.')
+}
+selectEra.onchange=describeDuel
+el('duelStart').onclick=()=>{
+ const era=+selectEra.value
+ beginDuel({era,cycle:+el('duelCycle').value,seed:1+Math.floor(Math.random()*2147483645),
+  kit:kitKeys[era].map(k=>player.parts[k]).join(''),ticks:0,centers:0})
+}
+function enterDuel(){
+ try{beginDuel(parseDuel(location.hash))}
+ catch{el('badLink').showModal()}
+}
+
 function exitOuting(){
- if(location.hash.startsWith('#gt'))history.replaceState(null,'',location.pathname+location.search)
+ if(/^#(gt|er)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
  location.reload()
 }
 function enterGhost(){
@@ -5583,11 +5706,13 @@ function enterGhost(){
  }
 }
 window.addEventListener('hashchange',()=>{
- if(location.hash.startsWith('#gt')&&!menu.hidden&&!document.querySelector('dialog[open]'))enterGhost()
+ if(location.hash.startsWith('#er')&&!menu.hidden&&!document.querySelector('dialog[open]'))enterDuel()
+ else if(location.hash.startsWith('#gt')&&!menu.hidden&&!document.querySelector('dialog[open]'))enterGhost()
 })
 
 el('badLink').onclose=exitOuting
-if(location.hash.startsWith('#gt'))enterGhost()
+if(location.hash.startsWith('#er'))enterDuel()
+else if(location.hash.startsWith('#gt'))enterGhost()
 else resumeFinish()
 </script>
 <script>
