@@ -348,9 +348,7 @@ body:not(.jet) #boost:enabled:not([data-phase=gold]){background:#17616a;color:#e
  body:not(.jet) :is(#panel,#garage,#signal){margin-top:max(0px,calc(env(safe-area-inset-top) - 16px))}
 }
 @media(max-height:580px){body:not(.jet) #signal{right:max(5%,env(safe-area-inset-right));max-width:48vw;white-space:normal}}
-#result .garageActions{display:flex;gap:8px}
-#result .garageActions button{flex:1;min-width:0;min-height:44px;height:auto;font-size:14px;line-height:1.15;padding:6px 4px;margin:0 0 7px}
-@media(max-width:370px){#result .garageActions button{font-size:12px}}
+
 #combo{display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums}
 #combo[data-combo=live]{color:#80ffdf}
 #combo[data-combo=lost]{color:#ff9984}
@@ -567,7 +565,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 </style>
 <dialog id="albumBox" aria-labelledby="albumTitle">
-<button id="albumClose" aria-label="Закрыть коллекцию">×</button>
+<button class="closeIcon" id="albumClose" aria-label="Закрыть коллекцию"></button>
 <small>UFO · ЛАЗЕРНЫЙ АЛЬБОМ</small>
 <h2 id="albumTitle"></h2><div id="artMeter" aria-hidden="true"></div>
 <p>С круга 3 на UFO держи ЛУЧ до конца контура. В обучении рисунки не сохраняются.</p>
@@ -673,7 +671,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <canvas></canvas>
 <dialog id="badLink"><form method="dialog"><h2>Ссылка неполная или устарела</h2><p>Попроси друга ещё раз скопировать ссылку на заезд целиком. Твой прогресс сохранён.</p><button>В меню</button></form></dialog>
 <dialog id="invite" aria-labelledby="inviteHeading">
-<div class="top"><img src="./icon.png" width="48" height="48" alt=""><div><small>EPOCH ROAD</small><h2 id="inviteHeading">Приглашение</h2></div><button id="inviteClose" aria-label="Закрыть">×</button></div>
+<div class="top"><img src="./icon.png" width="48" height="48" alt=""><div><small>EPOCH ROAD</small><h2 id="inviteHeading">Приглашение</h2></div><button class="closeIcon" id="inviteClose" aria-label="Закрыть"></button></div>
 <section id="duelSetup" hidden>
 <label for="duelEra">ВЫЗОВ ДРУГУ</label>
 <select id="duelEra" aria-label="Транспорт для вызова"><option value="0">STEAM · Паровоз</option><option value="1">RIFT GT · Родстер</option><option value="2">UFO · Тарелка</option></select>
@@ -697,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>36.1 / RISK</small><h2 id="memTitle">Заезды на память</h2></div><button id="mClose" aria-label="Закрыть">×</button></div>
+<div class="mTop"><div><small>36.2 / WORMHOLE</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,7 +729,10 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="mStatus" role="status"></p>
 </dialog>
 
-<dialog id="options"><form method="dialog"><small>36.1 / RISK</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
+<div class="optionsHead"><div><small>36.2 / WORMHOLE</small><h2 id="optionsTitle">Настройки</h2></div>
+<button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
+<div id="optionsScroll"><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -740,10 +741,11 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <label>Звуки игры<input type="checkbox" switch id="sfx"></label>
 <label>Вибрация<input type="checkbox" switch id="buzz"></label>
 <button type="button" id="checkTouch">Проверить отклик</button><p id="hapticNote" role="status"></p>
-<button>Готово</button><p id="neonCredit" style="font-size:13px;line-height:1.5">STEAM · <a href="https://www.free-stock-music.com/liqwyd-luke-bergs-swing.html">Swing</a> · <a href="https://www.liqwydmusic.com/">LiQWYD</a> &amp; <a href="https://soundcloud.com/bergscloud">Luke Bergs</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · AAC<br>UFO · <a href="https://www.scottbuckley.com.au/library/decoherence/">Decoherence by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · AAC<br>RIFT GT · <a style="color:#91ffe6" href="https://www.scottbuckley.com.au/library/neon/" target="_blank" rel="noopener">Neon by Scott Buckley</a> · <a style="color:#91ffe6" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>www.scottbuckley.com.au · <a style="color:#91ffe6" href="https://www.free-stock-music.com/scott-buckley-neon.html" target="_blank" rel="noopener">Free Stock Music</a></p></form></dialog>
+<p id="neonCredit" style="font-size:13px;line-height:1.5">STEAM · <a href="https://www.free-stock-music.com/liqwyd-luke-bergs-swing.html">Swing</a> · <a href="https://www.liqwydmusic.com/">LiQWYD</a> &amp; <a href="https://soundcloud.com/bergscloud">Luke Bergs</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · AAC<br>UFO · <a href="https://www.scottbuckley.com.au/library/decoherence/">Decoherence by Scott Buckley</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · AAC<br>RIFT GT · <a style="color:#91ffe6" href="https://www.scottbuckley.com.au/library/neon/" target="_blank" rel="noopener">Neon by Scott Buckley</a> · <a style="color:#91ffe6" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a><br>www.scottbuckley.com.au · <a style="color:#91ffe6" href="https://www.free-stock-music.com/scott-buckley-neon.html" target="_blank" rel="noopener">Free Stock Music</a></p></div>
+<button id="optionsDone">Готово</button></form></dialog>
 <label id="tapLabel" aria-hidden="true"><input type="checkbox" switch id="tapSwitch" tabindex="-1"></label>
 <dialog id="trophies" aria-labelledby="awardTitle">
- <div class="cap"><div><small>EPOCH ROAD</small><h2 id="awardTitle">Достижения</h2></div><button id="backAwards" aria-label="Вернуться">×</button></div>
+ <div class="cap"><div><small>EPOCH ROAD</small><h2 id="awardTitle">Достижения</h2></div><button class="closeIcon" id="backAwards" aria-label="Вернуться"></button></div>
  <div class="summary"><div><i id="awardProgress"></i></div><b id="totalAwards"></b></div>
  <ul id="collection"></ul><button id="liveStats">Статистика круга →</button></dialog>
 <dialog id="recap" aria-labelledby="recapTitle">
@@ -754,13 +756,13 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
  <button id="lapAdvance"></button><button id="lapArchive"></button><button id="lapClose"></button>
 </dialog>
 <dialog id="board" aria-labelledby="boardTitle">
- <div class="cap"><div><small>EPOCH ROAD</small><h2 id="boardTitle">Рекорды</h2></div><button id="recordExit" aria-label="Назад">×</button></div>
+ <div class="cap"><div><small>EPOCH ROAD</small><h2 id="boardTitle">Рекорды</h2></div><button class="closeIcon" id="recordExit" aria-label="Назад"></button></div>
  <div id="bestGrid"><div><span>Лучшее время</span><b id="bestClock"></b><span id="bestRound"></span></div><div><span>Всего звёзд</span><b id="starSum"></b><span id="raceSum"></span></div></div>
  <select id="rankMode" aria-label="Сортировка"><option value="id">Сначала новые</option><option value="time">Сначала быстрые</option><option value="stars">Сначала больше звёзд</option></select>
  <div class="record legend"><span>Круг</span><span>Время</span><span>Звёзды</span><span>Удары</span></div>
  <div id="records"></div><p id="rankNote"></p></dialog>
 <dialog id="studio" aria-labelledby="modelName">
- <div class="cap"><div><small>ГАРАЖ / ЦВЕТ</small><h2 id="modelName"></h2></div><button id="paintExit" aria-label="Назад">×</button></div>
+ <div class="cap"><div><small>ГАРАЖ / ЦВЕТ</small><h2 id="modelName"></h2></div><button class="closeIcon" id="paintExit" aria-label="Назад"></button></div>
  <canvas id="sampleCar" width="640" height="280"></canvas>
  <div class="cap"><b id="shade"></b><span id="wallet"></span></div>
  <div id="samples"></div><p id="paintNote"></p><button id="paintAction"></button>
@@ -812,6 +814,50 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 @media(prefers-reduced-motion:no-preference){
 @keyframes rushReadyGlow{50%{box-shadow:0 0 19px #ffb22a,inset 0 0 0 2px #fff6be}}
 body:not(.jet):not(.ship) footer #boost[data-phase=gold]:enabled{animation:rushReadyGlow .85s ease-in-out 3}}
+@media(max-height:580px){
+ body.ship #signal.forkHint{top:41%;right:4%;left:auto;transform:translateY(-50%);max-width:46vw;font-size:13px}
+}
+
+body button.closeIcon{
+ display:grid;place-items:center;grid-template:1fr / 1fr;flex-shrink:0
+}
+button.closeIcon::before,button.closeIcon::after{
+ content:"";grid-area:1 / 1;width:16px;height:4px;border-radius:2px;
+ background:currentColor;transform:rotate(45deg);pointer-events:none
+}
+button.closeIcon::after{transform:rotate(-45deg)}
+
+body #options{padding:0;overflow:hidden;max-height:94vh;max-height:94dvh}
+#options form{display:flex;flex-direction:column;max-height:calc(94vh - 4px);max-height:calc(94dvh - 4px)}
+#options .optionsHead{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 8px;flex:none}
+#options #optionsClose{width:44px;height:44px;border-radius:50%;border:1px solid #8c95c9;padding:0;color:#effaff;background:#151937;box-shadow:none}
+#optionsScroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 18px 8px}
+#options #optionsDone{margin:10px 18px 16px;width:auto;flex:none;border-radius:12px}
+@media(max-height:500px){
+ #options .optionsHead{padding:5px 14px}
+ #options .optionsHead small{display:none}
+ #options h2{font-size:21px}
+ #options #optionsDone{margin:6px 18px 10px;height:44px}
+}
+
+#result .raceActions{display:grid;gap:10px;margin:14px 0 16px}
+#result .raceActions button:is(#again,#switch,#orbit){
+ display:flex;align-items:center;justify-content:center;gap:12px;
+ margin:0;min-height:54px;height:auto;font-size:20px;line-height:1.15;padding:9px 6px;
+ background:linear-gradient(115deg,#302065,#162750);color:#f3faff;border:1px solid #72d6f6}
+#result .raceActions span{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#83faff;border-right:1px solid #85faff66;padding-right:12px}
+#result .raceActions button#again,#result .raceActions #again[hidden]~#orbit{
+ min-height:60px;font-size:22px;color:#100a31;background:linear-gradient(170deg,#d2fffc,#4bfff3 51%,#32cbff);
+ border-color:#cdffff;box-shadow:0 3px #116e9b,0 0 18px #35eaff38}
+#result .garageTools{display:flex;gap:8px;margin:10px 0}
+#result .garageTools :is(#paintOpen,#home){margin:0;flex:1;min-width:0;padding:4px 0;font-size:14px;height:auto;min-height:44px}
+#result .garageTools i{width:22px;margin-right:5px}
+@media(max-height:580px){
+ #result .raceActions{gap:8px;margin:8px 0}
+ #result .raceActions button:is(#again,#switch,#orbit){min-height:44px;font-size:18px;padding:5px}
+ #result .raceActions button#again{min-height:48px;font-size:20px}
+}
+@media(max-width:365px){#result .garageTools i{display:none}}
 </style><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
 <path fill="#fff9cc" d="M4 22 43 6 31 42 20 31 14 37 15 27Z"/>
@@ -820,7 +866,7 @@ body:not(.jet):not(.ship) footer #boost[data-phase=gold]:enabled{animation:rushR
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 36.1</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 36.2</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -848,18 +894,32 @@ body:not(.jet):not(.ship) footer #boost[data-phase=gold]:enabled{animation:rushR
 <button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
   <div id="account"><small>ГАРАЖ / 01</small><b id="balance"></b></div>
-  <h2></h2><p id="details"></p><button id="challengeNow" hidden>Вызвать на гонку ↗</button><button id="keepRace" hidden>♡ Сохранить на память</button>
+  <h2></h2>
+ <div class="raceActions">
+  <button id="again">На старт →</button>
+  <button id="switch" hidden></button>
+  <button id="orbit" hidden></button>
+ </div>
+ <p id="details"></p><button id="challengeNow" hidden>Вызвать на гонку ↗</button><button id="keepRace" hidden>♡ Сохранить на память</button>
   <div id="distance"><div></div></div><div id="income"><label><span id="breakdown"></span><span id="chainReport"></span><span id="capReport"></span></label><b id="reward"></b></div>
-  <button id="earnedNow" hidden></button><div class="garageActions">
-  <button id="again">На старт →</button><button id="paintOpen"><i></i>Расцветки →</button>
- </div>
- <div class="garageActions">
-  <button id="orbit" hidden></button><button id="switch" hidden></button>
- </div>
-<button id="home">← Главное меню</button><div id="part"></div></section>
+  <button id="earnedNow" hidden></button><div class="garageTools">
+ <button id="paintOpen"><i></i>Расцветки</button><button id="home">Главное меню</button>
+ </div><div id="part"></div></section>
 <dialog id="confirm" hidden><small>ГАРАЖ · УСТАНОВКА</small><h2 id="askName"></h2><p id="askEffect"></p><p id="remain"></p><div><button id="cancel">Отмена</button><button id="yes">Купить</button></div></dialog>
 <footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
 <button id="skip" hidden>Пропустить →</button><script type="module">
+// Both drawing and hit detection use the same position, including moving rifts.
+function portalTargets(c,p){
+ const sign=p.blueTop?1:-1
+ const offset=c.cycle>=6?.09*(1+Math.sin((p.i+1)*3.7+c.routeSeed)):0
+ const wave=c.cycle>=7?.12*Math.sin(c.ticks/48+p.i):0
+ return [{energy:true,z:4.5+sign*(3.5-offset),r:.78},
+         {energy:false,z:4.5-sign*(3+wave),r:c.cycle>=10?.30:.36}]
+}
+function portalHit(c,p,energy){
+ const a=portalTargets(c,p)[energy?0:1]
+ return Math.abs(a.z-c.z)<=a.r?a:null
+}
 function refuel(c,amount){
  if(c.status!=='running')return 0
  const added=Math.min(amount,Math.max(0,c.capacity-c.fuel))
@@ -967,7 +1027,7 @@ catalog[1].push(['pad','Посадочный маяк',[420],['Допуск по
 catalog[2].push(['rescue','Сканер маяков',[400],['Сигнал туриста на 10 м раньше']])
 catalog[0].push(['semaphore','Семафор',[500],['Предупреждение о стрелке на 7 м раньше']])
 catalog[1].push(['dynamo','Рекуператор',[550],['За торможение +4 нитро вместо +3']])
-catalog[2].push(['echo','Эхо портала',[520],['Выход виден на 12 м раньше']])
+catalog[2].push(['echo','Эхо портала',[520],['Подсказка о порталах на 12 м раньше']])
 catalog[0].push(['trailerBrake','Тормоз вагона',[650],['Снижает потерю тормозной силы с 23% до 6%']])
 catalog[1].push(['projector','Проектор отрыва',[620],['Метка соперника и отрыв в метрах на трассе']])
 catalog[2].push(['veil','Быстрая маскировка',[660],['Включение за 0,12 с вместо 0,35 с']])
@@ -1043,7 +1103,7 @@ function scoreFinish(player,run){
  const prev=table[i],best=prev?.ticks||0
  const limits=timeLimits(run)
  const ratio=(run.centers||0)/Math.max(1,run.next)
- const medal=run.ufo?1+Number(!run.hits&&ratio>=.5)+Number(!run.hits&&ratio>=.75&&(!run.pairs.length||run.transits>=2)):
+ const medal=run.ufo?1+Number(!run.hits&&ratio>=.5)+Number(!run.hits&&ratio>=.75):
   Math.min(!run.jet&&run.hits?2:3,limits.filter(s=>run.ticks<=120*s).length)
  const paid=prev?.medal||0,prices=[0,30,60,100]
  const podium=Math.max(0,prices[medal]-prices[paid])
@@ -1237,9 +1297,15 @@ function glide(c,up,down,dt){
   c.z=Math.max(1,Math.min(8,c.z+c.vz*dt))
   c.fuel=Math.max(0,c.fuel-dt*rate(c)*330/routeLength(c)*(up||down?4.5:3))
   c.timer-=dt
-  const pair=c.pairs?.find(a=>!a.passed&&c.x>=a.entry)
-  if(pair){
+  const pair=c.pairs?.find(a=>!a.passed)
+  if(pair&&!c.legacyPortals&&c.cycle>=8&&!pair.checked&&c.x>=pair.jump-5){
+   pair.checked=true
+   pair.locked=!!portalHit(c,pair,false)
+  }
+  if(pair&&pair.locked&&!portalHit(c,pair,false))pair.locked=false
+  if(pair&&c.x>=(pair.bluePassed?pair.jump:pair.entry)){
    pair.passed=true
+   if(c.legacyPortals){
    const lane=portalLane(c.z)
    if(lane){
     c.exitLane=lane
@@ -1247,11 +1313,30 @@ function glide(c,up,down,dt){
     c.transits++;c.warpTick=c.ticks
     c.wake.length=0
    }
+   }else{
+    const hit=portalHit(c,pair,!pair.bluePassed)
+    if(!pair.bluePassed&&!hit){
+     pair.bluePassed=true
+     pair.passed=false
+    }else if(hit&&(hit.energy||c.cycle<8||pair.locked)){
+     c.transits++;c.warpTick=c.ticks;c.warpChain++
+     c.warpKind=hit.energy?'energy':'jump'
+     c.vz=0
+     if(!hit.energy){
+      c.x=pair.exit
+      c.z=4.5
+      c.wake.length=0
+     }
+     c.exitLane=c.z
+     c.warpExtra=c.cycle>=9&&c.warpChain>1?2:0
+     c.warpAdded=refuel(c,(hit.energy?c.capacity*.1:0)+c.warpExtra)
+    }else c.warpChain=0
+   }
   }
   const gate=rings[c.next]
   if(gate && Math.abs(c.x-gate.x)<=2.5 && Math.abs(c.z-gate.z)>tolerance(c)){
     if(c.guard){
-      c.guard=false;if(c.transits<2)c.transits=0;if(c.streak<5)c.streak=0;c.passenger=0;c.z=gate.z;c.vz=0;c.timer=1;c.next++
+      c.guard=false;if(c.legacyPortals&&c.transits<2)c.transits=0;c.warpChain=0;if(c.streak<5)c.streak=0;c.passenger=0;c.z=gate.z;c.vz=0;c.timer=1;c.next++
     }else c.status='crash'
     c.hits++
   }
@@ -1440,6 +1525,7 @@ function cropCircles(c,dt){
    f.done=true;f.at=c.ticks;c.bonus++}
  }
 }
+const scanCost=5
 function tractor(c,held,dt){
  c.activeBeam=false
  if(c.status!=='running')return
@@ -1455,10 +1541,18 @@ function tractor(c,held,dt){
   c.quiet=held?0:c.quiet+dt
   c.cloaked=false
   const scan=c.scanners.find(a=>!a.done)
-  if(scan&&c.x>=scan.start-14){
-   const inside=Math.abs(c.z-scan.z)<=1.5
-   c.cloaked=inside&&c.quiet>=(c.parts.veil?.12:.35)
-   if(c.x>=scan.start&&!c.cloaked)scan.seen=true
+  if(scan&&c.x>=scan.start-(c.legacyPortals?14:23)){
+   const inside=Math.abs(c.z-scan.z)<=scan.r
+   c.cloaked=!scan.seen&&inside&&c.quiet>=(c.parts.veil?.12:.35)
+   if(c.x>=scan.start&&c.x<scan.end&&!scan.seen&&!c.cloaked){
+    scan.seen=true
+    if(!c.legacyPortals){
+     c.alarmTick=c.ticks
+     const loss=Math.min(scanCost,c.fuel)
+     c.scanLoss+=loss;c.fuel-=loss
+     if(!c.fuel){c.status='empty';c.v=0;return}
+    }
+   }
    if(c.x>=scan.end){
     scan.done=true;c.scanOK=!scan.seen;c.scanTick=c.ticks
     if(c.scanOK)c.hiddenScans++
@@ -1694,6 +1788,8 @@ function route(c,random=Math.random){
   random=()=>((seed=seed*16807%2147483647)/2147483647)
  }
  const pick=(lo,hi)=>lo+Math.floor(random()*(hi-lo+1))
+ const legacyPortals=!!outing?.duel?.legacy
+ const forks=[1,5,10,14]
  const tier=Math.min(4,Math.max(0,c.cycle-1))
  const coins=[],zones=[],pairs=[]
  const fork=tier===4&&!c.jet&&!c.ufo?{start:475,crate:489,end:503,chosen:false,upper:false}:null
@@ -1727,16 +1823,26 @@ function route(c,random=Math.random){
  }else if(c.ufo){
   const n=15+Math.floor(tier/2)
   let high=random()>.5
-  const hold=pick(1,n-1)
+  // One repeated gate flips the scanner side. Keep the next gate reachable.
+  const hold=c.cycle>=6&&!legacyPortals?[5,6,7,9,10,11,12,13][pick(0,7)]:pick(1,n-1)
   rings.length=0
   for(let i=0;i<n;i++){
    if(i&&i!==hold)high=!high
    const jitter=n===17?5:8
-   const x=Math.round(55+i*(routeLength(c)-106)/(n-1))+pick(-jitter,jitter)
+   let x=Math.round(55+i*(routeLength(c)-106)/(n-1))+pick(-jitter,jitter)
+   if(tier===4&&!legacyPortals){
+    // Four 105 m intervals and twelve 52 m intervals. Preserve the 1150 m finish.
+    x=55+i*52+53*forks.filter(j=>j<i).length+Math.round((x-Math.round(55+i*1044/16))*.2)
+   }
    const z=high?7:2
    rings.push({x,z})
-   if(c.cycle>=6&&[3,7,13].includes(i))scanners.push({i,z,start:x+18,end:x+29,seen:false,done:false})
-   if(tier===4&&[1,5,10,14].includes(i))pairs.push({i,entry:x+25,exit:x+36,passed:false})
+   if(c.cycle>=6&&[3,7,13].includes(i))scanners.push({i,z:legacyPortals?z:9-z,r:legacyPortals?1.5:1.15,
+    start:x+(legacyPortals?18:26),end:x+(legacyPortals?29:36),seen:false,done:false})
+   if(tier===4&&forks.includes(i)){
+    const blueTop=c.cycle===5||((routeSeed+forks.indexOf(i))%2===0)
+    pairs.push(legacyPortals?{i,entry:x+25,exit:x+36,passed:false}:
+     {i,blueTop,entry:x+30,jump:x+43,exit:x+73,passed:false})
+   }
    drop(x-10,z-3.7)
    drop(x-4,z-3.7)
    if(i===hold)drop(x-17,z-3.7)
@@ -1752,8 +1858,8 @@ function route(c,random=Math.random){
   drop(612,5.9)
  }
  return {risks:risks(c),riskCount:0,emergencies:0,exitStop:-999,trailer:false,depotPassed:false,
- routeSeed,raceKey,rival,trace:[0,0],scanners,hiddenScans:0,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
- fork,zones,pairs,cargo:false,charges:0,chargeTick:-1000,regenerating:false,transits:0,warpTick:-1000,streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
+ routeSeed,raceKey,rival,trace:[0,0],scanners,hiddenScans:0,scanLoss:0,alarmTick:-999,quiet:0,cloaked:false,scanTick:-999,scanOK:false,
+ fork,zones,pairs,legacyPortals,warpChain:0,warpAdded:0,warpExtra:0,warpKind:"",cargo:false,charges:0,chargeTick:-1000,regenerating:false,transits:0,warpTick:-1000,streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
  crossings:!c.jet&&!c.ufo&&c.cycle>=4?[hazards[0]+59,hazards[5]+67].map(x=>({x,clear:false})):[],
  artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({tourist:c.cycle>=4&&(i===2||i===8||i===12),drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})).filter((_,i)=>!pairs.some(pair=>pair.i===i)&&!scanners.some(a=>a.i===i)):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,brokenCaps:0,drops:coins.filter(d=>!fork||d.x<454||d.x>507).filter(d=>c.jet||c.ufo||c.cycle<4||[hazards[0]+59,hazards[5]+67].every(x=>d.x<x-36||d.x>x+9)).sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,brokenAt:-1000,maxAt:-1000,pulseCount:0,fired:-1000,clipped:false,lastFuel:0,lastPickup:-1000}
 }
@@ -2155,6 +2261,12 @@ function stabilizer(f,body,shadow){
  ctx.restore()
 }
 
+function railWheel(x,r,theta,ink,trim,red){
+  ctx.save();ctx.translate(x,-r);ctx.rotate(theta)
+  dot(0,0,r+.45,ink);dot(0,0,r-.8,trim);dot(0,0,r-2,red);dot(0,0,r-3.3,ink)
+  for(let k=0;k<6;k++){ctx.rotate(Math.PI/6);box(-r+3,-.65,2*r-6,1.3,trim)}
+  dot(0,0,r*.31,ink);dot(0,0,r*.21,'#ffe5ae');ctx.restore()
+ }
 function wagon(t){
  const style=colors(0),ink='#0c1028',red=style?.[2]||'#df3025',trim=style?.[3]||'#ffbd49'
  const brassTone=enamel(-50,25,'#ffdc80','#fff5b7','#d67a18','#ffcb5e','#954418')
@@ -2240,14 +2352,8 @@ function wagon(t){
  poly(ink,47,-19,55,-19,70,-1,49,-1)
  for(let i=0;i<4;i++)pipe([49+i*2,-16,52+i*5,-3],1.5,trim)
  box(48,-3,23,2,red)
- function wheel(x,r,theta){
-  ctx.save();ctx.translate(x,-r);ctx.rotate(theta)
-  dot(0,0,r+.45,ink);dot(0,0,r-.8,trim);dot(0,0,r-2,red);dot(0,0,r-3.3,ink)
-  for(let k=0;k<6;k++){ctx.rotate(Math.PI/6);box(-r+3,-.65,2*r-6,1.3,trim)}
-  dot(0,0,r*.31,ink);dot(0,0,r*.21,'#ffe5ae');ctx.restore()
- }
- wheel(41,7,travel/7)
- for(const x of [-45,-17,11])wheel(x,13,spin)
+ railWheel(41,7,travel/7,ink,trim,red)
+ for(const x of [-45,-17,11])railWheel(x,13,spin,ink,trim,red)
  box(26,-20,18,11,ink,2);box(28,-19,14,9,enamel(-19,9,'#fff8c1','#de802e','#723022'),2)
  const rod=[-45+drive,-13+rise,11+drive,-13+rise,27+drive,-14,33,-14]
  pipe(rod,4.5,ink);pipe(rod,2.3,'#d2e5ee')
@@ -2540,21 +2646,21 @@ lessons.push([['Живой переезд','Нажми ГУДОК один ра�
 lessons.push([
  ['Стрелка','У стрелки держи ГАЗ для груза. Отпусти газ или тормози для нижней ветки.'],
  ['Рекуперация','На синей полосе отпусти ГАЗ и держи ТОРМОЗ 0,2 с на ходу. Увидишь галочку — снова ГАЗ.'],
- ['Телепорт','Влети в любой овал без луча. Прыжок на 11 м вперёд. Между овалами можно пролететь мимо.']
+ ['Червоточины','Синий даёт до 10% плазмы. Розовый переносит на 30 м. Меняй высоту без луча. Для золота проходи 75% ворот по центру без ударов.']
 ])
 lessons.push([
  ['Состав','Держи газ у знака вагона. Тормози раньше и гуди у обеих коров.'],
  ['Гонка с тенью','Опереди тень на финише. Соперник выбирается в настройках игроков.'],
- ['Маскировка','Заранее отпусти ЛУЧ. Оставайся в синей полосе до выхода из сканера.']
+ ['Маскировка','После ворот смени высоту. Пролети всю синюю полосу без ЛУЧА. Обнаружение отнимает 5 плазмы.']
 ])
 lessons.push([
  ['Подъёмные мосты','Тормози у детонатора до 28 км/ч. После него держи ГАЗ и РЫВОК. Без рывка дождись моста.'],
  ['Погоня','Перед финишем уйди от дрона. На сигнал нажми BOOST или коротко тормози для тоннеля.'],
  ['Метеориты','Уходи с высоты метеора или держи ЛУЧ 0,3 с. Отпусти для охлаждения.']
 ])
-const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 куска угля паром','2 дальних баллона магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 портала без удара','Вагон без автостопа','Обгони тень','2 скрытых прохода','2 моста рывком','Уйди от дрона','3 волны без касания']
+const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 куска угля паром','2 дальних баллона магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист','Груз с верхней ветки','2 подзарядки','2 входа в порталы','Вагон без автостопа','Обгони тень','2 скрытых прохода','2 моста рывком','Уйди от дрона','3 волны без касания']
 function showEvolution(){
- el('evoLabel').textContent='36.1 / RISK   ·   КРУГ '+player.cycle
+ el('evoLabel').textContent='36.2 / WORMHOLE   ·   КРУГ '+player.cycle
  el('evoIntro').textContent=player.cycle<7?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -2635,9 +2741,34 @@ el('again').onclick=reset
 const prefs={music:true,musicLevel:55,fxLevel:72,guide:true,sfx:true,buzz:true,...window.initialProfile?.prefs}
 try{if(!window.initialProfile)Object.assign(prefs,JSON.parse(localStorage.getItem(prefKey)))}catch{}
 const options=el('options')
+// A click on the native backdrop targets the dialog, as do its border and padding.
+// Only accept a short gesture which stayed outside the panel from start to finish.
+let backdropTap=null
+function outsideOptions(e){
+ const r=options.getBoundingClientRect()
+ return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom
+}
+options.addEventListener('pointerdown',e=>{
+ backdropTap=e.isPrimary&&e.button===0&&e.target===options&&outsideOptions(e)?
+  {id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp}:null
+})
+function checkBackdrop(e){
+ const tap=backdropTap
+ if(!tap||tap.id!==e.pointerId)return
+ if(!outsideOptions(e)||Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)backdropTap=null
+ else if(e.type==='pointerup')tap.ready=e.timeStamp-tap.start<500
+}
+options.addEventListener('pointermove',checkBackdrop)
+options.addEventListener('pointerup',checkBackdrop)
+options.addEventListener('pointercancel',()=>{backdropTap=null})
+options.addEventListener('click',e=>{
+ if(backdropTap?.ready&&e.target===options&&outsideOptions(e))options.close()
+ backdropTap=null
+})
+options.addEventListener('close',()=>{backdropTap=null})
 el('settings').onclick=()=>{
  el('memOpen').textContent='Игроки и заезды · '+users.names[uid]
- options.showModal();options.scrollTop=0
+ options.showModal();el('optionsScroll').scrollTop=0
 }
 for(const id of ['guide','sfx','buzz']){
  const toggle=el(id)
@@ -2808,7 +2939,9 @@ function fx(event,strength=1){
  if(event==='shatter')pulse(40)
  if(event==='pickup')pulse(10)
  if(!prefs.sfx||!ac||document.hidden)return
- if(event==='portal'){
+ if(event==='plasma'){
+  for(let j=0;j<3;j++)burst(440*1.25**j,660*1.25**j,.18,.11,j*.07,true)
+ }else if(event==='portal'){
   burst(195,1050,.19,.18,0,true);burst(880,1760,.21,.11,.06,true);burst(590,295,.34,.11,.15,true)
  }else if(event==='tap'){
   burst(2100,630,.047,.125);burst(390,138,.047,.065,0,true)
@@ -2976,15 +3109,21 @@ el('switch').onclick=()=>{
   save()
   reset()
 }
+function eraButton(id,num,name){
+ const badge=document.createElement('span')
+ badge.textContent='Эра '+num
+ el(id).replaceChildren(badge,' '+name+' →')
+}
 function refresh(){
   const cleared=car.ufo && car.status==='won'
   el('orbit').hidden=!player.orbit || car.ufo && !cleared
-  el('orbit').textContent=cleared?'В разлом · круг '+(player.cycle+1)+' · '+climates[player.cycle%5].name+' →':'Эра 03 · UFO →'
+  if(cleared)el('orbit').textContent='В разлом · круг '+(player.cycle+1)+' · '+climates[player.cycle%5].name+' →'
+  else eraButton('orbit','03','UFO')
   el('again').hidden=cleared
   el('home').hidden=cleared
   paintParts()
   el('switch').hidden=!player.unlocked || cleared
-  el('switch').textContent=car.jet?'← STEAM':'Эра 02 · RIFT GT →'
+  eraButton('switch',car.jet?'01':'02',car.jet?'STEAM':'RIFT GT')
   el('part').hidden=false
   result.dataset.era=car.ufo?'orbit':car.jet?'jet':'steam'
   result.querySelector('small').textContent=car.ufo?'ГАРАЖ / 03':car.jet?'ГАРАЖ / 02':'ГАРАЖ / 01'
@@ -3045,11 +3184,12 @@ function openGarage(ended){
       if(car.status==='won')el('details').textContent+=car.ufo?' · Войди в разлом':car.jet?' · Выбери UFO':' · Выбери RIFT GT'
       else if(!car.ufo&&!car.jet&&!player.upgraded)el('details').textContent+=player.coins>=catalog[0][0][2][0]?' · Купи бункер и повтори заезд':' · Копи 200 монет на бункер'
     }
+    if(car.ufo&&car.scanLoss)el('details').textContent+=' · Сканеры −'+units(car.scanLoss)+' плазмы'
     save()
   }
   refresh()
   el('again').textContent=ended?'Новый заезд →':'На старт →'
-  const target=car.status==='won'?(car.jet||car.ufo?'orbit':'switch'):car.ufo || car.jet || el('buy').disabled?'again':'buy'
+  const target=car.status==='won'?(car.jet||car.ufo?'orbit':'switch'):'again'
   el(target).focus({preventScroll:true})
   if(ended&&player.lap.done)report(player.lap,true)
 }
@@ -3514,7 +3654,8 @@ function beamView(cx,scale,project){
   }
   ctx.shadowBlur=0
  }
- for(let i=0;i<3;i++){
+ const lifting=car.fields.some(f=>f.tourist&&f.p>0&&(!f.done||car.ticks-f.at<48))
+ if(!lifting)for(let i=0;i<3;i++){
   const p=(i/3+1-(reduced.matches?0:car.ticks%100/100))%1
   ctx.globalAlpha=.32+.55*(1-p)
   ctx.beginPath();ctx.ellipse(cx,y+p*(bottom-y),a+(b-a)*p,.28*scale,0,0,Math.PI*2);ctx.stroke()
@@ -3552,7 +3693,7 @@ function paceHud(){
   delta.textContent=car.hits?'Был удар':'Без ударов'
   delta.dataset.lead=car.hits?'behind':'ahead'
  }
- const target=car.ufo?(car.hits?'Золото упущено':'★ Центр '+car.centers+'/'+Math.ceil(rings.length*.75)+(car.pairs.length?' · Порталы '+Math.min(2,car.transits)+'/2':'')):!car.jet&&car.hits?'Взрыв · максимум серебро':'Золото ≤ '+String(timeLimits(car)[2]).replace('.',',')+' с'
+ const target=car.ufo?(car.hits?'Золото упущено':'★ Центр '+car.centers+'/'+Math.ceil(rings.length*.75)+' · без ударов'):!car.jet&&car.hits?'Взрыв · максимум серебро':'Золото ≤ '+String(timeLimits(car)[2]).replace('.',',')+' с'
  if(goal.textContent!==target)goal.textContent=target
 }
 function indicators(){
@@ -3565,6 +3706,7 @@ function indicators(){
   el('brake').textContent=car.ufo?'▼ ВНИЗ':'◀  ТОРМОЗ'
   document.querySelector('header small').textContent=(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+' · КРУГ '+player.cycle+' · '+climates[climateIndex()].name
   el('boost').hidden=car.cycle<2
+  el('signal').classList.remove('forkHint')
   el('signal').removeAttribute('data-goal')
   if(car.status==='ready'&&!training&&!outing&&!(car.jet&&car.cycle===6&&!car.rival)){
    const ix=(Math.min(7,car.cycle)-1)*3+(car.ufo?2:car.jet?1:0)
@@ -3689,15 +3831,17 @@ function controlHud(){
   el('gold').textContent=(car.rival.coach?'Учебный':'Тень')+' '+(Math.abs(lead)<.5?'вровень':(lead>0?'+':'−')+Math.round(Math.abs(lead))+' м')
  }else if(car.ufo){
   const a=car.scanners.find(s=>!s.done)
-  if(a&&car.x>=a.start-14){
+  if(a&&car.x>=a.start-(car.legacyPortals?14:23)){
+   if(!car.legacyPortals)msg.dataset.goal=a.seen?'Дальше к воротам':car.x<a.start?'За промах −5 плазмы':'До выхода '+Math.ceil(a.end-car.x)+' м'
    const safe=car.cloaked&&!a.seen
    msg.dataset.phase=a.seen?'late':safe?'go':'soon'
    const dy=a.z-car.z
-   const key=Math.abs(dy)>1.5?(dy>0?'gas':'brake'):''
-   msg.textContent=a.seen?'Сканер обнаружил UFO':key?(dy>0?'▲ Выше · в синюю полосу':'▼ Ниже · в синюю полосу'):beamKeys.size?'Отпусти ЛУЧ · сканер':safe?'Скрыт · держи высоту':'Маскировка…'
+   const key=!a.seen&&Math.abs(dy)>(car.legacyPortals?1.5:.55)?(dy>0?'gas':'brake'):''
+   msg.textContent=a.seen?(car.legacyPortals?'Сканер обнаружил UFO':'Обнаружен! −5 плазмы'):key?(dy>0?'▲ Выше · в синюю полосу':'▼ Ниже · в синюю полосу'):beamKeys.size?'Отпусти ЛУЧ · сканер':safe?(car.x<a.start?'Держи высоту':'Скрыт · держи высоту'):'Маскировка…'
    el('boost').textContent='БЕЗ ЛУЧА'
    mark(prefs.guide||training?key:'')
-  }else if(car.ticks-car.scanTick<105)el('combo').textContent='Скрытно '+car.hiddenScans+'/3'
+  }else if(car.ticks-car.scanTick<135)el('combo').textContent=!car.scanOK&&!car.legacyPortals?'−5 плазмы':'Скрытно '+car.hiddenScans+'/3'
+  else if(a&&!car.legacyPortals&&a.start-car.x<38)msg.dataset.goal='После ворот '+(a.z>4?'▲ вверх':'▼ вниз')+' · без луча'
  }else if(!car.depotPassed){
   msg.textContent='Держи ГАЗ · прицепи вагон'
   if(car.status==='running')msg.dataset.goal='Без газа проедешь мимо'
@@ -3727,7 +3871,7 @@ function choiceHud(){
 }
 function nearPortal(){
  if(!car.ufo||car.status!=='running')return
- return car.pairs.find(a=>!a.passed&&a.entry-car.x<=22)
+ return car.pairs.find(a=>!a.passed&&a.entry-car.x<=(car.legacyPortals?22:28+12*car.parts.echo))
 }
 function portalRate(){
  if(outing?.duel||!prefs.guide||!car.ufo)return 1
@@ -3737,18 +3881,32 @@ function portalRate(){
  if(!pair||pair!==car.pairs[0]||player.portalLessons)return 1
  return .34
 }
+function warpResult(){
+ if(car.legacyPortals)return 'Телепорт +11 м'
+ const bonus=car.warpExtra?' · серия ×'+car.warpChain:''
+ if(car.warpKind==='energy')return 'Плазма · '+refillText(car.warpAdded)+bonus
+ return 'Прыжок +30 м'+(car.warpAdded?' · +'+units(car.warpAdded)+' плазмы':'')+bonus
+}
 function portalHud(){
- const pair=nearPortal(),msg=el('signal')
- if(pair){
-  const lane=portalLane(car.z)
+ const p=nearPortal(),msg=el('signal')
+ if(p&&(training||prefs.guide)){
   mark('')
-  if(training||prefs.guide&&player.portalLessons<3){
-   msg.dataset.phase=lane?'go':''
-   msg.textContent=lane?'✓ Портал · держи высоту':'Влети в любой портал'
-   msg.dataset.goal=lane?'Отпусти кнопки · луч не нужен':'▲ Вверх или ▼ вниз · без луча'
+  if(car.legacyPortals){
+   msg.textContent='Любой портал · +11 м'
+  }else{
+   if(car.z<6.6)msg.classList.add('forkHint')
+   const hit=portalHit(car,p,!p.bluePassed)||portalHit(car,p,false),closed=p.checked&&!p.locked
+   const blue=(p.blueTop?'▲':'▼')+' Плазма'
+   const pink=(p.blueTop?'▼':'▲')+' Прыжок'
+   const aligned=hit&&!closed
+   msg.dataset.phase=aligned?'go':''
+   msg.textContent=closed?'Прыжок закрыт':aligned?
+    (hit.energy?'Плазма':'Прыжок')+' · держи высоту':p.bluePassed?pink+' · наведи UFO':blue+'   '+pink
+   msg.dataset.goal=car.cycle>=8?'Для прыжка держи центр последние 5 м':
+    training?'Отпусти кнопку в центре · без луча':car.cycle===5?'Бонус · входы '+Math.min(2,car.transits)+'/2':'Между ними можно пролететь'
   }
  }
- if(!training&&car.ticks-car.warpTick<120)el('combo').textContent='Телепорт +11 м'+(car.cycle===5&&!training?' · '+Math.min(2,car.transits)+'/2':'')
+ if(!training&&car.ticks-car.warpTick<120)el('combo').textContent=warpResult()
 }
 function portalFlash(cx,scale,project){
  const age=(car.ticks-car.warpTick)/75
@@ -3759,7 +3917,7 @@ function portalFlash(cx,scale,project){
  ctx.lineWidth=2
  for(let j=0;j<3;j++){
   const r=(1+age*3+j*.55)*scale
-  ctx.strokeStyle=j===1?'#ffffff':car.exitLane===7?'#65fff6':'#ffa8ef'
+  ctx.strokeStyle=j===1?'#ffffff':(car.warpKind==='energy'||car.legacyPortals&&car.exitLane===7)?'#65fff6':'#ffa8ef'
   ctx.beginPath();ctx.ellipse(cx-age*scale*5,y,r*.65,r,0,0,Math.PI*2);ctx.stroke()
  }
  for(let j=0;j<16;j++){
@@ -3890,7 +4048,7 @@ function markers(anchor,road){
     ctx.restore()
   }
 }
-function drawTrailer(anchor,road){
+function drawTrailer(anchor,road,trainY){
  if(!car.depotPassed){
   const x=anchor+(18-car.x)*m,y=road(x)
   box(x-1,y-3*m,2,3*m,'#eaab66')
@@ -3900,28 +4058,82 @@ function drawTrailer(anchor,road){
   return
  }
  if(!car.trailer)return
- const unit=m/20
- const pos=(d,dy)=>[anchor+d*m,road(anchor+d*m)+dy*m]
- const [x,y]=pos(-7.35,0)
- const tilt=-angle(car.x-7.35,car.fork)
- const hitch=pos(-3.3,-.85)
- ctx.save()
- ctx.beginPath();ctx.moveTo(...hitch);ctx.lineTo(x+2.2*m,y+2.2*m*Math.sin(tilt)-.78*m)
- ctx.strokeStyle='#ffc568';ctx.lineWidth=.21*m;ctx.stroke()
- ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(unit,unit)
- const ink='#100f2a'
- box(-54,-24,109,13,ink,3)
- box(-51,-53,102,32,ink,4);box(-48,-50,96,26,'#9c362c',3)
- for(let i=-42;i<45;i+=14)box(i,-49,4,23,'#d8582d',1)
- for(const x of [-49,-20,17,46])box(x,-52,4,32,'#f7ac43',1)
- box(-54,-55,108,6,'#ffcc63',2);box(-54,-24,108,3,'#ffae47')
- box(-16,-45,32,16,ink,3);ctx.fillStyle='#ffdf8f';ctx.font='900 12px system-ui';ctx.textAlign='center';ctx.fillText('06',0,-33)
- for(const x of [-33,33]){
-  dot(x,-11,12,ink);dot(x,-11,10,'#ffb548');dot(x,-11,7,ink)
-  const a=car.x*2;dot(x+Math.cos(a)*4,-11+Math.sin(a)*4,2.5,'#ffe1a5')
+ const style=colors(0),ink='#0c1028',red=style?.[2]||'#df3025',trim=style?.[3]||'#ffbd49'
+ // Fit a rigid chassis to both wheel contacts. Anchor the drawbar to the two frames.
+ const unit=m/20,x=anchor-7.35*m,axle=34*unit
+ const left=road(x-axle),right=road(x+axle)
+ const tilt=Math.atan2(right-left,2*axle),y=(left+right)/2
+ const pin=(x,y,a,u,v)=>[x+unit*(u*Math.cos(a)-v*Math.sin(a)),y+unit*(u*Math.sin(a)+v*Math.cos(a))]
+ const front=pin(x,y,tilt,51,-18),rear=pin(anchor,trainY,-angle(car.x,car.fork),-65,-18)
+ ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
+ function bar(a,b,width,color){
+  ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineWidth=width;ctx.strokeStyle=color;ctx.stroke()
  }
- dot(-52,-32,3,'#ff4b57');ctx.restore()
+ bar(front,rear,6*unit,ink);bar(front,rear,2.5*unit,'#c1d5df')
+ ctx.save()
+ ctx.translate((front[0]+rear[0])*.5,(front[1]+rear[1])*.5)
+ ctx.rotate(Math.atan2(rear[1]-front[1],rear[0]-front[0]));ctx.scale(unit,unit)
+ box(-6,-4,12,8,ink,2);box(-5,-2.5,10,5,'#476382',1)
+ for(const u of [-4,0,4])box(u-1,-3,2,6,trim,.7)
+ ctx.restore()
+ for(const joint of [front,rear]){
+  dot(...joint,3.6*unit,ink);dot(...joint,1.9*unit,'#ffdd93')
+ }
+ ctx.translate(x,y);ctx.rotate(tilt);ctx.scale(unit,unit)
+ const steel=enamel(-27,15,'#78c2cd','#244564','#10142f')
+ const paint=enamel(-55,31,red,style?.[4]||'#81152b','#201738')
+ const metal=enamel(-58,34,'#ffefc1',trim,red,trim)
+ // Rear ladder, brake rigging and leaf springs.
+ box(-54,-26,107,12,ink,2);box(-52,-24,102,7,steel,1)
+ box(-23,-16,46,4,ink,1);box(-18,-15,36,1.4,'#90a5bd')
+ box(-12,-19,24,10,ink,3);box(-10,-18,20,7,enamel(-18,7,'#bde6ef','#40617c','#182740'),2)
+ for(const sign of [-1,1]){
+  box(sign*7-1,-18,2,7,trim)
+  const a=sign*34
+  for(let j=-1;j<=1;j+=2){
+   box(a+j*13-2,-20,4,9,ink,1)
+   for(let k=0;k<3;k++)box(a+j*13-2,-19+2.4*k,4,1.1,'#bdcddb')
+  }
+  railWheel(a,10.5,car.x*20/10.5,ink,trim,red)
+ }
+ // Faceted coal silhouette, with a cool reflection on the upper edges.
+ poly(ink,-47,-51,-45,-59,-34,-62,-30,-66,-19,-64,-13,-68,-5,-66,2,-70,12,-68,17,-64,29,-65,39,-60,47,-58,48,-50)
+ for(const [u,v,r] of [[-40,-59,5],[-29,-62,7],[-20,-59,5],[-12,-64,6],[-4,-61,5],[5,-66,7],[14,-61,6],[24,-62,6],[34,-59,6]]){
+  poly('#253352',u-r,v+2,u-r*.4,v-3,u+r*.5,v-2,u+r,v+3,u,v+4)
+  poly('#64799b',u-r,v+2,u-r*.4,v-3,u+r*.5,v-2,u-r*.2,v-1)
+ }
+ // Inset side panels and diagonal braces.
+ box(-51,-57,102,34,ink,2)
+ box(-48,-54,96,28,paint,1)
+ for(const sign of [-1,1]){
+  ctx.save();ctx.scale(sign,1)
+  for(let j=0;j<4;j++)box(19+j*7,-52,1,25,'#100e3055')
+  for(const slope of [-1,1]){
+   const a=[19,-40+slope*10],b=[44,-40-slope*10]
+   bar(a,b,4.6,ink);bar(a,b,2.5,red)
+  }
+  dot(31.5,-40,2.4,ink);dot(31.5,-40,1.3,trim)
+  for(const u of [16,46]){
+   box(u-1,-55,5,30,ink)
+   box(u,-54,3,28,metal)
+   for(const v of [-51,-40,-29])dot(u+1.5,v,.8,'#fff2bc')
+  }
+  ctx.restore()
+ }
+ box(-54,-59,108,6,ink,2);box(-52,-58,104,2.6,trim,1)
+ box(-54,-27,108,6,ink,1);box(-53,-26,106,2.3,red)
+ for(let j=-48;j<=48;j+=8)dot(j,-22.5,.75,trim)
+ box(-15,-51,30,22,ink,3);box(-13,-49,26,18,trim,2);box(-12,-48,24,16,ink,1)
+ ctx.fillStyle='#ffe8ad';ctx.font='900 11px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('06',0,-40)
+ // Handrail and ruby tail lamp.
+ bar([-56,-49],[-56,-25],3,ink);bar([-56,-49],[-56,-25],1.1,trim)
+ for(const v of [-49,-40,-31])box(-56,v,6,1.2,trim)
+ box(-61,-43,8,11,ink,2);box(-60,-42,6,2,trim)
+ if(!reduced.matches){ctx.shadowColor='#ff3040';ctx.shadowBlur=7}
+ dot(-57,-36,3.2,'#ff3856');dot(-57.6,-36.5,1.6,'#fff0bd')
+ ctx.restore()
 }
+
 function drawGhost(t,anchor,y){
  const other=shadowAt(car.rival,car.ticks),dx=(other.x-car.x)*m
  const lane=car.rival.name?2.8:1.05
@@ -3950,19 +4162,71 @@ function drawGhost(t,anchor,y){
 function drawScanners(cx,s,project){
  for(const a of car.scanners){
   const x=cx+(a.start-car.x)*s,y=project(a.z),width=(a.end-a.start)*s
-  if(x>w||x+width<0)continue
-  const tint=a.seen?'#ff5983':car.cloaked?'#55ffd5':'#5bcbff'
-  ctx.save();ctx.beginPath();ctx.rect(x,0,width,h);ctx.clip()
-  box(x,y-s*1.5,width,s*3,'#167ede70')
-  for(let i=0;i<2;i++){
-   const edge=y+(i?1:-1)*1.5*s
-   box(x,edge-1,width,2,tint)
-   for(let j=0;j<12;j++)box(x+j*s,edge+(i?3:-8),s*.5,4,tint)
+  if(x>w+s||x+width<-s)continue
+  const hit=a.seen,hidden=!hit&&car.cloaked&&!a.done&&car.x>=a.start-23
+  const light=hit?'#ff5276':hidden?'#49ffca':'#51eaff'
+  const base=hit?'#ae174b':hidden?'#007f82':'#3549df'
+  const t=reduced.matches?0:car.ticks/120
+  const r=a.r,k=width/s,u=k*(.5+.43*Math.sin(t*3.1))
+  ctx.save()
+  ctx.translate(x,y);ctx.scale(s,s)
+  const line=(pts,color,size)=>{
+   ctx.beginPath()
+   for(let i=0;i<pts.length;i+=2)ctx.lineTo(pts[i],pts[i+1])
+   ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()
   }
-  const sweep=reduced.matches?.5:(car.ticks%84)/84
-  const beam=x+width*sweep
-  ctx.shadowColor=tint;ctx.shadowBlur=9
-  box(beam,0,2,y-1.5*s,tint);box(beam,y+1.5*s,2,h,tint)
+  ctx.lineJoin=ctx.lineCap='round'
+  // A transparent honeycomb membrane spans the exact safe altitude range.
+  const glass=ctx.createLinearGradient(0,-r,0,r)
+  for(const [offset,color] of [[0,light+'ad'],[.22,base+'99'],[.5,'#10154aaa'],[.78,base+'99'],[1,light+'ad']])glass.addColorStop(offset,color)
+  ctx.save()
+  ctx.beginPath();ctx.roundRect(0,-r,k,2*r,.32);ctx.clip()
+  ctx.fillStyle=glass;ctx.fillRect(0,-r,k,2*r)
+  ctx.beginPath()
+  for(let i=0;i<=20;i++)for(let j=-2;j<=2;j++){
+   const ax=i*.525,ay=(j+(i%2)*.5)*.606
+   ctx.moveTo(ax+.35,ay)
+   for(let n=1;n<=6;n++)ctx.lineTo(ax+.35*Math.cos(n*Math.PI/3),ay+.35*Math.sin(n*Math.PI/3))
+  }
+  ctx.lineWidth=.035;ctx.strokeStyle=light+'40';ctx.stroke()
+  const glow=ctx.createLinearGradient(u-1,0,u+1,0)
+  glow.addColorStop(0,light+'00');glow.addColorStop(.5,light+'88');glow.addColorStop(1,light+'00')
+  ctx.fillStyle=glow;ctx.fillRect(u-1,-r,2,2*r)
+  ctx.restore()
+  for(const sign of [-1,1]){
+   ctx.save();ctx.scale(1,sign)
+   // Paired sensor heads scan above and below the protected corridor.
+   const fan=ctx.createLinearGradient(0,r,0,r+6)
+   fan.addColorStop(0,light+'80');fan.addColorStop(1,light+'00')
+   ctx.fillStyle=fan;ctx.beginPath();ctx.moveTo(u,r);ctx.lineTo(u-1.2,r+6);ctx.lineTo(u+1.2,r+6);ctx.fill()
+   line([u,r,u,r+6],fan,.09)
+   ctx.shadowColor=light;ctx.shadowBlur=Math.min(12,s*.45)
+   line([0,r-.56,0,r-.28,.28,r,k-.28,r,k,r-.28,k,r-.56],light,.12)
+   line([.55,r+.19,2,r+.19,2.28,r,k-2.28,r,k-2,r+.19,k-.55,r+.19],light+'bb',.06)
+   line([u-.4,r,u+.4,r],'#ffffff',.15)
+   ctx.shadowBlur=0
+   ctx.restore()
+  }
+  // Shield, check and cross keep the states distinct without colour.
+  ctx.save();ctx.translate(k/2,hidden?(a.z>4?1:-1)*(r+1.65):0)
+  ctx.beginPath();ctx.arc(0,0,.94,0,Math.PI*2)
+  ctx.fillStyle='#0b123a';ctx.fill();ctx.strokeStyle=light;ctx.lineWidth=.07;ctx.stroke()
+  if(hit){
+   line([-.34,-.34,.34,.34],light,.2);line([-.34,.34,.34,-.34],light,.2)
+  }else if(hidden)line([-.47,0,-.12,.33,.48,-.32],light,.2)
+  else{
+   line([0,-.56,.45,-.38,.4,.16,0,.58,-.4,.16,-.45,-.38,0,-.56],'#e1fcff',.12)
+   line([0,-.31,0,.26],light,.12)
+  }
+  ctx.restore();ctx.translate(k/2,0)
+  for(let i=0;i<3;i++){
+   const alpha=.48+.48*Math.cos(t*5-i*1.25)
+   ctx.globalAlpha=alpha
+   for(const offset of [-3.75,1.6]){
+    const p=offset<0?offset+i*.92:3.75-i*.92
+    line([p,-.36,p+(offset<0?.38:-.38),0,p,.36],'#dfffff',.145)
+   }
+  }
   ctx.restore()
  }
 }
@@ -4060,7 +4324,7 @@ function draw(t){
   headlights(k,anchor,y,road)
   markers(anchor,road)
   if(car.cycle>=5)drawChoice(anchor,road,y)
-  if(car.cycle>=6&&!car.jet)drawTrailer(anchor,road)
+  if(car.cycle>=6&&!car.jet)drawTrailer(anchor,road,y)
   if(car.rival&&car.status==='running')drawGhost(t,anchor,y)
   if(car.jet&&car.cycle>=4){
    for(const d of gates){
@@ -4203,8 +4467,8 @@ function setupExercise(n,i){
    car.x=f.x-53;car.next=rings.findIndex(g=>g.x>car.x)
   }
   if(n===5){
-   car.pairs=[{i:-1,entry:26,exit:37,passed:false}]
-   rings[0].x=90
+   car.fuel=65;car.pairs=[{i:-1,entry:33,jump:46,exit:76,blueTop:true,passed:false}]
+   rings[0].x=107
   }
   if(n===6){
    const a=car.scanners[0]
@@ -4242,7 +4506,7 @@ function exerciseHud(ended,jetKey){
  }
  if(car.status==='ready'){
   const up=i===2&&rings[car.next].z>4
-  if(i===2&&n===5)return cue('','Влети в любой портал','▲ Верхний или ▼ нижний · без луча')
+  if(i===2&&n===5)return cue('','▲ Плазма или ▼ прыжок','Наведи UFO по высоте · луч не нужен')
   return cue(i!==2||up?'gas':'brake',i!==2?'Зажми ГАЗ':up?'▲ Вверх к воротам':'▼ Вниз к воротам',topic[0])
  }
  if(n===7){
@@ -4314,9 +4578,9 @@ function exerciseHud(ended,jetKey){
     else cue('boost','Держи ЛУЧ · '+Math.floor(target.p*100)+'%',topic[0])
    }
   }
-  if(n===5&&car.transits&&car.ticks-car.warpTick<=105)return cue('','Телепорт +11 м','Выход на той же высоте')
-  if(n===5&&car.pairs[0].passed&&(!car.transits||car.ticks-car.warpTick>105))return done(!!car.transits,car.transits?'Телепорт +11 м. В середине можно пролететь мимо без штрафа.':'Ты пролетел между входами. Выбери большой овал и удерживай его высоту.')
-  if(n===6&&car.scanners[0].done)return done(!!car.hiddenScans,car.hiddenScans?'Сканер пройден незаметно.':'Отпусти ЛУЧ заранее и не выходи из синей полосы.')
+  if(n===5&&car.transits&&car.ticks-car.warpTick<=105)return cue('',warpResult(),'Попробуй другой цвет в повторе')
+  if(n===5&&car.pairs[0].passed)return done(!!car.transits,car.transits?warpResult()+'. Для бонуса круга войди в два любых портала.':'Мимо. Отпусти кнопку чуть раньше центра портала. Луч не нужен.')
+  if(n===6&&car.scanners[0].done)return done(!!car.hiddenScans,car.hiddenScans?'Сканер пройден незаметно.':'Обнаружен! −5 плазмы. Сразу после ворот смени высоту и пройди всю полосу без луча.')
  }
  if(ended)return done(false,topic[1])
 }
@@ -4341,8 +4605,14 @@ function leaveSchool(){
  if(!training)return
  movie=training.movie;training=null
  document.body.classList.remove('training')
- el('reset').textContent='↻';el('reset').setAttribute('aria-label','Сначала')
+ setExitButton()
  car.counted=true;showMenu()
+}
+function setExitButton(label){
+ const button=el('reset')
+ button.classList.toggle('closeIcon',!!label)
+ button.textContent=label?'':'↻'
+ button.setAttribute('aria-label',label||'Сначала')
 }
 function practice(i,retry=false,free=false,n=0){
  const p={...profile(null),cycle:n||3,jet:i===1,ufo:i===2}
@@ -4350,7 +4620,7 @@ function practice(i,retry=false,free=false,n=0){
  training={free,i,n,retry,movie:training?.movie??movie,previewIndex:artCursor}
  school.close();release();menu.hidden=true;movie=-1;acc=0
  document.body.classList.add('training')
- el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из обучения')
+ setExitButton('Выйти из обучения')
  impact=victory=-1e5
  Object.assign(car,start(),route(p,()=>.5),p.jet?newJet():p.ufo?newShip():newRun(),{
   x:i?0:22,z:i===2?4.5:0,jet:p.jet,ufo:p.ufo,parts:p.parts,cycle:p.cycle,guard:false,counted:true,ticks:0
@@ -4470,7 +4740,7 @@ function frame(t){
   for(const id of Object.keys(inputs))document.getElementById(id).classList.toggle('on',!!inputs[id].size)
   const wasLocked=car.locked,wasBeaming=car.activeBeam
   if(outing?.duel&&car.status==="ready"&&!inputs.gas.size&&!inputs.brake.size)acc=0
-  const previousWarp=car.warpTick
+  const oldAlarm=car.alarmTick,previousWarp=car.warpTick
   const oldCaps=car.capIndex,beforeBonus=car.bonus,collisionSpeed=car.v,hits=car.hits,previous=car.status,oldGate=car.next,oldZ=car.z
   while(acc>=dt){
     if(car.jet)car.coinRadius=outing?.duel ? .47 : coinSize(gtMeter(car))/gtMeter(car)
@@ -4486,14 +4756,14 @@ function frame(t){
     acc-=dt
   }
   if(car.ufo&&car.warpTick!==previousWarp){
-   fx('portal')
+   fx(car.warpKind==='energy'?'plasma':'portal')
    car.firstWarp=!training&&!player.portalLessons
    if(!training&&player.portalLessons<3){player.portalLessons++;save()}
   }
   if(car.ufo&&!training&&!outing&&car.bonus>beforeBonus)recordDrawings()
   if(previous==='ready'&&car.status==='running')beginRadio()
   if(car.capIndex!==oldCaps)fx(car.capsules[oldCaps].broken?'shatter':'clang')
-  if(car.ufo&&!wasLocked&&car.locked)fx('overheat')
+  if(car.ufo&&(car.alarmTick!==oldAlarm||!wasLocked&&car.locked))fx('overheat')
   if(car.ufo&&!wasBeaming&&car.activeBeam)fx('beam')
   if(car.ufo&&car.next>oldGate&&car.hits===hits)fx('ring')
   if(car.jet&&oldZ>0&&!car.z)fx('release')
@@ -4645,15 +4915,15 @@ function saucer(x,y,s,tilt,t,flight=null){
  glow(color,10);oval(0,14,13*intensity,4.5*intensity,color);oval(0,14,9*intensity,3*intensity,'white')
  ctx.restore()
 }
-function hills(cx,scale,project){
- const ridge=x=>{
+function ridge(x){
   let z=-6+.51*Math.sin(x*.32)+.31*Math.sin(x*.61)
   for(const f of car.fields){
    const d=Math.abs(x-f.x)
    if(d<16)z=Math.max(z,f.z-.85-(f.z+7)*(.5-.5*Math.cos(d*Math.PI/16)))
   }
-  return z
- }
+ return z
+}
+function hills(cx,scale,project){
  const band=ctx.createLinearGradient(0,project(1.8),0,h*.94)
  band.addColorStop(0,'#43ccb4');band.addColorStop(.43,'#176575');band.addColorStop(1,'#121739')
  for(let j=2;j>=0;j--){
@@ -4681,7 +4951,9 @@ const patterns=[
   length+=size
   return {x,y,dx:a-x,dy:b-y,size}
  })
- return {name,color,segments,length}
+ const halfWidth=Math.max(...points.map(([x])=>Math.abs(x)))
+ const top=Math.min(...points.map(([,y])=>y)),bottom=Math.max(...points.map(([,y])=>y))
+ return {name,color,segments,length,halfWidth,top,bottom}
 })
 // Save bits in the original six-pattern order. A full mask also records payment.
 const albumBox=el('albumBox'),albumReward=300
@@ -4740,8 +5012,30 @@ function artFor(field){
  }
  return field.art
 }
-function traceDrawing(f,x,y,cx,scale,project){
- const {color,segments,length}=artFor(f),unit=scale*.235
+// Fit the whole contour below the sloping ridge, leaving the laser itself free to cross the sky.
+function drawingLayout(f,scale,project,limit){
+ const art=artFor(f),height=(art.bottom-art.top)*.81
+ const margin=Math.max(6,.35*scale)
+ const topAt=unit=>{
+  const span=art.halfWidth*unit/scale
+  return Math.max(project(ridge(f.x-span)),project(ridge(f.x+span)))+margin
+ }
+ let unit=scale*.235
+ if(topAt(unit)+height*unit>limit){
+  let low=0,high=unit
+  for(let i=0;i<7;i++){
+   const mid=(low+high)/2
+   if(topAt(mid)+height*mid<=limit)low=mid
+   else high=mid
+  }
+  unit=Math.max(low,scale*.08)
+ }
+ return {art,unit,y:topAt(unit)-art.top*unit*.81}
+}
+function traceDrawing(f,x,cx,scale,project){
+ const footerTop=document.querySelector('footer').getBoundingClientRect().top
+ const {art,unit,y}=drawingLayout(f,scale,project,(footerTop||h)-7)
+ const {color,segments,length}=art
  ctx.save();ctx.lineJoin=ctx.lineCap='round'
  for(const lit of [false,true]){
   if(lit&&!f.p)continue
@@ -4757,7 +5051,7 @@ function traceDrawing(f,x,y,cx,scale,project){
   if(!lit||f.done)ctx.closePath()
   ctx.strokeStyle=lit?color:'#d9ffffa8'
   ctx.lineWidth=lit?3.2:1.8
-  ctx.shadowBlur=lit?10:0;ctx.shadowColor=color;ctx.stroke()
+  ctx.shadowBlur=lit?Math.min(7,scale*.29):0;ctx.shadowColor=color;ctx.stroke()
   if(lit&&!f.done){
    ctx.beginPath();ctx.moveTo(cx,project(car.z));ctx.lineTo(u,v)
    ctx.strokeStyle=color;ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke()
@@ -4806,96 +5100,108 @@ function drawCow(lift=0,run=0){
 }
 // Angles are absolute for the limbs so gravity still pulls on them as the chest rises.
 // Coordinates relative to the hips. Upper body rolls back, lower legs and hair keep hanging.
-function rescueWoman(p,t){
- const q=Math.min(1,p*1.22),lift=q*q*(3-2*q),down=1-lift
- const drift=lift*Math.sin(.82*t),roll=-1.43*down+.022*drift
- const near='#111343',far='#252259',rim='#574d97'
- ctx.save();ctx.scale(.017,.017);ctx.translate(-14*lift,-12*lift)
+function traveler(woman,p,t){
+ const q=Math.min(1,p*1.16),lift=q*q*(3-2*q),down=1-lift
+ const drift=lift*Math.sin(.82*t)
+ ctx.save();ctx.scale(.017,.017);ctx.lineJoin=ctx.lineCap='round'
+ if(woman)rescueWoman(lift,down,drift,t)
+ else rescueMan(lift,down,drift,t)
+ ctx.restore()
+}
+function rescueWoman(lift,down,drift,t){
+ const roll=-1.55*down-.12*lift+.04*drift
+ const near='#101331',far='#333267',rim='#a8acff'
+ ctx.save();ctx.translate(-14*lift,-9*lift)
  ctx.lineJoin=ctx.lineCap='round'
  function leg(back){
-  const a=(back?-.09:.15)*down+(back?1.43:1.31)*lift
-  ctx.save();ctx.translate(back?5:-5,back?1:0);ctx.rotate(a)
-  ink('M-7 -3 Q-10 7 -6 18 L-4 31 Q0 36 5 31 C6 16 11 4 6 -4Z',back?far:near)
-  ctx.translate(0,30);ctx.rotate(-a+(back?-.10:-.05)*lift+.03*drift)
-  ink('M-4 -1 Q-4 -5 2 -4 Q5 -3 3 10 L2.5 30 5 34 4 36 -12 36 Q-14 34 -11 33 L-3 30 Q-2 18 -4 13Z',back?far:near)
+  const side=back?1:-1,tone=back?far:near
+  const thigh=side*.14*down+(back?1.62:1.16)*lift+.05*drift
+  const shin=side*.105*down+(back?-.18:.21)*lift-.08*drift
+  ctx.save();ctx.translate(side*2,0);ctx.rotate(thigh)
+  ink('M-7 -3 Q-11 4 -6 17 L-4 32 Q0 36 4 32 C6 18 11 4 6 -4 Q1 -8 -7 -3Z',tone)
+  if(!back)ink('M6 0 Q8 7 4 24 L4 17Z','#4b477e')
+  ctx.translate(0,31);ctx.rotate(shin-thigh)
+  ink('M-4 0 Q0 -6 4 0 C5 10 2 17 2 28 L-2.6 28 Q-3 19 -4.6 13 Q-6 7 -4 0Z',tone)
+  ctx.translate(0,27);ctx.rotate(lift*(back?-.24:-.77)+.03*drift)
+  ctx.scale(-1,1)
+  ink('M-3 -2 L2 -2 Q3 2 9 4 Q12 5 11 7 Q8 9 -3 8 Q-5 7 -3 -2Z',tone)
   ctx.restore()
  }
  function arm(back){
-  ctx.save();ctx.rotate(roll);ctx.translate(back?40:28,back?-2:-3)
-  const a=back?.68:.62
-  ctx.rotate(-roll+(back?.24:-2.34)*down+a*lift+.03*drift)
-  ink('M-4 0 Q-3 -6 2 -4 Q6 -3 4 5 L2 24 Q0 27 -2 24 L-4 7Z',back?far:near)
-  ctx.translate(0,23);ctx.scale(1,back?.85:1.18);ctx.rotate((back?.12:.36)*lift+.035*drift)
-  ink('M-2 0 Q0 -3 2 0 L2.6 7 1.8 20 3 24 2 31 0 32 -2 31 -3 26 -2 20Z',back?far:near)
+  const tone=back&&lift>.5?far:near
+  ctx.save();ctx.rotate(roll);ctx.translate(back?39:34,back?-2:1)
+  const a=(back?2.19:-.23)*down+(back?.39:.78)*lift+.06*drift
+  ctx.rotate(a-roll)
+  ink('M-4 0 Q-3 -7 3 -4 Q6 0 4 8 L2.6 21 Q0 25 -2.6 21 L-4 8Z',tone)
+  if(back&&down>.5)ink('M-3 2 Q-5 8 -2 20',null,'#9497d9',.88)
+  ctx.translate(0,20);ctx.rotate((back?.45+.29*Math.sin(t*2.2):-.22)*down+(back?.13:.2)*lift)
+  ink('M-2.6 0 Q0 -4 2.6 0 C4 6 1.5 12 1.4 17 L3 20 2 24 1 22 Q1 27 -2 26 L-3 21 -1.5 17 C-2 11 -4 5 -2.6 0Z',tone)
+  if(back&&down>.5)ink('M-2 1 L-1 15 -2 22',null,'#9497d9',.9)
   ctx.restore()
  }
  leg(true);arm(true);leg(false)
  ctx.save();ctx.rotate(roll)
- ink('M-7 5 Q-13 -5 -4 -8 Q5 -11 17 -10 L23 -10 Q29 -16 36 -12 L46 -6 54 -9 56 0 43 2 Q33 8 24 3 Q19 0 15 5 Q10 11 -7 5Z',near)
- ink('M-4 -7 Q8 -10 20 -9 L13 -7Z M25 -10 Q32 -15 39 -9 L32 -10Z',rim)
- ctx.translate(59,-1)
- ctx.rotate(-roll+.05*drift)
- ink('M-9 -5 L-11 -8 -9 -11 -5 -10 -3 -14 0 -12 Q10 -14 13 -8 C16 0 12 4 15 12 L14 22 10 27 Q1 28 -8 22 L-12 17 Q-8 18 -10 8 Q-12 3 -9 -5Z',near)
- ink('M9 -8 Q15 -3 11 17 Q12 0 9 -8 M-7 6 Q-8 21 -2 23 L-5 21Z',far)
+ ink('M-6 8 C-13 2 -9 -10 0 -11 C9 -12 13 -5 21 -8 C24 -9 24 -15 29 -15 C34 -15 37 -9 40 -7 Q43 -5 50 -6 L51 1 Q47 0 42 3 C37 7 29 4 22 3 C13 1 10 14 -6 8Z',near)
+ ink('M-5 -8 Q2 -14 14 -7 Q5 -10 -5 -8 M23 -9 Q27 -21 36 -11 Q28 -17 23 -9Z','#8b84c3')
+ ink('M9 -8 L12 6 10 7 7 -9Z','#595388')
+ ctx.translate(56,-2);ctx.rotate(-roll)
+ // Hair follows gravity as the face tilts up.
+ ctx.save();ctx.translate(4*down+2*lift,0);ctx.rotate(-.26*down+.11*drift)
+ ink('M-10 -4 C-7 -14 8 -14 10 -4 C15 7 8 15 14 24 Q10 23 8 18 Q9 24 10 28 C4 25 -3 24 -6 16 L-5 23 Q-10 17 -6 7 C-3 0 -8 -4 -10 -4Z',near)
+ ink('M5 -9 Q14 -4 10 15 Q10 1 5 -9 M-5 9 Q-5 18 2 22 Q-5 19 -5 9Z','#5b578d')
+ ctx.restore()
+ ctx.rotate(.32*down+1.36*lift)
+ ink('M-8 -4 C-8 -11 6 -13 9 -5 Q12 2 5 7 L0 8 Q-5 10 -6 7 L-7 4 -7 2 Q-10 2 -9 1 L-8 -1Z',near)
+ ink('M-8 -4 Q-8 -1 -9 1 L-7 2 Q-7 9 -3 8',null,rim,.9)
  ctx.restore();arm(false);ctx.restore()
 }
-function traveler(woman,p,t){
- if(woman)return rescueWoman(p,t)
- const q=p*p*(3-2*p),sway=Math.sin(t)*q
- const tilt=q*(woman?1.49:-.34)+.035*sway
- const shadow='#0d1027',edge=woman?'#b2afff':'#ffd791',skin=woman?'#80517c':'#ad6d57'
- const lit=woman?'#484182':'#435071'
- ctx.save();ctx.scale(.01,.01);ctx.lineJoin=ctx.lineCap='round'
- ctx.translate((woman?-16:4)*q,(woman?-12:0)*q)
- function leg(far){
-  const dir=far?-1:1
-  ctx.save();ctx.translate(dir*6,0)
-  ctx.rotate(dir*.14*(1-q)+q*(woman?(far?1.26:1.42):(far?-.16:-.33))+.03*sway)
-  ink('M-14 -5 Q-16 8 -10 26 L-9 39 Q-11 49 -5 54 L6 54 Q11 51 9 41 C11 27 17 12 12 -3Z',far?shadow:'#191b37',shadow,2)
-  if(!far)ink('M11 0 Q14 14 7 38 L4 42 6 24Z',lit)
-  ctx.translate(0,47)
-  ctx.rotate(q*(woman?(far?-1.42:-1.3):(far?.76:.57))+.045*sway)
-  ink('M-9 0 C-12 13 -10 18 -7 30 L-7 45 6 46 8 39 6 37 9 6 Q10 -4 3 -6Z',far?shadow:'#191b37',shadow,2)
-  if(!far)ink('M7 5 L4 32 5 39',null,lit,2)
-  ctx.translate(0,44);ctx.rotate(q*(woman?.14:.53))
-  ink('M-7 -4 L6 -4 Q9 3 17 6 Q23 8 20 12 L-8 12Z',shadow,shadow,2)
-  ink('M-8 12 L16 12 21 11',null,edge,1.8)
+function rescueMan(lift,down,drift,t){
+ const lean=-.07*down-.48*lift+.055*drift
+ const near='#101331',far='#1f1f48',seam='#645d9a',rim='#ada7f1'
+ ctx.save()
+ ctx.translate(11*lift,9*lift)
+ function leg(back){
+  const tone=back?far:near
+  const thigh=(back?.15:-.14)*down+(back?.51:.08)*lift+.04*drift
+  const shin=(back?.10:-.09)*down-(back?.32:.62)*lift-.09*drift
+  ctx.save();ctx.translate(back?-3:3,0);ctx.rotate(thigh)
+  ink('M-8 -3 Q-11 7 -6 20 L-5 31 Q0 36 5 31 C5 22 11 7 7 -3Z',tone)
+  if(!back)ink('M7 2 Q9 8 5 23 L5 15Z',seam)
+  ctx.translate(0,30);ctx.rotate(shin-thigh)
+  ink('M-5 -1 Q-2 -6 5 -1 Q7 7 4 17 L3 28 L-4 28 Q-5 13 -5 -1Z',tone)
+  ctx.translate(0,27);ctx.rotate(-lift*(back?.56:.43))
+  ink('M-4 -2 L3 -2 4 6 Q4 8 1 8 L-13 8 Q-15 5 -11 4 L-5 1Z',tone)
+  if(!back)ink('M-13 7 L3 7',null,seam,1.1)
   ctx.restore()
  }
- function arm(far){
-  ctx.save();ctx.rotate(tilt);ctx.translate(far?-10:8,-65)
-  ctx.rotate(-tilt+(far?.56:-.15)*(1-q)+q*(woman?(far?.68:.30):(far?.27:-.29))+.05*sway)
-  if(!far)ctx.rotate(-2.23*(1-q))
-  const sleeve=far?shadow:woman?'#222049':'#252840'
-  ink('M-10 0 Q-8 -13 3 -10 Q12 -8 10 8 L7 27 9 32 5 39 -7 38 -9 33 -7 29Z',sleeve,shadow,2)
-  ctx.translate(0,34);ctx.rotate((far?-.08:.17)*q+.13*sway)
-  ink('M-7 -2 L7 -1 Q10 8 6 19 L6 31 -6 31 -5 27 -8 15Z',sleeve,shadow,2)
-  ink('M-5 31 L5 31 7 39 10 44 6 42 5 48 1 47 -4 43Z',far?shadow:skin,shadow,1.6)
-  if(!far)ink('M6 2 L4 19 4 27',null,lit,2)
+ function arm(back){
+  ctx.save()
+  ctx.rotate(lean);ctx.translate(back?-8:8,-37)
+  const tone=back?far:near
+  const upper=back?1.72*down+.84*lift:-.34*down-1.02*lift
+  const lower=back?(3.81+.04*Math.sin(t))*down+.43*lift:.10*down-.64*lift
+  ctx.rotate(upper-lean+.04*drift)
+  ink('M-5 1 Q-4 -8 3 -5 Q7 -2 5 9 L4 21 Q0 25 -4 21Z',tone)
+  ctx.translate(0,20);ctx.rotate(lower-upper+.07*drift)
+  ink('M-4 0 Q0 -5 4 0 L4 7 3 17 -3 17Z',tone)
+  ink('M-3 17 L3 17',null,seam,1.2)
+  ink('M-2 17 L2 17 3 21 4 24 2 23 1 27 -2 26 -3 22Z',tone)
+  if(back)ink('M3 1 L3 13',null,rim,.84)
   ctx.restore()
  }
  leg(true);arm(true);leg(false)
- ctx.save();ctx.rotate(tilt)
- const fabric=ctx.createLinearGradient(-18,0,22,0)
- fabric.addColorStop(0,shadow);fabric.addColorStop(.62,woman?'#332858':'#283049');fabric.addColorStop(1,lit)
- ink('M-15 7 Q-21 0 -17 -13 Q-13 -30 -21 -51 Q-26 -70 -10 -78 L5 -81 Q21 -75 23 -54 Q20 -36 17 -25 L19 -7 16 6 Q1 12 -15 7Z',fabric,shadow,3)
- ink('M-17 -11 Q-1 -7 17 -16 L18 -8 -15 -3Z',shadow)
- ink('M18 -13 L9 -11 M19 -55 L16 -39 16 -25',null,edge,1.8)
- ink('M-10 -75 L-12 -94 3 -96 7 -77Z',skin,shadow,2)
- ctx.translate(-5,-91);ctx.rotate(-.36-q*(woman?.94:.69))
- if(woman){
-  ctx.save();ctx.rotate(.36+q*.94-tilt+.13*sway);ctx.scale(1,1+.46*q)
-  ink('M-8 -16 C-33 -8 -14 19 -30 38 Q-18 36 -15 25 L-20 43 Q-4 42 0 30 L-3 43 C21 38 14 15 18 7 Q18 -19 -8 -16Z','#17132f','#5b4587',2)
-  ink('M-12 -7 Q-21 12 -18 24 M9 2 Q16 18 6 36',null,'#453868',2)
-  ctx.restore()
- }
- ink('M-12 9 L-16 -6 -7 -18 9 -15 14 -7 13 -3 18 2 14 3 14 6 12 7 11 12 4 13 -2 10Z',skin,shadow,2)
- ink('M-10 11 Q-20 4 -18 -11 L-20 -9 Q-16 -25 3 -21 L12 -23 16 -16 11 -10 4 -11 0 -1 -5 -4 -6 2Z',shadow)
- ink('M13 -8 L13 -4 18 2 14 3 M12 8 L10 12 4 13',null,edge,2)
- if(!woman)ink('M1 5 L10 10 13 8 11 13 3 14 -3 8Z','#261e2b')
- ctx.restore()
- arm(false)
- ctx.restore()
+ ctx.save();ctx.rotate(lean)
+ // Raised collar and a short jacket, with light catching the shoulder.
+ ink('M-9 4 Q-12 0 -9 -12 C-9 -20 -16 -29 -12 -39 L-7 -44 -6 -51 3 -51 6 -44 12 -41 Q16 -35 12 -22 L10 -10 12 1 Q3 6 -9 4Z',near)
+ ink('M-11 -40 Q-1 -45 5 -47 L12 -45 10 -39 4 -36 -1 -41Z',far)
+ ink('M-8 -42 L3 -45 9 -45 M-12 -37 Q-15 -32 -11 -24',null,rim,1.05)
+ ink('M-10 -5 Q-2 -2 10 -7 L10 -5 Q-1 0 -10 -3Z',seam)
+ ctx.translate(-2,-55);ctx.rotate(.42*down+1.34*lift+.04*drift)
+ ink('M-9 -4 Q-7 -11 3 -10 C13 -9 12 2 6 7 L1 9 Q-6 12 -7 7 L-7 4 -10 3 -8 -1Z',near)
+ ink('M-8 -3 L-8 0 -10 3 -7 4 Q-7 10 -3 9',null,rim,.95)
+ ink('M-9 -4 L-12 -8 -8 -8 -9 -11 -4 -10 Q1 -14 7 -10 Q13 -9 9 4 L5 5 3 0 0 1 -2 -5Z',near)
+ ink('M-9 -8 Q-1 -11 5 -10 L-1 -9Z M9 -6 Q11 -3 9 3 L8 -2Z',seam)
+ ctx.restore();arm(false);ctx.restore()
 }
 function liftActor(f,x,y,cx,m,project){
  const age=car.ticks-f.at
@@ -4907,7 +5213,14 @@ function liftActor(f,x,y,cx,m,project){
  const origin=project(car.z)+m*1.1
  const ax=x+(cx-x)*Math.min(1,p*1.32),ay=y+(origin-y)*ratio
  ctx.save()
- if(!f.done)oval(x,y+.84*m,m*(1-p*.8),m*.15,'#0a153a88')
+ if(f.tourist){
+  if(!p){
+   const ground=project(f.z-.85)
+   const shade=ctx.createRadialGradient(x,ground,0,x,ground,.47*m)
+   shade.addColorStop(0,'#0a153a77');shade.addColorStop(1,'#0a153a00')
+   oval(x,ground+.04*m,.47*m,.08*m,shade)
+  }
+ }else if(!f.done)oval(x,y+.84*m,m*(1-p*.8),m*.15,'#0a153a88')
  if(f.tourist&&p&&!reduced.matches&&car.heat<=.75){
   const hue=woman?'160,142,255':'255,198,77'
   const column=ctx.createLinearGradient(cx-1.9*m,0,cx+1.9*m,0)
@@ -4933,7 +5246,7 @@ function liftActor(f,x,y,cx,m,project){
   ctx.globalAlpha*=1-end*end
   const size=(f.tourist?1.29:1.08)*(1-end*.72)
   ctx.scale(size,size)
-  if(f.tourist){ctx.translate(0,-.42*(1-p));traveler(woman,p,t)}
+  if(f.tourist){ctx.translate(0,((project(f.z-.85)-y)/(m*size)-1.11)*(1-p));traveler(woman,p,t)}
   else{ctx.rotate(-p*(.47+.09*Math.cos(t)));drawCow(p)}
   ctx.restore()
  }
@@ -4950,7 +5263,7 @@ function meadow(cx,scale,project){
   const x=cx+(f.x-car.x)*scale,y=project(f.z)
   if(!f.drawing){liftActor(f,x,y,cx,scale,project);continue}
   if(x< -scale*5||x>w+scale*5)continue
-  traceDrawing(f,x,y+scale*2.35,cx,scale,project)
+  traceDrawing(f,x,cx,scale,project)
   if(f.done&&car.ticks-f.at<105){
    ctx.save();ctx.translate(x,y);ctx.scale(scale,scale)
    ctx.fillStyle='#ffdd69';ctx.font='bold 1.1px system-ui';ctx.textAlign='center';ctx.fillText('✓',0,-.7)
@@ -4970,9 +5283,76 @@ function portal(x,y,r,t){
   }
   ctx.restore()
 }
+function drawWormholes(p,near,s,project){
+ if(near>w+s*2)return
+ const phase=reduced.matches?0:car.ticks/120
+ for(const a of portalTargets(car,p)){
+  const x=near+(a.energy?0:p.jump-p.entry)*s
+  if((a.energy&&p.bluePassed)||x>w+2*s)continue
+  const blue=a.energy,closed=!blue&&p.checked&&!p.locked
+  const tint=closed?'#9c91ae':blue?'#4bdcff':'#ff65cc'
+  const aligned=!closed&&Math.abs(car.z-a.z)<=a.r
+  const r=(blue?1.34:1.1)*s,y=project(a.z)
+  ctx.save()
+  ctx.translate(x,y)
+  ctx.scale(.76,1)
+  const halo=ctx.createRadialGradient(0,0,0,0,0,r*1.65)
+  halo.addColorStop(0,'#090621');halo.addColorStop(.53,'#090621')
+  halo.addColorStop(.60,tint+'aa');halo.addColorStop(1,tint+'00')
+  oval(0,0,r*1.65,r*1.65,halo)
+  ctx.lineCap='round'
+  for(let j=0;j<3;j++){
+   const t=phase*(blue?2:-3)+j*2*Math.PI/3
+   ctx.beginPath()
+   for(let i=0;i<=24;i++){
+    const k=i/24,b=t+k*3.9,d=r*(.24+.72*k)
+    ctx.lineTo(d*Math.cos(b),d*Math.sin(b))
+   }
+   ctx.lineWidth=r*.13;ctx.strokeStyle=tint+'99';ctx.stroke()
+   ctx.beginPath();ctx.arc(0,0,r,t,t+1.55);ctx.lineWidth=aligned?3:1.8
+   ctx.strokeStyle=aligned?'#fff':tint;ctx.stroke()
+  }
+  for(let j=0;j<12&&!closed;j++){
+   const u=(j*.618+phase*.74)%1,b=j*2.4+phase,d=r*(1.75-1.42*u)
+   dot(Math.cos(b)*d,Math.sin(b)*d,.6+u,'#fff')
+  }
+  if(!blue){
+   ctx.beginPath()
+   ctx.moveTo(0,-1.44*r);ctx.lineTo(1.16*r,0);ctx.lineTo(0,1.44*r);ctx.lineTo(-1.16*r,0);ctx.closePath()
+   ctx.strokeStyle=aligned?'#fff':tint;ctx.lineWidth=1.6;ctx.stroke()
+  }
+  if(!blue&&car.cycle>=8&&!p.checked){
+   ctx.beginPath();ctx.arc(0,0,r*1.33,-Math.PI/2,Math.PI*2*Math.min(1,Math.max(0,p.jump-car.x-5)/22)-Math.PI/2)
+   ctx.strokeStyle='#ffe085';ctx.lineWidth=2;ctx.stroke()
+  }
+  ctx.restore()
+  ctx.save()
+  const size=Math.max(12,Math.min(19,s*.75)),left=x+1.38*r
+  ctx.font='900 '+size+'px system-ui'
+  ctx.textBaseline='middle';ctx.textAlign='left'
+  const title=closed?'×':blue?'ϟ +10%':'» +30 м'
+  const width=ctx.measureText(title).width+size
+  if(left+width>w-6)ctx.translate(-width-2.76*r,0)
+  box(left,y-size*.8,width,size*1.6,'#090d29ee',size*.46)
+  ctx.fillStyle=tint;ctx.fillText(title,left+size/2,y)
+  ctx.restore()
+ }
+}
+
 function course(t){
   const scale=Math.min(h/25,w/27),cx=w*.28,base=h*(h<540?.52+.028*Math.max(0,car.z-2):.64)
-  const project=z=>base-z*scale
+  // Expand vertical separation around the fork, keeping the ship clear of the HUD.
+  const fork=car.legacyPortals?null:car.pairs.find(p=>p.entry-car.x<49&&car.x<p.jump+23)
+  const mix=fork?Math.max(0,Math.min(1,(49-fork.entry+car.x)/18,(fork.jump+23-car.x)/21)):0
+  const project=z=>{
+   const normal=base-z*scale
+   const high=h<=580?Math.max(0,(car.z-5)/3):0
+   const center=h<=580?.41:.55
+   const spread=h<=580?.26:.185
+   const lane=(z-4.5)/3.5
+   const target=h*(center-lane*spread+high*.21*Math.max(0,lane))
+   return normal+mix*(target-normal)
+  }
   hills(cx,scale,project)
   drawWake(cx,scale,project)
   drawScanners(cx,scale,project)
@@ -4980,7 +5360,11 @@ function course(t){
   portalFlash(cx,scale,project)
   for(const pair of car.pairs){
    const dist=pair.entry-car.x
-   if(pair.passed||dist>26+12*car.parts.echo)continue
+   if(pair.passed||dist>42+12*car.parts.echo)continue
+   if(!car.legacyPortals){
+    drawWormholes(pair,cx+dist*scale,scale,project)
+    continue
+   }
    ctx.save()
    for(const z of [2,7]){
     const aligned=portalLane(car.z)===z
@@ -5046,6 +5430,19 @@ function course(t){
   if(car.cloaked)ctx.globalAlpha=.36
   saucer(cx,project(car.z),scale/13.6,-car.vz*.039,t,car)
   riskLights(cx,scale,project(car.z))
+  const alarm=(car.ticks-car.alarmTick)/114
+  if(alarm>=0&&alarm<1){
+   ctx.save()
+   ctx.globalAlpha=Math.min(1,4*(1-alarm))
+   const ay=project(car.z),r=scale*(4.6+(reduced.matches?0:alarm*2))
+   ctx.beginPath();ctx.ellipse(cx,ay,r,r*.43,0,0,Math.PI*2)
+   ctx.strokeStyle='#ff5075';ctx.lineWidth=3;ctx.stroke()
+   ctx.font='900 '+Math.max(15,Math.min(30,scale))+'px sans-serif';ctx.textAlign='center'
+   ctx.lineWidth=5;ctx.strokeStyle='#380c30';ctx.fillStyle='#ffb1bf'
+   const by=ay+(car.z>4?1:-1)*scale*3.3
+   ctx.strokeText('−5 ПЛАЗМЫ',cx,by);ctx.fillText('−5 ПЛАЗМЫ',cx,by)
+   ctx.restore()
+  }
   ctx.restore()
   if(car.cloaked){
    ctx.beginPath();ctx.ellipse(cx,project(car.z),scale*4,scale*1.4,-car.vz*.039,0,Math.PI*2)
@@ -5742,7 +6139,7 @@ function beginOuting(kind,r,name=users.names[uid]){
  player=normalizeGame({coins:0,upgraded:false,seen:true,jet:true,unlocked:true,cycle:r?.cycle||Number(el('mDifficulty').value),parts:r?.parts,paint:homePaint})
  movie=-1;menu.hidden=true;result.hidden=true
  release();mem.close();options.close()
- el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из заезда')
+ setExitButton('Выйти из заезда')
  Object.assign(car,start())
  mark('');impact=victory=-1e5
 }
@@ -5842,12 +6239,13 @@ const scoreLabel=d=>(d.era===2?d.centers+' по центру · ':'')+timeLabel(
 const duelTitle=d=>vehicles[d.era]+' · Круг '+d.cycle
 function duelURL(d){
  const raw=[d.era,d.cycle,d.seed,d.kit,d.ticks,d.centers].join('.')
- return gameUrl+'#er1.'+raw+'.'+checksum(raw)
+ return gameUrl+(d.era===2&&d.cycle>=5&&!d.legacy?'#er2.':'#er1.')+raw+'.'+checksum(raw)
 }
 function parseDuel(hash){
- if(hash.length>100||!/^#er1\.\d\.\d\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
+ if(hash.length>100||!/^#er[12]\.\d\.\d\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
  const [,e,c,s,kit,t,n]=hash.split('.')
  const d={era:+e,cycle:+c,seed:+s,kit,ticks:+t,centers:+n}
+ if(d.era===2&&d.cycle>=5&&hash.startsWith('#er1.'))d.legacy=true
  const keys=raceKit(d.era,d.cycle)
  if(!keys||!d.cycle||d.cycle>7||!d.seed||d.seed>=2147483647||kit.length!==keys.length||
    !d.ticks||d.ticks>216000||d.centers>(d.era===2?15+Math.floor(Math.min(4,d.cycle-1)/2):0)||
@@ -5863,7 +6261,7 @@ function beginDuel(d){
  player.portalLessons=3
  movie=-1;release();motor(false);mem.close();invite.close();menu.hidden=true;result.hidden=true
  mark('');impact=victory=-1e5;acc=0
- el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из вызова')
+ setExitButton('Выйти из вызова')
  Object.assign(car,start())
  indicators()
 }
