@@ -32,7 +32,8 @@ button.on,button:active{transform:translateY(4px);filter:brightness(1.35);box-sh
 #track{height:8px;background:#49616a;margin-top:6px;border-radius:6px;overflow:hidden}
 #coal{height:100%;background:#ffb447}
 #signal{top:23%;padding:8px 14px;font-size:15px;white-space:nowrap}
-#signal:empty{display:none}
+#signal:empty:not([data-goal]){display:none}
+#signal[data-goal]::after{display:block;content:attr(data-goal);font-size:12px;color:#ffdf8a;margin-top:3px}
 
 #garage{position:fixed;top:91px;left:5%;width:auto;padding:0 16px;height:42px;font-size:14px;border-radius:12px;border-color:#19383c;box-shadow:none;color:#ffcb71}
 @media(max-width:950px){#panel{top:98px;width:min(90%,380px)}#signal{top:160px}#garage{top:160px}#garage:not([hidden])~#signal{display:none}}
@@ -553,7 +554,8 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 #evolution small{color:#82faff;font:bold 11px system-ui;letter-spacing:2px}
 #evolution button{min-width:0;width:auto;font:bold 14px system-ui;border-radius:12px;height:44px;padding:0 14px;box-shadow:none}
 #evoBack{float:right;background:#1d2244;border:1px solid #59628c;color:white}
-#evoGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#evoGrid em{display:block;color:#ffda91;font:600 11px/1.3 system-ui;margin-top:4px;grid-column:2}
+#evoGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
 #evoGrid article{--tone:#7df5e3;padding:12px;background:#191d3d;border:1px solid #373d69;border-radius:14px}
 #evoGrid article.current{border-color:var(--tone);background:linear-gradient(145deg,#1c3448,#19193d);box-shadow:inset 0 2px var(--tone)}
 #evoGrid article.lock{--tone:#acafd0;background:#13152d}
@@ -581,7 +583,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 
 <dialog id="school" aria-labelledby="schoolTitle"><h2 id="schoolTitle"></h2><p></p><div></div><button id="leave">В меню</button></dialog>
 <canvas></canvas>
-<dialog id="options"><form method="dialog"><small>31 / EVOLUTION</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
+<dialog id="options"><form method="dialog"><small>32 / EVOLUTION</small><h2>Настройки</h2><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="transferOpen">Перенести прогресс</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
@@ -623,7 +625,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <button id="copyRun">Скопировать текущий прогресс</button><button id="transferExit">Закрыть</button></dialog>
 <main id="menu"><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 31</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 32</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -663,7 +665,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <dialog id="confirm" hidden><small>ГАРАЖ · УСТАНОВКА</small><h2 id="askName"></h2><p id="askEffect"></p><p id="remain"></p><div><button id="cancel">Отмена</button><button id="yes">Купить</button></div></dialog>
 <footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
 <button id="skip" hidden>Пропустить →</button><script type="module">
-const {magnet,award,skipCoin,windowGT,rings,glide,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,roadPay,purchase,catalog,height,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
+const {magnet,award,skipCoin,windowGT,rings,glide,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}=(()=>{
 const height = x => 2.7*Math.sin(x/10-1.5)+1.1*Math.sin(x/4.5)+0.32*Math.cos(x/2.2)
 const angle = x => Math.atan((height(x+1.5)-height(x-1.5))/3)
 function step(car,gas,brake,dt){
@@ -676,7 +678,7 @@ function step(car,gas,brake,dt){
 
 const routeLength=c=>c.jet?1300:c.ufo?1150:665
 const finish=665, hazards=[70,155,240], safeSpeed=28/3.6
-const burn=1.36, largeTank=140
+const burn=1.16, largeTank=140
 function newRun(capacity=100){
   return {learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
 }
@@ -688,6 +690,12 @@ function update(car,gas,brake,dt){
   if(car.cycle>=3&&gap<=22&&brake&&car.v>1)car.pressureBar=Math.min(1,car.pressureBar+dt*8)
   if(car.pressureEnd&&car.x>=car.pressureEnd){car.pressureEnd=0;car.pressureBar=0}
   if(brake)car.surge=0
+  const cow=car.crossings?.find(f=>!f.clear)
+  if(cow&&cow.x-car.x<=7){
+   car.stop+=dt;car.v=0
+   if(car.stop>=1.1){cow.clear=true;cow.at=car.ticks;car.stop=0}
+   return
+  }
   step(car,gas,brake,dt)
   car.surge=Math.max(0,car.surge-dt)
   car.fuel-=(gas && !brake?(car.cycle<3?1.23:burn):0.65)*dt*rate(car)
@@ -734,6 +742,14 @@ const catalog=[
   ['radiator','Охлаждение луча',[240,360],['Остывание за 2 с вместо 2,6 с','Остывание за 1,5 с вместо 2 с']]
  ]
 ]
+catalog[0].push(['horn','Дальний сигнал',[380],['Гудок доступен на 6 м раньше']])
+catalog[1].push(['pad','Посадочный маяк',[420],['Допуск посадки ±9 → ±14 м']])
+catalog[2].push(['rescue','Сканер маяков',[400],['Сигнал туриста на 10 м раньше']])
+function required(id){
+ if(['horn','pad','rescue'].includes(id))return 4
+ if(['nozzle','cooler'].includes(id))return 3
+ return ['tank','piston','pads','cell','field','gyro','shield'].includes(id)?1:2
+}
 function partsOf(data){
  const parts={}
  for(const [id,,cost] of catalog.flat()){
@@ -745,7 +761,7 @@ function partsOf(data){
 }
 function purchase(player,item,level){
  const available=catalog[player.ufo?2:player.jet?1:0]
- if((player.cycle<2&&available.indexOf(item)>=3)||!available.includes(item))return false
+ if(player.cycle<required(item[0])||!available.includes(item))return false
  const [id,,cost]=item
  const price=cost[level]
  if(player.parts[id]!==level||!price||player.coins<price)return false
@@ -764,6 +780,12 @@ function profile(data){
   return {parts:partsOf(null),cycle:1,orbit:false,ufo:false,seen:false,coins:0,upgraded:false,unlocked:false,jet:false}
 }
 function roadPay(run){return Math.floor(run.x*400/routeLength(run))}
+function goalMet(c){
+ if(c.cycle===1)return c.ufo?c.streak>=5:c.next-c.hits>=3
+ if(c.cycle===2)return c.ufo?c.cows>=2:c.jet?c.far>=2:c.drops.filter(d=>d.taken).length>=3
+ if(c.cycle===3)return c.ufo?c.fields.some(f=>f.drawing&&f.done):c.jet?c.doubleHit:c.rushHit
+ return c.ufo?c.delivered:c.jet?c.landed:c.warned>=2
+}
 function settle(player,run){
   if(run.paid || !['empty','won','crash'].includes(run.status))return 0
   run.paid=true
@@ -771,7 +793,13 @@ function settle(player,run){
     player.unlocked=true
     if(run.jet)player.orbit=true
   }
-  const reward=roadPay(run)+(run.bonus||0)+(run.capGold||0)
+  const bit=1<<(3*(Math.min(4,run.cycle)-1)+(run.ufo?2:run.jet?1:0))
+  run.goalGold=0
+  if(run.status==='won'&&goalMet(run)&&!(player.goals&bit)){
+    player.goals|=bit
+    run.goalGold=50
+  }
+  const reward=run.goalGold+roadPay(run)+(run.bonus||0)+(run.capGold||0)
   player.coins+=reward
   return reward
 }
@@ -792,7 +820,9 @@ function windowGT(c){
  return {gap,start,end,ideal:speed*peak}
 }
 function launch(c){
- if(!c.jet||c.status!=='running'||c.cool>0||c.z>0)return
+ if(!c.jet||c.status!=='running'||c.cool>0||c.z>0||c.vz>0||c.cycle<2)return
+ if(c.cycle===2&&!(Math.abs(windowGT(c).gap-windowGT(c).ideal)<=9))return
+ c.grab=c.shot=false;c.glideTime=0
  c.vz=lift(c)
  c.v=thrust(c)
  c.cool=4-.5*c.parts.cooler
@@ -839,6 +869,9 @@ function attract(c){
  for(const d of c.drops){
   if(d.taken||d.missed||Math.hypot(d.x-c.x,d.z-c.z)>c.radius)continue
   award(c,d)
+  if(Math.abs(d.x-c.x)>5)c.far++
+  c.grab=true
+  if(c.shot)c.doubleHit=true
   d.caughtAt=c.ticks
   c.pulled.push(d)
   c.pulseGold+=c.gain
@@ -850,23 +883,37 @@ function fly(c,gas,brake,dt){
  if(c.status!=='running')return
  c.timer-=dt
  c.cool=Math.max(0,c.cool-dt)
- c.z=Math.max(0,c.z+c.vz*dt-gravity*dt*dt/2)
- c.vz=c.z>0?c.vz-gravity*dt:0
+ const airborne=c.z>0
+ if(c.cycle>=4&&gas&&!brake&&c.vz<=0&&c.z>3&&c.glideTime<.5){
+  c.glideTime+=dt;c.vz=0
+ }else{
+  c.z=Math.max(0,c.z+c.vz*dt-gravity*dt*dt/2)
+  c.vz=c.z>0?c.vz-gravity*dt:0
+ }
  const throttle=gas&&!brake
  // BOOST sustains horizontal speed in flight. Ease back to cruising speed on landing.
  if(brake||!throttle)c.v=Math.max(0,c.v-(brake?15:2.4)*dt)
  else if(!c.z)c.v=c.v>cruise?Math.max(cruise,c.v-5*dt):Math.min(cruise,c.v+8*dt)
  c.zoom+=(Math.min(1,c.v/cruise)-c.zoom)*dt*3
  c.x+=c.v*dt
- c.fuel=Math.max(0,c.fuel-dt*rate(c)*330/routeLength(c)*(c.z>0?6.6:throttle?2.8:.7))
+ c.fuel=Math.max(0,c.fuel-dt*rate(c)*330/routeLength(c)*(c.z>0?(c.cycle>=4?5.7:6.6):throttle?2.8:.7))
   if(c.spent&&c.ticks<c.pulseEnd)attract(c)
   const gap=gates[c.next]-c.x
-  if(Math.abs(gap)<=3 && c.z<3){
+  if(airborne&&!c.z&&c.hoops>=2&&Math.abs(c.x-c.padX)<=9+5*c.parts.pad)c.landed=true
+  if(c.cycle<3){
+   if(gap<=0){
+    const fast=c.cycle===1&&c.v>50/3.6
+    if(fast){c.hits++;c.v*=.65;c.fuel=Math.max(0,c.fuel-2)}
+    c.notice=fast?'Радар · −2 заряда':c.cycle===1?'✓ Радар пройден':c.z?'Взлёт с рампы':'Объезд'
+    c.timer=1;c.next++
+   }
+  }else if(Math.abs(gap)<=3 && c.z<3){
     c.hits++
     c.status='crash'
   }else if(gap < -3){
     c.next++
     c.timer=.8
+    if(c.cycle>=4&&c.z>=5){c.hoops++;c.padX=gates[c.next-1]+43}
     c.notice='Барьер пройден'
   }
   if(c.x>=routeLength(c)){c.x=routeLength(c);c.status='won'}
@@ -893,11 +940,14 @@ function glide(c,up,down,dt){
   const gate=rings[c.next]
   if(gate && Math.abs(c.x-gate.x)<=2.5 && Math.abs(c.z-gate.z)>tolerance(c)){
     if(c.guard){
-      c.guard=false;c.z=gate.z;c.vz=0;c.timer=1;c.next++
+      c.guard=false;if(c.streak<5)c.streak=0;c.passenger=0;c.z=gate.z;c.vz=0;c.timer=1;c.next++
     }else c.status='crash'
     c.hits++
   }
-  if(gate && gate===rings[c.next] && c.x>gate.x+2.5)c.next++
+  if(gate && gate===rings[c.next] && c.x>gate.x+2.5){
+    c.next++;c.streak++
+    if(c.passenger===c.next){c.delivered=true;c.passenger=0}
+  }
   if(c.x>=routeLength(c)){c.x=routeLength(c);c.status='won'}
   else if(!c.fuel)c.status='empty'
   if(c.status!=='running')c.v=0
@@ -909,7 +959,7 @@ function rewind(player,c){
   return true
 }
 
-return {magnet,award,skipCoin,windowGT,rings,glide,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,roadPay,purchase,catalog,height,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
+return {magnet,award,skipCoin,windowGT,rings,glide,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,profile,settle,goalMet,roadPay,purchase,catalog,required,height,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
 const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d')
 const saveKey='epoch-road-v1'
 const honors=[
@@ -944,7 +994,7 @@ function earnHonors(p,c){
  if(c.ufo){
   grant('alien',c.next-c.hits)
   if(won)grant('time',p.cycle)
- }else if(c.jet)grant('rocket',c.next)
+ }else if(c.jet){if(c.cycle>=3)grant('rocket',c.next)}
  else{
   grant('steam')
   if(won&&!c.hits)grant('care')
@@ -956,13 +1006,14 @@ function earnHonors(p,c){
 function lapData(id,record,partial=false){
  const valid=record?.id===id&&Number.isSafeInteger(id)&&id>0
  const num=k=>valid&&Number.isSafeInteger(record[k])&&record[k]>=0?record[k]:0
- return {id,course:valid?([3115,1470,0].includes(record.course)?record.course:990):3115,attempts:num('attempts'),distance:num('distance'),ticks:num('ticks'),hits:num('hits'),earned:num('earned'),partial:valid?record.partial===true:partial,done:valid&&record.done===true}
+ return {id,rules:valid?(record.rules===32?32:31):32,course:valid?([3115,1470,0].includes(record.course)?record.course:990):3115,attempts:num('attempts'),distance:num('distance'),ticks:num('ticks'),hits:num('hits'),earned:num('earned'),partial:valid?record.partial===true:partial,done:valid&&record.done===true}
 }
 function bankRun(p,c,coins){
  if(c.counted||!c.ticks||p.lap.done)return
  c.counted=true
  const s=p.lap
  if(s.course!==3115)s.course=s.attempts?0:3115
+ if(!s.attempts)s.rules=32
  s.attempts++
  s.distance+=Math.floor(c.x)
  s.ticks+=c.ticks
@@ -1005,11 +1056,17 @@ function colors(i){
 function load(){
  let data=window.initialProfile
  if(!data)try{data=JSON.parse(localStorage.getItem(saveKey))}catch{}
+ if(data&&data.schema!==32)try{
+  if(!localStorage.getItem(saveKey+'-before32'))localStorage.setItem(saveKey+'-before32',JSON.stringify(data))
+ }catch{}
  return normalizeGame(data)
 }
 function normalizeGame(data){
  const p=profile(data)
- p.skills=Number.isInteger(data?.skills)&&data.skills>=0&&data.skills<512?data.skills:0
+ p.schema=32
+ p.legacyFlight=data?.schema===32?!!data.legacyFlight:!!(p.unlocked||p.cycle>1)
+ p.goals=Number.isInteger(data?.goals)?data.goals&4095:0
+ p.skills=Number.isInteger(data?.skills)&&data.skills>=0&&data.skills<4096?data.skills:0
  p.aimLessons=Number.isInteger(data?.aimLessons)?Math.max(0,Math.min(3,data.aimLessons)):0
  p.album=Number.isInteger(data?.album)&&data.album>=0&&data.album<=63?data.album:0
  p.honors=restoreHonors(data,p)
@@ -1037,7 +1094,10 @@ function cropCircles(c,dt){
   const d=c.z-f.z
   const inside=c.activeBeam&&d>=.8&&d<=reach&&Math.abs(c.x-f.x)<=halfWidth(c,d)
   f.p=inside?Math.min(1,f.p+dt/.36):0
-  if(f.p>=1){f.done=true;f.at=c.ticks;c.bonus+=10}
+  if(f.p>=1){
+   if(f.tourist)c.passenger=c.next+1
+   else if(!f.drawing)c.cows++
+   f.done=true;f.at=c.ticks;c.bonus+=10}
  }
 }
 function tractor(c,held,dt){
@@ -1049,7 +1109,7 @@ function tractor(c,held,dt){
  }else if(held){
   c.heat=Math.min(1,c.heat+dt/2.4)
   c.activeBeam=c.heat<1
-  if(!c.activeBeam)c.locked=true
+  if(!c.activeBeam){c.locked=true;if(c.cows<2)c.cows=0}
  }else c.heat=Math.max(0,c.heat-dt/coolTime(c))
  cropCircles(c,dt)
  for(const coin of c.drops){
@@ -1092,7 +1152,7 @@ function airContact(c){
   cap.broken=cap.charge>=cap.need
   if(!cap.broken&&dx>=-halfWidth(c,reach))return
  }
- if(cap.broken)c.capGold+=cap.gold
+ if(cap.broken){c.capGold+=cap.gold;if(c.jet){c.shot=true;if(c.grab)c.doubleHit=true}}
  c.capAt=c.ticks
  c.capIndex++
 }
@@ -1162,7 +1222,9 @@ function route(c,random=Math.random){
   drop(hazards.at(-1)+36,5.9)
   drop(612,5.9)
  }
- return {artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
+ return {streak:0,cows:0,far:0,doubleHit:false,shot:false,grab:false,glideTime:0,landed:false,hoops:0,padX:0,delivered:false,passenger:0,warned:0,stop:0,flash:-500,
+ crossings:!c.jet&&!c.ufo&&c.cycle>=4?[hazards[0]+59,hazards[5]+67].map(x=>({x,clear:false})):[],
+ artNotice:"",artTick:-1000,fields:c.ufo&&c.cycle>=2?rings.slice(0,-1).map((g,i)=>({tourist:c.cycle>=4&&(i===2||i===8||i===12),drawing:c.cycle>=3&&i%2===1,x:g.x+23,z:g.z-4.5,p:0,done:false})):[],capsules:armorRoute(c,pick),capIndex:0,capAt:-1000,capGold:0,drops:coins.filter(d=>c.jet||c.ufo||c.cycle<4||[hazards[0]+59,hazards[5]+67].every(x=>d.x<x-36||d.x>x+9)).sort((a,b)=>a.x-b.x),cursor:0,bonus:0,chain:0,longest:0,comboGold:0,brokenAt:-1000,maxAt:-1000,pulseGold:0,fired:-1000,clipped:false,gain:0,lastPickup:-1000}
 }
 // Fixed 120 Hz simulation. One pulse per press, independent of frame rate.
 const chimney=1.3
@@ -1170,7 +1232,15 @@ const steamTicks=c=>48+12*c.parts.steamTime
 const valveTicks=c=>[180,138,102][c.parts.valve]
 const steamRadius=c=>1.45+.4*c.parts.pressure
 function rushReady(c){return c.pressureEnd>c.x&&c.status==='running'}
+function hornTarget(c){
+ return c.crossings?.find(f=>!f.clear&&f.x-c.x<=26+6*c.parts.horn)
+}
 function fireSteam(c){
+ const cow=hornTarget(c)
+ if(cow&&c.status==='running'&&!c.stop){
+  cow.clear=true;cow.at=c.flash=c.ticks;c.warned++;return true
+ }
+ if(c.stop)return false
  if(c.cycle<2)return false
  if(rushReady(c)){
   c.pressureEnd=c.pressureBar=0
@@ -1434,6 +1504,7 @@ function surface(k,t,anchor,road){
 const railLamp={x:48,y:-51}
 function beam(k,jet){
  ctx.save();ctx.translate(jet?54:railLamp.x,jet?-21:railLamp.y)
+ if(!jet&&car.ticks-car.flash<75)ctx.scale(1.6,1.35)
  const glow=ctx.createLinearGradient(0,0,168,0)
  glow.addColorStop(0,jet?'#a2ffffcc':'#fff4a5ed');glow.addColorStop(.55,jet?'#a2ffff52':'#ffca536e');glow.addColorStop(1,'#ffca5300')
  poly(glow,0,-3,168,-12,168,83,0,4)
@@ -1549,7 +1620,10 @@ function wagon(t){
  box(-60,-39,36,2,trim)
  box(-54,-36,25,10,trim,1);box(-53,-35,23,8,ink,1)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 7px Arial'
- ctx.fillStyle='#ffe39b';ctx.fillText('31',-41,-30.5)
+ if(car.cycle>=4)for(const y of [-60,-55]){
+  box(-15,y,11,2,'#ffb242');poly('#ffe07b',-7,y+1,0,y-2,0,y+4)
+ }
+ ctx.fillStyle='#ffe39b';ctx.fillText('32',-41,-30.5)
  poly(ink,-74,-62,-67,-66,-22,-66,-18,-58,-67,-58)
  poly(red,-72,-62,-65,-65,-23,-65,-20,-61)
  box(-71,-62,51,1.6,trim)
@@ -1605,7 +1679,7 @@ function roadster(t,altitude=car.z||0){
  const shadow=style?.[4]||'#9bafbe',time=reduced.matches?0:t
  ctx.save()
  const lift=Math.min(1,altitude/2.6)
- if(lift>0){
+ if(lift>0&&car.cycle>=3){
   for(const [j,x] of [-55,-45,12,27].entries()){
    const len=Math.min(altitude*19,64+8*Math.sin(time*.034+j*1.7)+j%2*9)
    const plume=enamel(-6,len,'#ffffff','#aafaff','#4499ffcc','#756aff00')
@@ -1619,11 +1693,11 @@ function roadster(t,altitude=car.z||0){
  }
  box(-57,-11,112,6,ink,2)
  box(-51,-8,101,2,'#506573',1)
- for(const x of [-55,-45,12,27]){
+ if(car.cycle>=3)for(const x of [-55,-45,12,27]){
   poly('#233448',x-2,-10,x+2,-10,x+3,-5,x-3,-5)
   box(x-2.5,-6,5,1.6,lift?'#e9ffff':'#8798aa')
  }
- const spread=wingTravel(altitude)
+ const spread=car.cycle>=4?wingTravel(altitude):0
  if(spread>0)rearWing(spread,body)
  // Monocoque, long glass canopy and short front overhang.
  ctx.beginPath();ctx.moveTo(-62,-20);ctx.lineTo(-56,-28)
@@ -1742,7 +1816,7 @@ function report(s,finishNow=false){
  el('lapEyebrow').textContent='КРУГ '+String(s.id).padStart(2,'0')+'   /   '+climates[(s.id-1)%5].name.toUpperCase()
  el('recapTitle').textContent=s.done?'Разлом открыт!':'Круг в пути'
  el('lapRoute').textContent=s.done?'3 эпохи · '+(s.course?s.course+' м':'смена трасс'):'Эпох пройдено: '+(player.orbit?2:player.unlocked?1:0)+' из 3'
- if(s.done&&s.id<=2)el('lapRoute').textContent='Дальше · '+lessons[s.id].map(l=>l[0]).join(' / ')
+ if(s.done&&s.id<=3)el('lapRoute').textContent='Дальше · '+lessons[s.id].map(l=>l[0]).join(' / ')
  el('lapDust').innerHTML=finishNow?Array.from({length:38},(_,i)=>'<i style="left:'+((i*37)%100)+'%;top:'+((i*13)%56)+'%;--fall:'+(30+i*9%95)+'px;animation-delay:'+(i%11*.05)+'s;background:'+['#f9ca70','#8bfadd','#fa96be'][i%3]+'"></i>').join(''):''
  el('medalStars').setAttribute('aria-label',s.done?stars+' из 3 звёзд':'Оценка после финиша')
  Array.from(el('medalStars').querySelectorAll('b')).forEach((node,i)=>node.classList.toggle('lit',i<stars))
@@ -1846,7 +1920,7 @@ const clockText=r=>raceTime(r.ticks)+'.'+String(Math.floor(r.ticks%120*100/120))
 function renderBoard(){
  const all=player.history.slice()
  const valid=all.filter(r=>!r.partial&&r.ticks>0)
- const fastest=valid.filter(r=>r.course===3115).sort((a,b)=>a.ticks-b.ticks||rating(b)-rating(a))[0]
+ const fastest=valid.filter(r=>r.rules===32&&r.course===3115&&Math.min(4,r.id)===Math.min(4,player.cycle)).sort((a,b)=>a.ticks-b.ticks||rating(b)-rating(a))[0]
  const mode=el('rankMode').value
  all.sort((a,b)=>mode==='id'?b.id-a.id:
    (Number(a.partial||!a.ticks)-Number(b.partial||!b.ticks))||
@@ -1860,11 +1934,11 @@ function renderBoard(){
  for(const r of all){
   const row=document.createElement('button')
   row.className='record'+(fastest===r?' best':'')
-  row.innerHTML='<span>№ '+r.id+(r.partial?' *':'')+'</span><span>'+clockText(r)+'</span><span>'+'★'.repeat(rating(r))+'<i>'+'★'.repeat(3-rating(r))+'</i></span><span>'+r.hits+' ›</span>'
+  row.innerHTML='<span>№ '+r.id+(r.rules!==32?' · архив':'')+(r.partial?' *':'')+'</span><span>'+clockText(r)+'</span><span>'+'★'.repeat(rating(r))+'<i>'+'★'.repeat(3-rating(r))+'</i></span><span>'+r.hits+' ›</span>'
   row.onclick=()=>{report(r);el('lapArchive').hidden=true}
   list.append(row)
  }
- el('rankNote').textContent=all.length?(all.some(r=>r.course!==3115)?'Рекорд времени — только для новых трасс 3115 м. ':'')+(all.some(r=>r.partial)?'* Неполные круги исключены из рекорда и суммы звёзд. ':'')+'Нажми на строку, чтобы открыть итоги.':'Заверши круг на UFO. Здесь появятся время, звёзды и удары.'
+ el('rankNote').textContent=all.length?'Рекорд V32 для текущего этапа эволюции. '+(all.some(r=>r.partial)?'* Неполные круги исключены из рекорда и суммы звёзд. ':'')+'Нажми на строку, чтобы открыть итоги.':'Заверши круг на UFO. Здесь появятся время, звёзды и удары.'
 }
 el('recordOpen').onclick=()=>{renderBoard();board.showModal();board.scrollTop=0}
 el('rankMode').onchange=renderBoard
@@ -1876,24 +1950,29 @@ const lessons=[
  [['Паровая пушка','Нажми ПАР, когда монета окажется над трубой.'],['Электромагнит','На вершине прыжка нажми МАГНИТ для дальних монет.'],['Захват коров','Держи ЛУЧ над коровой. Отпусти для охлаждения.']],
  [['Паровой рывок','Тормози перед детонатором. На подъёме жми РЫВОК для капсулы.'],['Бронекапсулы','Пробей капсулу кузовом в верхней точке прыжка.'],['Лазерные рисунки','Удерживай ЛУЧ над контуром до завершения рисунка.']]
 ]
+lessons[0][1]=['Радары','Перед радаром тормози до 50 км/ч. Затем снова газ.']
+lessons[1][1]=['Трамплин','На зелёный жми РАМПА, затем МАГНИТ. Без прыжка сработает объезд.']
+lessons[2][1]=['Вертикальные сопла','На зелёный жми BOOST. На вершине прыжка включи магнит.']
+lessons.push([['Живой переезд','Нажми ГУДОК, чтобы корова ушла. Опоздаешь — поезд сам остановится.'],['Планирование','Держи газ в кольце. Отпусти для посадки на бирюзовую полосу.'],['Спасение','Держи ЛУЧ над зелёным маяком и доставь туриста через следующие ворота.']])
+const goals=['3 безопасных детонатора','3 радара до 50 км/ч','5 ворот подряд','3 монеты паром','2 дальние монеты магнитом','2 коровы без перегрева','Серебро или золото рывком','Капсула и магнит за прыжок','1 рисунок','2 гудка вовремя','2 кольца и точная посадка','1 спасённый турист']
 function showEvolution(){
- el('evoLabel').textContent='31 / EVOLUTION   ·   КРУГ '+player.cycle
- el('evoIntro').textContent=player.cycle<3?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. С третьего круга бронекапсулы есть во всех эпохах.'
+ el('evoLabel').textContent='32 / EVOLUTION   ·   КРУГ '+player.cycle
+ el('evoIntro').textContent=player.cycle<4?'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.':'Все способности открыты. За каждую цель +50 один раз при финише.'
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
-  const locked=player.cycle<i+1,active=Math.min(3,player.cycle)===i+1
-  return '<article class="'+(locked?'lock':active?'current':'')+'"><h3>КРУГ 0'+(i+1)+(i===2?'+':'')+'<span>'+(locked?'Закрыто':active?'Сейчас':'Открыто')+'</span></h3>'+rows.map(([title,desc],j)=>{
+  const locked=player.cycle<i+1,active=Math.min(4,player.cycle)===i+1
+  return '<article class="'+(locked?'lock':active?'current':'')+'"><h3>КРУГ 0'+(i+1)+(i===3?'+':'')+'<span>'+(locked?'Закрыто':active?'Сейчас':'Открыто')+'</span></h3>'+rows.map(([title,desc],j)=>{
    const done=player.skills&(1<<(3*i+j))
-   return '<section><b>'+['STEAM','RIFT GT','UFO'][j]+'</b><strong>'+(done?'✓ ':'')+title+'</strong><p>'+desc+'</p></section>'
+   return '<section><b>'+['STEAM','RIFT GT','UFO'][j]+'</b><strong>'+(done?'✓ ':'')+title+'</strong><p>'+desc+'</p><em>'+((player.goals&(1<<(3*i+j)))?'✓ ':'+50 · ')+goals[3*i+j]+'</em></section>'
   }).join('')+'</article>'
  }).join('')
  el('evolution').showModal();el('evolution').scrollTop=0
 }
 function evolutionCue(){
- const era=car.ufo?2:car.jet?1:0, stage=Math.min(3,car.cycle)-1
+ const era=car.ufo?2:car.jet?1:0, stage=Math.min(4,car.cycle)-1
  const bit=1<<(3*stage+era)
  if(player.skills&bit)return
- const complete=stage===0?car.next>car.hits:stage===1?
+ const complete=stage===3?goalMet(car):stage===0?car.next>car.hits:stage===1?
    (car.jet?car.pulseGold>0:car.ufo?car.fields.some(f=>f.done):car.bonus>0):
    (car.jet?car.capGold>0:car.ufo?car.fields.some(f=>f.drawing&&f.done):car.rushHit)
  const msg=el('signal')
@@ -1902,7 +1981,7 @@ function evolutionCue(){
   if(prefs.guide){car.learnedAt=car.ticks;el('combo').textContent='✓ '+lessons[stage][era][0]}
   return
  }
- if(!prefs.guide)return
+ if(!prefs.guide||stage===3||car.jet&&stage===0)return
  const cue=(key,text)=>{msg.textContent=text;msg.classList.add('advice');mark(key)}
  if(!stage){
   if(!era&&hazards[car.next]-car.x>18&&!car.timer)cue('gas','Разгоняйся · на красный тормози до 28 км/ч')
@@ -1935,7 +2014,8 @@ function showMenu(){
     ['Газ →, тормоз ←, пар — пробел. Детонатор ≤ 28 км/ч.','Газ →. Пробел для прыжка, ещё раз для магнита.','Высота ↑ ↓. Держи пробел над монетами и отпускай для охлаждения.'][current]
   if(car.capsules.length)el('rule').textContent=car.jet?'Пробей капсулу на вершине прыжка. Магнит собирает монеты.':car.ufo?'Держи луч на капсуле до заполнения кольца. Отпусти для охлаждения.':'Тормози до 28 км/ч. За детонатором жми РЫВОК на подъёме.'
   if(current===1&&player.cycle===2)el('rule').textContent='Касайся монет кузовом. Дальние притягивай магнитом.'
-  if(player.cycle<=2)el('rule').textContent=lessons[player.cycle-1][current][1]
+  const tier=Math.min(4,player.cycle)-1,index=tier*3+current
+  el('rule').textContent=lessons[tier][current][1]+((player.goals&(1<<index))?'':' · +50 за цель')
   eras.forEach((b,i)=>{
     b.disabled=![true,player.unlocked,player.orbit][i]
     b.setAttribute('aria-pressed',i===current)
@@ -2146,7 +2226,7 @@ function motor(running){
 function ignite(){
  if(!result.hidden||!menu.hidden||car.ufo)return
  if(!car.jet){
-  if(fireSteam(car))fx(car.surge?'boost':'cannon')
+  if(fireSteam(car))fx(car.flash===car.ticks?'whistle':car.surge?'boost':'cannon')
   return
  }
  if(car.z>0){
@@ -2280,7 +2360,7 @@ function openGarage(ended){
     el('details').textContent=car.status==='won'?routeLength(car)+' м · Круг '+player.cycle+' пройден. Улучшения и монеты сохранятся.':(ended?Math.floor(car.x)+' м · ':'')+'Держи ЛУЧ над монетами. После перегрева отпусти и дождись охлаждения.'
   }
   if(!ended&&car.capsules.length&&(car.jet||car.ufo))el('details').textContent=car.jet?'Пролети сквозь капсулу над барьером. Магнит нужен только для монет.':'Удерживай луч на капсуле до заполнения кольца. При разрыве луча захват начинается заново.'
-  if(car.cycle===1&&(!ended||car.status!=='won'))el('details').textContent=lessons[0][car.ufo?2:car.jet?1:0][1]
+  if(car.cycle<=2&&(!ended||car.status!=='won'))el('details').textContent=lessons[car.cycle-1][car.ufo?2:car.jet?1:0][1]
   if(ended){
     const fresh=car.paid?[]:earnHonors(player,car)
     if(fresh.length){
@@ -2292,7 +2372,7 @@ function openGarage(ended){
     const coins=settle(player,car)
     bankRun(player,car,coins)
     rememberLap(player,player.lap)
-    el('breakdown').textContent='За путь '+roadPay(car)+' + золото '+(car.bonus-car.comboGold)
+    el('breakdown').textContent='За путь '+roadPay(car)+' + золото '+(car.bonus-car.comboGold)+(car.goalGold?' · Цель +50':'')
     el('chainReport').textContent='Комбо +'+car.comboGold+' · лучшая серия '+car.longest
     el('capReport').textContent=car.capsules.length?'Капсулы '+car.capsules.filter(d=>d.broken).length+'/3 · +'+car.capGold:''
     el('reward').textContent='+'+coins+' мон.'
@@ -2334,10 +2414,10 @@ function paintParts(){
   row.type='button'
   row.id=i?'buy'+i:'buy'
   row.className='partRow'+(full?' installed':'')
-  const locked=player.cycle<2&&i>=3
+  const locked=player.cycle<required(id)
   row.disabled=locked||full||cost[n]>player.coins
   const amount=full?'✓ Макс.':'● '+cost[n]
-  const subtitle=locked?'С круга 2':full?'Установлено':row.disabled?'Ещё '+(cost[n]-player.coins):'Купить'
+  const subtitle=locked?'С круга '+required(id):full?'Установлено':row.disabled?'Ещё '+(cost[n]-player.coins):'Купить'
   row.innerHTML='<span><strong>'+name+'</strong> <i>'+n+'/'+cost.length+'</i><em>'+benefits[Math.min(n,cost.length-1)]+'</em></span><span class="tag">'+amount+'<em>'+subtitle+'</em></span>'
   const levels=document.createElement('div')
   levels.className='levels'
@@ -2381,6 +2461,20 @@ function jetHud(){
  let state='',note='',key=''
  const {gap,start,end,ideal}=windowGT(car)
  const meters=Math.ceil(gap)+' м'
+ if(car.cycle===1){
+  const slow=car.v<=50/3.6,near=gap<29
+  msg.dataset.phase=near?(slow?'go':'late'):''
+  msg.textContent=near?(slow?'✓ Держи ≤ 50':'Тормози до 50')+' км/ч · '+meters:car.timer>0?car.notice:gap>0?'Радар · ≤ 50 км/ч · '+meters:'Газ до финиша'
+  return near&&!slow?'brake':near?'':'gas'
+ }
+ if(car.cycle===2&&!car.z){
+  const ready=car.status==='running'&&Math.abs(gap-ideal)<=9
+  b.textContent='РАМПА'+(keyboardHints?' · пробел':'')
+  b.disabled=!ready
+  msg.dataset.phase=b.dataset.phase=ready?'go':''
+  msg.textContent=ready?'РАМПА сейчас!':car.timer>0?car.notice:gap>ideal?'Готовь прыжок · '+meters:'Объезд · держи газ'
+  return ready?'boost':'gas'
+ }
  if(car.status==='ready'){
   note=car.cycle<2?'Держи газ · BOOST на зелёный':car.capsules.length?'BOOST · пробей капсулу в прыжке':'Газ → BOOST на зелёный → магнит'
   key='gas'
@@ -2779,7 +2873,12 @@ function indicators(){
   el('gas').textContent=car.ufo?'ВВЕРХ ▲':'ГАЗ  ▶'
   el('brake').textContent=car.ufo?'▼ ВНИЗ':'◀  ТОРМОЗ'
   document.querySelector('header small').textContent=(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+' · КРУГ '+player.cycle+' · '+climates[climateIndex()].name
-  el('boost').hidden=car.cycle<2&&!car.jet
+  el('boost').hidden=car.cycle<2
+  el('signal').removeAttribute('data-goal')
+  if(car.status==='ready'&&!training){
+   const ix=(Math.min(4,car.cycle)-1)*3+(car.ufo?2:car.jet?1:0)
+   el('signal').dataset.goal=(player.goals&(1<<ix)?'✓ ':'+50 · ')+goals[ix]
+  }
   el('fuel').textContent=(car.jet||car.ufo?'ЗАРЯД  ':'УГОЛЬ  ')+Math.ceil(car.fuel)+' / '+car.capacity
   el('panel').classList.toggle('low',car.fuel<20)
   el('coal').style.width=100*car.fuel/car.capacity+'%'
@@ -2827,6 +2926,24 @@ function indicators(){
   if(car.status==='running'){
     evolutionCue()
     if(prefs.guide&&car.ticks-car.learnedAt<135)el('combo').textContent='✓ Освоено'
+  }
+  if(!ended&&car.cycle>=4){
+   const cow=hornTarget(car),msg=el('signal'),b=el('boost')
+   if(cow){
+    b.disabled=!!car.stop;b.dataset.phase='gold';b.textContent='ГУДОК'+(keyboardHints?' · пробел':'')
+    msg.textContent=car.stop?'Автостоп · корова уходит':'Корова на пути · жми ГУДОК'
+    mark(car.stop?'':'boost')
+   }else if(car.ticks-car.flash<90)msg.textContent='Путь свободен · '+car.warned+'/2'
+   if(car.jet&&car.z&&car.vz<=0&&car.hoops>=2&&!car.landed&&car.padX>car.x)msg.textContent=car.glideTime<.32?'Держи газ · планируй':'Отпусти газ · посадка на полосу'
+   if(car.ufo){
+    const f=car.fields.find(f=>f.tourist&&!f.done&&f.x-car.x<18+10*car.parts.rescue&&f.x-car.x> -4)
+    if(f&&f.x-car.x<18){
+     const delta=f.z+4.5-car.z
+     msg.textContent=Math.abs(delta)>1?(delta>0?'Маяк · ▲ выше':'Маяк · ▼ ниже'):'Маяк · держи ЛУЧ · '+Math.floor(f.p*100)+'%'
+    }
+    else if(f&&car.parts.rescue)el('combo').textContent='Маяк '+Math.ceil(f.x-car.x)+' м'
+    if(car.passenger)el('combo').textContent='✓ Турист'
+   }
   }
   if(ended && result.hidden)openGarage(true)
 }
@@ -2886,12 +3003,22 @@ function railSpeed(c){
 function markers(anchor,road){
   for(const d of [...(car.jet?gates:hazards).slice(car.next),routeLength(car)]){
     const x=anchor+(d-car.x)*m
-    if(x>w+4*m)continue
+    if(x>w+(car.jet&&car.cycle===2?55:4)*m)continue
     ctx.save();ctx.translate(x,road(x));ctx.scale(m,m)
     if(d===routeLength(car)){
       box(-.07,-5,.14,5,dark)
       for(let i=0;i<8;i++)for(let j=0;j<4;j++)box(i*.4,-5+j*.4,.41,.41,(i+j)%2?cream:dark)
       dot(0,-5.1,.14,brass)
+    }else if(car.jet&&car.cycle===1){
+      const tint=car.v>50/3.6?'#ff527a':'#57ffe0'
+      box(-.09,-4,.18,4,'#352254')
+      dot(0,-4,1.24,tint);dot(0,-4,1,'#131330')
+      ctx.textAlign='center';ctx.font='bold 1.2px system-ui';ctx.fillStyle='white';ctx.fillText('50',0,-3.6)
+    }else if(car.jet&&car.cycle===2){
+      ctx.translate(-windowGT(car).ideal,0)
+      poly('#45338a',-9,0,9,-2,9,0)
+      poly('#5bffe2',-9,0,9,-2,9,-1.8,-9,.2)
+      for(let i=0;i<4;i++)box(-5+4*i,-.38-.42*i,1,.22,'#ffffce')
     }else if(car.jet){
       ctx.shadowColor='#ff2876';ctx.shadowBlur=16
       for(let j=0;j<6;j++)box(-.45,-3+j*.5,.9,.35,'#ff3474',.08)
@@ -2968,6 +3095,27 @@ function draw(t){
   surface(k,t,anchor,road)
   headlights(k,anchor,y,road)
   markers(anchor,road)
+  if(car.jet&&car.cycle>=4){
+   for(const d of gates){
+    const x=anchor+(d-car.x)*m
+    if(x>w+4*m||x< -60*m)continue
+    ctx.save();ctx.translate(x,y);ctx.scale(m,m)
+    ctx.strokeStyle='#59ffda';ctx.lineWidth=.19
+    ctx.beginPath();ctx.ellipse(0,-8.2,1.4,3.2,0,0,Math.PI*2);ctx.stroke()
+    const a=9+5*car.parts.pad
+    box(43-a,-.38,2*a,.38,'#4effcc')
+    for(let j=-a;j<a;j+=2)box(43+j,-.69,.85,.23,'#fff')
+    ctx.restore()
+   }
+  }
+  for(const f of car.crossings){
+   const x=anchor+(f.x-car.x)*m,age=(car.ticks-f.at)/55
+   if(x>w+4*m||x< -5*m||f.clear&&age>=1)continue
+   ctx.save();ctx.translate(x,road(x));ctx.scale(m,m)
+   if(f.clear){ctx.globalAlpha=1-age;ctx.translate(age*3,-Math.sin(age*Math.PI)*1.4)}
+   ctx.translate(0,-1.35);ctx.scale(1.3,1.3)
+   drawCow();ctx.restore()
+  }
   if(car.capsules.length){
     if(car.jet)skyArmor(anchor,m,z=>y-z*m)
     else drawArmor(anchor,road,y)
@@ -3020,7 +3168,7 @@ function schoolPage(title,note,items){
  school.scrollTop=0
 }
 function chooseSchool(){
- schoolPage('Школа пилотов','Здесь можно попробовать все способности заранее. Прогресс и монеты в тренировке не меняются.',drills.map(([name,tip],i)=>[name,tip,()=>practice(i)]))
+ schoolPage('Школа пилотов','Здесь можно попробовать все способности заранее. Прогресс и монеты в тренировке не меняются.',drills.map(([name,tip],i)=>[name,tip,()=>practice(i)]).concat(player.legacyFlight||player.cycle>=3?[['Свободный полёт GT','Вся трасса с соплами и твоими улучшениями. Без записи результата.',()=>practice(1,false,true)]]:[]))
 }
 el('release').onclick=showEvolution
 el('evoBack').onclick=()=>el('evolution').close()
@@ -3038,9 +3186,10 @@ function leaveSchool(){
  el('reset').textContent='↻';el('reset').setAttribute('aria-label','Сначала')
  car.counted=true;showMenu()
 }
-function practice(i,retry=false){
+function practice(i,retry=false,free=false){
  const p={...profile(null),cycle:3,jet:i===1,ufo:i===2}
- training={i,retry,movie:training?.movie??movie,previewIndex:artCursor}
+ if(free)p.parts={...player.parts}
+ training={free,i,retry,movie:training?.movie??movie,previewIndex:artCursor}
  school.close();release();menu.hidden=true;movie=-1;acc=0
  document.body.classList.add('training')
  el('reset').textContent='×';el('reset').setAttribute('aria-label','Выйти из обучения')
@@ -3066,11 +3215,18 @@ function lessonReport(miss){
  schoolPage(miss?'Ещё попытка':'Урок пройден!',miss||['Рывок разбил серебро! Для золотой капсулы нужно 44 км/ч.','Барьер позади! Кузов разбил капсулу, магнит собрал золото.','Ворота пройдены, золото и капсула собраны. Корова на борту, рисунок готов!'][i],buttons)
 }
 function trainingRate(){
+ if(training.free)return 1
  if(car.ufo)return car.x<6||car.x>32?.44:.92
  if(car.jet)return car.z?Math.abs(car.vz)<4?.32:.7:windowGT(car).gap<windowGT(car).ideal+9?.25:1
  return car.next?(car.x<185||training.fired?.85:.35):targetGap(car)<7||car.capGold&&car.v>safeSpeed?.28:.9
 }
 function coach(ended){
+ if(training.free){
+  el('garage').hidden=true
+  document.querySelector('header small').textContent='RIFT GT · Свободный полёт'
+  if(ended)schoolPage(car.status==='won'?'Финиш!':'Полёт завершён',Math.floor(car.x)+' м · без записи результата',[['Ещё раз','',()=>practice(1,false,true)]])
+  return
+ }
  if(!car.chain)el('combo').textContent='Тренировка'
  el('garage').hidden=true
  document.querySelector('header small').textContent='УРОК 0'+(training.i+1)+' / '+drills[training.i][0]
@@ -3436,6 +3592,18 @@ function traceDrawing(f,x,y,cx,scale,project){
  }
  ctx.restore()
 }
+function drawCow(){
+  for(const a of [-.77,-.45,.48,.76])box(a,.26,.19,.59,'#182032')
+  oval(0,0,1.2,.72,'#17233c');oval(0,0,1.11,.62,'#fff5dc')
+  oval(-.61,-.16,.38,.41,'#28243a');oval(.24,.27,.29,.29,'#28243a')
+  for(const a of [-1,1]){
+   const u=1+a*.45
+   poly('#ffe590',u,-.65,u+.23*a,-1.2,u-.22*a,-.7)
+   oval(u,-.54,.34,.17,'#382940',a*.22)
+  }
+  oval(1,-.31,.61,.63,'#fff9e8');oval(1,.04,.57,.33,'#ff998c')
+  for(const u of [.78,1.22]){dot(u,-.47,.1,'#191a35');dot(u,.04,.07,'#683743')}
+}
 function meadow(cx,scale,project){
  for(const f of car.fields){
   const x=cx+(f.x-car.x)*scale,y=project(f.z)
@@ -3451,16 +3619,12 @@ function meadow(cx,scale,project){
   ctx.translate((cx-x)/scale*f.p,(project(car.z)-y)/scale*f.p)
   ctx.rotate(-f.p*.65)
   ctx.scale(1-f.p*.42,1-f.p*.42)
-  for(const a of [-.77,-.45,.48,.76])box(a,.26,.19,.59,'#182032')
-  oval(0,0,1.2,.72,'#17233c');oval(0,0,1.11,.62,'#fff5dc')
-  oval(-.61,-.16,.38,.41,'#28243a');oval(.24,.27,.29,.29,'#28243a')
-  for(const a of [-1,1]){
-   const u=1+a*.45
-   poly('#ffe590',u,-.65,u+.23*a,-1.2,u-.22*a,-.7)
-   oval(u,-.54,.34,.17,'#382940',a*.22)
-  }
-  oval(1,-.31,.61,.63,'#fff9e8');oval(1,.04,.57,.33,'#ff998c')
-  for(const u of [.78,1.22]){dot(u,-.47,.1,'#191a35');dot(u,.04,.07,'#683743')}
+  if(f.tourist){
+   ctx.shadowColor='#45ffd0';ctx.shadowBlur=12
+   box(-.36,-.35,.72,1,'#4affbd',.18);dot(0,-.76,.39,'#ffdb9c')
+   for(const j of [-1,1]){box(.2*j-.08,.55,.16,.6,'#91edff');box(.55*j-.09,-.86,.18,.98,'#5efccc')}
+   dot(0,-1.65,.17,'#5affbf')
+  }else drawCow()
   ctx.restore()
  }
 }
@@ -3506,6 +3670,10 @@ function course(t){
   if(car.guard){
    ctx.beginPath();ctx.ellipse(cx,project(car.z),4.1*scale,2.13*scale,0,0,Math.PI*2)
    ctx.fillStyle='#69fff529';ctx.fill();ctx.strokeStyle='#96ffed';ctx.lineWidth=2;ctx.stroke()
+  }
+  if(car.passenger){
+   const bottom=project(car.z)+scale*1.5
+   dot(cx,bottom,scale,'#55ffd890');dot(cx,bottom,scale*.54,'#dcffef')
   }
   saucer(cx,project(car.z),scale/13.6,-car.vz*.039,t,car)
 }
@@ -3574,7 +3742,7 @@ function airship(t,tall){
  ctx.restore()
  dot(9,0,27,ink);dot(9,0,24,gold);dot(9,0,21,ink)
  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4be'
- ctx.font='italic 1000 27px Arial';ctx.fillText('31',8,2)
+ ctx.font='italic 1000 27px Arial';ctx.fillText('32',8,2)
  ctx.shadowColor='#53fff9'
  for(const i of [-76,-63,-48,-33,-23,41,57,72,86]){
   ctx.shadowBlur=7+5*Math.cos(phase*5+i)
