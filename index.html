@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>43 / PARK MODE · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>44 / CHARGING CHALLENGE · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,9 +731,9 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>43 / PARK MODE · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>44 / CHARGING CHALLENGE · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
-<div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -946,7 +946,29 @@ body.parked #result .garageTools :is(#home,#paintOpen),body.parked #skip{min-hei
  body.parked #garage:not([hidden])~#signal{display:none!important}
 }
 </style>
-<dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 43</small>
+<style>
+#result[data-primary]:not([data-primary=again]) .raceActions button#again{background:#24204b;color:#efedff;box-shadow:none;border:1px solid #877da8;font-size:17px;min-height:46px}
+body #result .raceActions button.proceed:is(#orbit,#switch){background:linear-gradient(165deg,#d6fffd,#62ffe2 55%,#36cfff);color:#110e34;border:1px solid white;box-shadow:0 0 14px #38ecff55;font-size:clamp(19px,3vw,24px);min-height:60px;margin:0;font-weight:900}
+#result .raceActions button.proceed~button:not(#again){background:transparent;border:0;box-shadow:none;color:#c7d7ff;font-size:16px;min-height:44px;margin:0}
+@keyframes nextEra{50%{box-shadow:0 0 20px #47edffab;filter:brightness(1.15)}}
+@media(prefers-reduced-motion:no-preference){#result .proceed{animation:nextEra 1.25s ease-in-out 2}}
+body #options #relayOpen{background:linear-gradient(120deg,#3c226a,#19285b);color:#98fff5;border:1px solid #6adfef}
+body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);width:min(480px,94vw);max-height:94dvh;border:1px solid #77fff2;border-radius:22px;padding:20px;overflow:auto;touch-action:pan-y}
+#relayBox::backdrop{background:#060c22d9}
+#relayBox small{color:#79fff1;font-weight:900}
+#relayBox h2{font-size:26px;margin:8px 0}
+#relayBox p{white-space:pre-line;color:#d1d6f8;line-height:1.4;margin:10px 0;font-weight:600}
+#relayBox button{width:100%;min-height:46px;height:auto;padding:10px 4px;font-size:16px;border-radius:12px;background:#231b46;border:1px solid #73659a;margin:4px 0;box-shadow:none}
+#relayBox button[aria-pressed=true]{border-color:#67f8ec;color:#79fff1;background:#12405a}
+#relayBox #relayGo{background:linear-gradient(160deg,#adfff9,#39eaf2);color:#0d1236;font-weight:900}
+#relayBox .choices{display:flex;gap:8px}
+#relayBox #relayPrev{font-size:14px;color:#ffcf78}
+@media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
+</style>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>44 / CHARGING CHALLENGE</small><h2 id="relayTitle"></h2>
+<p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
+<button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
+<dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
 <h2 id="parkTitle"></h2><p id="parkInfo"></p><button id="parkOn"></button><button id="parkOff"></button></dialog>
 <main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
@@ -956,7 +978,7 @@ body.parked #result .garageTools :is(#home,#paintOpen),body.parked #skip{min-hei
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 43</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 44</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1973,6 +1995,74 @@ function missionSchool(c,n,i){
  }
 }
 
+function drawInterceptor(q,t){
+ ctx.save()
+ ctx.scale(.0205,.0205)
+ const night=q.boss,ink='#080e27',blue=night?'#a955ff':'#1461c6',ice=night?'#fc7dff':'#64faff'
+ const gradient=(a,b,...stops)=>{
+  const g=ctx.createLinearGradient(0,a,0,b)
+  stops.forEach((col,i)=>g.addColorStop(i/(stops.length-1),col))
+  return g
+ }
+ const shell=night?gradient(-69,8,'#b0beee','#3d4575','#111936','#323265'):gradient(-65,10,'#fff','#cce3fa','#fff','#6887a6')
+ const glass=gradient(-63,-20,'#8ad8fc','#265583','#101c39','#080c24')
+ const steel=gradient(-27,25,'#e8f3ff','#506d9a','#212c50','#101832')
+ function lit(col,x,y,w,h){
+  ctx.shadowColor=col;ctx.shadowBlur=10
+  box(x,y,w,h,col,h*.4);ctx.shadowBlur=0
+  box(x+1,y+1,w-2,h*.36,'#f7ffff',1)
+ }
+ ctx.rotate(-.025+.012*Math.sin(t*3))
+ // Ion exhaust, rear stabilizer and illuminated chassis.
+ const plume=gradient(3,79,'#efffff','#4ddfffbd','#4965ff00')
+ for(const x of [-95,88]){
+  const len=68+8*Math.sin(t*26+x)
+  poly(plume,x-12,4,x+12,4,x+20,len,x-20,len)
+  poly('#cfffffb0',x-5,6,x+5,6,x,42)
+ }
+ poly(ink,-155,-39,-148,-52,-92,-54,-62,-68,18,-68,89,-37,142,-19,160,-3,145,10,94,13,-114,9,-141,-8)
+ poly(steel,-120,-19,151,-6,134,7,-108,5)
+ lit(ice,-51,2,101,3)
+ poly(shell,-151,-42,-125,-51,-84,-53,-58,-64,17,-65,87,-34,137,-18,155,-4,123,-4,105,-16,66,-14,51,-1,-68,-5,-93,-18,-133,-21)
+ poly(blue,-155,-41,-146,-50,-93,-50,-65,-41,-109,-36)
+ poly('#ffffff',-131,-51,-74,-59,-48,-55,-85,-49)
+ poly(ink,-115,-28,-82,-40,-91,-16,-107,-14)
+ poly('#34496b',-88,-35,-96,-16,-99,-16)
+ // Panoramic canopy, A-pillar, contrasting door stripe.
+ poly(ink,-68,-50,-52,-64,18,-65,94,-31,33,-28,-56,-31)
+ poly(glass,-60,-49,-48,-60,-15,-60,-9,-33,-52,-35)
+ poly(glass,-8,-61,16,-61,81,-34,0,-33)
+ poly('#bafaff80',-6,-60,10,-60,42,-34,27,-34)
+ poly('#e4fcff',-48,-63,17,-64,76,-39,13,-59)
+ poly(blue,-65,-34,66,-31,88,-19,50,-9,-53,-12)
+ poly('#9ef9ff',-65,-34,64,-32,73,-29,-64,-31)
+ for(let i=0;i<3;i++)poly('#fff',-58+i*7,-30,-54+i*7,-30,-61+i*7,-14,-65+i*7,-14)
+ ctx.font='italic 1000 17px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('POLICE',4,-15)
+ poly(ink,96,-24,138,-17,149,-7,118,-9)
+ lit(ice,113,-16,25,5);lit('#ff3355',-145,-38,22,6)
+ poly(steel,-116,-3,-74,-6,-36,0,-67,16,-131,16)
+ poly(blue,-115,2,-64,4,-86,11,-126,11)
+ // Recessed vector thrusters with segmented ceramic rims.
+ for(const x of [-95,88]){
+  ctx.save();ctx.translate(x,0)
+  dot(0,0,28,ink);dot(0,0,25,steel);dot(0,0,21,ink)
+  ctx.shadowColor=ice;ctx.shadowBlur=8;dot(0,0,17,ice);ctx.shadowBlur=0
+  dot(0,0,13,'#142143');dot(0,0,8,'#030c20')
+  for(let j=0;j<3;j++){ctx.rotate(2*Math.PI/3);box(-2,18,4,9,ink)}
+  ctx.restore()
+ }
+ box(-47,-72,71,8,ink,3)
+ const pulse=Math.sin(t*10)
+ lit(pulse<-.15?'#376ed0':'#00cfff',-42,-80,28,9)
+ lit(pulse>.15?'#bd2145':'#ff2050',-10,-80,28,9)
+ if(!reduced.matches){
+  ctx.globalAlpha=.13+.14*Math.abs(pulse)
+  const x=pulse>0?-28:4
+  oval(x,-76,44,3,pulse>0?'#75faff':'#ff5784')
+ }
+ ctx.restore()
+}
+
 function drawMission(cx,s,y){
  const c=car,q=c.mission
  if(!q||c.status!=='running')return
@@ -2061,24 +2151,7 @@ function drawMission(cx,s,y){
    }
    ctx.translate(Math.max(k*3.5,cx-k*(5.4+lift*2)),y-k*(4.15+lift+.25*Math.sin(t*4)))
    ctx.scale(k,k)
-   for(const a of [-1.85,1.85]){
-    poly('#55baff83',a-.28,.28,a+.28,.28,a+.38,1.68+.23*Math.sin(t*23),a-.38,1.68)
-    box(a-.11,.28,.22,.89,'#b8faff')
-   }
-   if(q.boss){
-    poly('#301749',-3,-.2,-3.8,-1.38,-2,-1,1,-1,3.5,-.1)
-    box(-3.75,-1.48,1.36,.16,light)
-   }
-   poly(dark,-3,-.55,-1,-1.1,1,-1.1,1.8,-.6,3,-.4,2.8,.1,-2.7,.1)
-   poly('#a6deff',-.9,-.97,.95,-.97,1.55,-.6,-1.45,-.6)
-   box(-2.8,-.43,5.6,.18,'#fffadd')
-   for(const i of [-1,1]){
-    dot(i*1.85,0,.5,dark);dot(i*1.85,0,.31,'#688cb9');dot(i*1.85,0,.18,dark)
-    ctx.shadowBlur=16;ctx.shadowColor=i<0?scarlet:ice
-    box(i*.37-.32,-1.39,.66,.32,Math.sin(t*14)*i>0?'white':ctx.shadowColor,.09)
-   }
-   ctx.shadowBlur=0
-   ctx.fillStyle=dark;ctx.font='900 .48px sans-serif';ctx.textAlign='center'
+   drawInterceptor(q,t)
    if(q.tunnel){
     ctx.shadowBlur=0
     for(let j=0;j<4;j++){
@@ -2198,7 +2271,14 @@ function drawRisk(cx,s,ground,project){
    if(!a.done&&g<(c.parts.radar?48:31)){
     const y=project(a.z),p=Math.min(g,15),xx=cx+p*s
     ctx.translate(xx,y);ctx.scale(s,s)
-    box(-p,-.09,p,.18,'#ff824890')
+    // Show the impact altitude, with motion towards the player.
+    for(let d=1.4+(reduced.matches?0:c.ticks%24/18);d<p-1;d+=1.34){
+     ctx.globalAlpha=.85-.63*d/p
+     poly('#ffb780',-d-.28,0,-d+.12,-.13,-d+.12,.13)
+    }
+    ctx.globalAlpha=1
+    ctx.beginPath();ctx.arc(0,0,1.15+.65*Math.max(0,p)/15,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-g/30))
+    ctx.strokeStyle=a.laser?mint:'#ffdf99';ctx.lineWidth=.06;ctx.stroke()
     poly('#ff692a92',0,-.8,5,-1.45,.6,.61)
     poly('#ffe769',0,-.4,3.4,-.75,.4,.38)
     glow(0,0,1,amber);poly('#a53339',-.94,-.12,-.5,-.74,.54,-.82,.9,.08,.4,.8,-.61,.55)
@@ -2242,8 +2322,20 @@ function riskLights(cx,s,y){
  const glow=(x,y,r,col)=>{ctx.shadowColor=col;ctx.shadowBlur=10;dot(x,y,r,col)}
  const mint='#46ffe0'
  if(c.ufo){
-  for(const q of [-1,1])poly(amber,q*3,-.4,q*4.6,-1,q*4,.15,q*3,.4)
-  glow(0,1.23,.22,amber)
+  ctx.rotate(-c.vz*.039-.048)
+  const danger=c.risks.find(a=>!a.done&&a.x-c.x<=(c.parts.radar?48:31))
+  const color=danger?(danger.laser?mint:'#ff669e'):'#80feff'
+  ctx.shadowColor=color;ctx.shadowBlur=7;ctx.lineCap='round'
+  for(const side of [-1,1]){
+   ctx.save();ctx.scale(side,1)
+   for(let k=0;k<4;k++){
+    const start=-.65+k*.34
+    ctx.beginPath();ctx.ellipse(0,.13,4.08,1.23,0,start,start+.22)
+    ctx.globalAlpha=reduced.matches?.85:.6+.38*Math.sin(c.ticks*(danger?.11:.045)-k)
+    ctx.lineWidth=.077;ctx.strokeStyle=color;ctx.stroke()
+   }
+   ctx.restore()
+  }
  }else if(c.jet){
   for(let j=0;j<3;j++)box(-4.7+j*.34,-1,.22,.45,c.ticks%54>j*15?red:'#664278')
  }else {ctx.rotate(-angle(c.x,c.fork));glow(-2,-3.35,.2,c.risks.some(r=>r.wait)?red:c.surge?mint:amber)}
@@ -2515,7 +2607,7 @@ function padMove(scope,items,d){
 function padUI(scope,edge,d,t){
  if(scope!==padScope||!padTarget?.isConnected||padTarget.disabled||!padTarget.getClientRects().length||!scope.contains(padTarget)){
   const items=padItems(scope)
-  const first=scope===menu?'play':scope===result?'again':scope===padPause?'padResume':scope.id==='confirm'?'cancel':''
+  const first=scope===menu?'play':scope===result?result.dataset.primary||'again':scope===padPause?'padResume':scope.id==='confirm'?'cancel':''
   padMark(items.find(b=>b.id===first)||items[0])
   padScope=scope
  }
@@ -2812,7 +2904,7 @@ function reset(){
 document.querySelector('#reset').onclick=reset
 window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
-  if(padPause.open)return
+  if(padPause.open||relayBox.open)return
   if(el('invite').open||el('badLink').open||el('mem').open||el('school').open||el('evolution').open)return
   if(training&&e.code==='Escape')return leaveSchool()
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
@@ -3489,7 +3581,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'43 / PARK MODE · 10 LAPS   ·   LAP ':'43 / PARK MODE · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'44 / CHARGING CHALLENGE · 10 LAPS   ·   LAP ':'44 / CHARGING CHALLENGE · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -3952,6 +4044,7 @@ function eraButton(id,num,name){
  el(id).replaceChildren(badge,' '+name+' →')
 }
 function refresh(){
+  const oldNext=result.querySelector('.proceed'),oldLabel=oldNext?.textContent
   const cleared=car.ufo && car.status==='won'
   el('orbit').hidden=!player.orbit || car.ufo && !cleared
   if(cleared)el('orbit').textContent=(window.epochEnglish?'Enter rift · lap ':'В разлом · круг ')+(player.cycle+1)+' · '+climates[player.cycle%5].name+' →'
@@ -3961,6 +4054,7 @@ function refresh(){
   paintParts()
   el('switch').hidden=!player.unlocked || cleared
   eraButton('switch',car.jet?'01':'02',car.jet?'STEAM':'RIFT GT')
+  if(oldNext && car.status==='won' && !car.ufo)oldNext.textContent=oldLabel
   el('part').hidden=false
   result.dataset.era=car.ufo?'orbit':car.jet?'jet':'steam'
   result.querySelector('small').textContent=car.ufo?(window.epochEnglish?'GARAGE / 03':'ГАРАЖ / 03'):car.jet?(window.epochEnglish?'GARAGE / 02':'ГАРАЖ / 02'):(window.epochEnglish?'GARAGE / 01':'ГАРАЖ / 01')
@@ -3990,6 +4084,7 @@ function openGarage(ended){
   }
   if(!ended&&car.capsules.length&&(car.jet||car.ufo))el('details').textContent=car.jet?(window.epochEnglish?'Hit the capsule above the barrier. Magnet attracts nitro.':'Пролети сквозь капсулу над барьером. Магнит притягивает нитро.'):(window.epochEnglish?'Hold beam on the capsule until the ring fills. Breaking the beam resets capture.':'Удерживай луч на капсуле до заполнения кольца. При разрыве луча захват начинается заново.')
   if(car.cycle<=2&&(!ended||car.status!=='won'))el('details').textContent=lessons[car.cycle-1][car.ufo?2:car.jet?1:0][1]
+  const unlockedNow=ended&&car.status==='won'&&!car.ufo&&(car.jet?!player.orbit:!player.unlocked)
   if(ended){
     const fresh=car.paid?[]:earnHonors(player,car)
     if(fresh.length){
@@ -4029,6 +4124,20 @@ function openGarage(ended){
   refresh()
   el('again').textContent=ended?(window.epochEnglish?'New run →':'Новый заезд →'):(window.epochEnglish?'Start →':'На старт →')
   const target=car.status==='won'?(car.jet||car.ufo?'orbit':'switch'):'again'
+  result.dataset.primary=target
+  result.querySelector('.raceActions').prepend(el(target))
+  result.querySelectorAll('.raceActions button').forEach(b=>b.classList.toggle('proceed',b.id===target&&target!=='again'))
+  if(ended&&!(car.ufo&&car.status==='won')){
+   const name=car.jet?'RIFT GT':car.ufo?'UFO':'STEAM'
+   el('again').textContent='↻ '+padCopy('Повторить ','Retry ')+name
+   if(car.status==='won'){
+    const next=car.jet?'UFO':'RIFT GT'
+    el(target).textContent=padCopy('Дальше в ','Next · ')+next+' →'
+    if(unlockedNow)result.querySelector('h2').textContent=padCopy('Открыта эпоха ','Unlocked · ')+next+'!'
+    const alt=el(car.jet?'switch':'orbit')
+    if(!alt.hidden)alt.textContent=car.jet?padCopy('← Назад в STEAM','← Back to STEAM'):padCopy('Выбрать UFO','Choose UFO')
+   }
+  }
   el(target).focus({preventScroll:true})
   if(ended&&player.lap.done)report(player.lap,true)
 }
@@ -4646,7 +4755,10 @@ function indicators(){
   if(car.status==='running'&&car.cycle>=5)choiceHud()
   if((car.cycle>=6||outing?.r)&&!ended)controlHud()
   if(training)return exerciseHud(ended,jetKey)
-  if(outing?.duel){
+  if(outing?.relay){
+   document.querySelector('header small').textContent=relayDriver()+' · '+relayEra()
+   el('gold').textContent='◷ '+relayClock(relay.left-car.ticks)
+  }else if(outing?.duel){
    const d=outing.duel
    document.querySelector('header small').textContent=duelTitle(d)+(window.epochEnglish?' · CHALLENGE':' · ВЫЗОВ')
    if(car.status==='ready'){
@@ -5607,7 +5719,7 @@ function coach(ended){
 function frame(t){
   pollPad()
   if(parkActive)parkPause.disabled=car.status!=="running"||!!padScreen()||movie>=0
-  if(padPause.open){acc=0;last=t;requestAnimationFrame(frame);return}
+  if(padPause.open||relayBox.open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
   const speedScale=training?trainingRate():portalRate()
@@ -5643,6 +5755,9 @@ function frame(t){
     }
     if(active||car.status==='running'){car.ticks++;if(!training&&!outing)paceTick(car);if(!paused)collect(car,beamKeys.size>0);riskStep(car,beamKeys.size>0,inputs.brake.size);missionStep(car,inputs.brake.size);jobTick(car,inputs.brake.size,inputs.gas.size);if(car.ufo)sampleFlight(car)}
     acc-=dt
+    if(outing?.relay&&car.ticks>=relay.left){
+     relayScore(false);requestAnimationFrame(frame);return
+    }
   }
   if(car.mission)missionSound(car,oldTicks)
   if(car.ufo&&car.warpTick!==previousWarp){
@@ -7224,6 +7339,7 @@ function beginOuting(kind,r,name=users.names[uid]){
  mark('');impact=victory=-1e5
 }
 function finishOuting(){
+ if(outing?.relay)return relayScore(false)
  if(outing?.duel)return finishDuel()
  release();motor(false)
  const {kind,r,name}=outing
@@ -7387,9 +7503,102 @@ function enterDuel(){
 }
 
 function exitOuting(){
+ if(outing?.relay)return relayScore(true)
  if(/^#(gt|er)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)
  location.reload()
 }
+const relayBox=el('relayBox'),relayKey=saveKey+'-relay44'
+let relay=null,career=null,minutes=5,people=2
+const relayEra=()=>['STEAM','RIFT GT','UFO'][relay.turn%3]
+const relayDriver=()=>padCopy('Игрок ','Player ')+(relay.turn%relay.people+1)
+function relayClock(t){
+ const s=Math.max(0,Math.ceil(t/120))
+ return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
+}
+function relayChoices(id,values,select){
+ const row=el(id)
+ for(const [v,text] of values){
+  const btn=document.createElement('button')
+  btn.textContent=text
+  btn.onclick=()=>{
+   select(v)
+   for(const b of row.children)b.setAttribute('aria-pressed',String(b===btn))
+  }
+  row.append(btn)
+ }
+ row.firstElementChild.click()
+}
+relayChoices('relayTimes',[5,15,30].map(n=>[n,n+padCopy(' мин',' min')]),v=>minutes=v)
+relayChoices('relayPlayers',[[2,padCopy('Вдвоём','Two players')],[1,padCopy('Один','Solo')]],v=>people=v)
+el('relayOpen').textContent=padCopy('⚡ Эстафета эпох','⚡ Era relay')
+el('relayOpen').onclick=()=>{
+ options.close()
+ el('relaySetup').hidden=false
+ el('relayTitle').textContent=padCopy('Эстафета эпох','Era relay')
+ el('relayDesc').textContent=padCopy('STEAM → RIFT GT → UFO. Меняйтесь после каждого заезда. За метр — 1 очко, за финиш ещё 200. Время идёт только в гонке. Карьера отдельно.','STEAM → RIFT GT → UFO. Swap after each run. Earn 1 point per metre and 200 per finish. Only driving time counts. Career stays separate.')
+ el('relayGo').textContent=padCopy('Старт · STEAM →','Start · STEAM →')
+ el('relayExit').textContent=padCopy('Назад','Back')
+ const prev=readLocal(relayKey,null)
+ el('relayPrev').textContent=prev?padCopy('Последний результат · ','Last score · ')+prev.points+' · '+relayClock(prev.ticks):''
+ relayBox.showModal()
+}
+function relayStart(){
+ if(!relay){
+  career={player,movie}
+  relay={people,turn:0,left:minutes*7200,total:minutes*7200,meters:[0,0],wins:[0,0]}
+ }
+ relayBox.close()
+ outing={kind:'relay',relay:true}
+ const era=relay.turn%3
+ player=normalizeGame({schema:35,coins:0,seen:true,upgraded:true,parts:{tank:1,cell:1},cycle:3,orbit:true,unlocked:true,jet:era===1,ufo:era===2})
+ player.portalLessons=3
+ movie=-1;release();motor(false);menu.hidden=true;result.hidden=true
+ mark('');impact=victory=-1e5;acc=0;last=performance.now()
+ setExitButton(padCopy('Завершить и сохранить счёт','Finish and save score'))
+ Object.assign(car,start())
+ indicators()
+}
+function relaySave(){
+ const points=relay.meters.reduce((a,b)=>a+b)+200*(relay.wins[0]+relay.wins[1])
+ try{
+  localStorage.setItem(relayKey,JSON.stringify({...relay,points,ticks:relay.total-relay.left}))
+  el('relayPrev').textContent=padCopy('Счёт сохранён на этом устройстве','Score saved on this device')
+ }catch{el('relayPrev').textContent=padCopy('Не удалось сохранить счёт','Could not save score')}
+ return points
+}
+function relayScore(stop){
+ if(relayBox.open)return
+ release();motor(false)
+ const i=relay.turn%relay.people
+ relay.meters[i]+=Math.max(0,Math.floor(Math.min(car.x,routeLength(car))))
+ if(car.status==='won')relay.wins[i]++
+ relay.left=Math.max(0,relay.left-car.ticks)
+ relay.turn++
+ relay.done=stop||!relay.left
+ const points=relaySave()
+ el('relaySetup').hidden=true
+ el('relayTitle').textContent=padCopy('Общий счёт · ','Score · ')+points
+ const scores=relay.meters.slice(0,relay.people).map((m,j)=>padCopy('Игрок ','Player ')+(j+1)+' · '+m+padCopy(' м',' m')+' + '+200*relay.wins[j]+ ' = '+(m+200*relay.wins[j]))
+ el('relayDesc').textContent=scores.join('\n')+'\n'+(relay.done?padCopy('Время в гонке · ','Time driven · ')+relayClock(relay.total-relay.left):padCopy('Осталось · ','Remaining · ')+relayClock(relay.left)+(relay.people>1?padCopy(' · Передай управление',' · Pass the controls'):''))
+ el('relayGo').textContent=relay.done?padCopy('Главное меню','Main menu'):relayDriver()+' · '+relayEra()+' →'
+ el('relayExit').textContent=padCopy('Завершить эстафету','End relay')
+ el('relayExit').hidden=relay.done
+ relayBox.showModal()
+ el('relayGo').focus()
+}
+function relayClose(){
+ relayBox.close();el('relayExit').hidden=false
+ if(!relay){el('settings').click();return}
+ player=career.player;movie=career.movie;relay=career=outing=null
+ car.counted=true;setExitButton('');showMenu()
+}
+el('relayGo').onclick=()=>relay?.done?relayClose():relayStart()
+el('relayExit').onclick=relayClose
+relayBox.oncancel=e=>{e.preventDefault();relayClose()}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&outing?.relay&&!relayBox.open)pauseRide(false)
+})
+
 function enterGhost(){
  try{
   const rival=readGhost(location.hash)
