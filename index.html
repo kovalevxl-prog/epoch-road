@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>41 / WORLD TOUR · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>42 / CONTROLLER EDITION · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,9 +731,9 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>41 / WORLD TOUR · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>42 / CONTROLLER EDITION · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
-<div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
+<div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
@@ -877,6 +877,22 @@ body #options{padding:0;overflow:hidden;max-height:94vh;max-height:94dvh}
 #options #langRow button{font:800 15px system-ui;background:transparent;color:#dcd7ff;min-height:44px;border:0;border-radius:9px;box-shadow:none}
 #options #langRow button[aria-pressed=true]{background:linear-gradient(110deg,#82ffdc,#68dcff);color:#131038}
 #options #langRow button:focus-visible{outline:2px solid white}
+
+#padLegend,#padHints{display:none}
+.usingPad #padLegend{display:block;position:absolute;bottom:calc(100% + 9px);left:0;font:800 12px system-ui;color:#baf9ff;white-space:nowrap;background:#090e32ed;border:1px solid #5e749a;padding:5px 10px;border-radius:9px}
+.usingPad #padHints{display:block;font:600 13px/1.4 system-ui;color:#9dfaf3}
+body.usingPad .padFocus{outline:3px solid #fff!important;outline-offset:-3px!important;box-shadow:0 0 0 2px #21dbee,0 0 17px #22dcf48a!important;scroll-margin:7px}
+body.usingPad footer button[data-pad]::before{content:attr(data-pad);font:900 12px system-ui;display:inline-grid;place-items:center;color:white;background:#101638;min-width:22px;height:22px;padding:0 3px;margin-right:6px;border-radius:7px;border:1px solid #adccff;vertical-align:middle}
+body.usingPad footer #boost::before{border-radius:50%;min-width:22px;padding:0;color:#9effea}
+@media(max-width:640px){body.usingPad footer button[data-pad]::before{display:grid;margin:0 auto 1px;width:25px;font-size:10px;height:17px}body.usingPad footer button{font-size:11px}}
+@media(max-height:420px){.usingPad #padLegend{bottom:calc(100% + 4px);font-size:10px;padding:3px 7px}}
+body #padPause{width:min(370px,92vw);border:1px solid #87faff;padding:22px;border-radius:22px;text-align:center;color:#fff;background:linear-gradient(145deg,#252254,#0a0f30);box-shadow:0 18px 64px #000b}
+#padPause::backdrop{background:#04091cc4}
+.padEmblem{color:#74ffef}
+#padPause h2{font:900 italic 24px/1.1 system-ui;margin:8px 0}
+#padPause p{font:500 15px/1.35 system-ui;color:#c8d9fa;margin:12px 0 16px}
+body #padPause button{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:12px;background:#231e47;color:#fff;border:1px solid #9e91ed}
+body #padPause #padResume{background:linear-gradient(120deg,#7affdc,#65dbff);color:#0a1030}
 </style><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
 <path fill="#fff9cc" d="M4 22 43 6 31 42 20 31 14 37 15 27Z"/>
@@ -885,7 +901,7 @@ body #options{padding:0;overflow:hidden;max-height:94vh;max-height:94dvh}
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 41</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 42</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -899,7 +915,7 @@ body #options{padding:0;overflow:hidden;max-height:94vh;max-height:94dvh}
 <path fill="#ff67af" d="M0 66H21V72H0ZM4 78H21V84H4ZM10 90H21V96H10ZM261 66H283V72H261ZM261 78H279V84H261ZM261 90H274V96H261Z"/>
 </g></svg></h1>
 <p id="rule"></p></div>
-  <div class="actions"><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
+  <div class="actions"><span id="padLegend"></span><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>STEAM</span></button>
     <button><b></b><span>RIFT GT</span></button>
@@ -956,7 +972,11 @@ body #options{padding:0;overflow:hidden;max-height:94vh;max-height:94dvh}
   }
  }
 })()
-</script><script type="module">
+</script><dialog id="padPause" aria-labelledby="padReason" aria-describedby="padNote">
+<div class="padEmblem" aria-hidden="true"><svg viewBox="0 0 64 40" width="62" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M17 5H47Q55 5 57 16L60 29Q60 39 52 36L42 28H22L12 36Q3 39 4 29L7 16Q9 5 17 5Z"/><path d="M14 17h10m-5-5v10M42 20h1M48 14h1"/></svg></div>
+<h2 id="padReason"></h2><p id="padNote"></p>
+<button autofocus id="padResume"></button><button id="padHome"></button></dialog>
+<script type="module">
 // Both drawing and hit detection use the same position, including moving rifts.
 function portalTargets(c,p){
  const sign=p.blueTop?1:-1
@@ -2270,30 +2290,222 @@ function jobOverlay(c){
  }
  ctx.restore()
 }
-// Standard controller mapping for the race. Keep touch and keyboard sources independent.
-let padLive=false,padHeld=false
+// One driver at a time. Edges belong to a controller slot, never to the whole browser.
+const padPause=document.getElementById('padPause')
+const padCopy=(ru,en)=>window.epochEnglish?en:ru
+const padSlots=new Map(),padStack=[]
+let driver=null,padHeld=false,padSource=false,padGate=false,padTarget=null,padScope=null
+let padNext=0,padDir='',padProbe=0
+const padText=id=>document.getElementById(id)
+function padScreen(){
+ const top=padStack.filter(d=>d.open).at(-1)
+ return top||document.querySelector('dialog[open]')||(!menu.hidden?menu:!result.hidden?result:null)
+}
+const nativeShow=HTMLDialogElement.prototype.showModal
+// Track modal order for nested screens such as settings → players → transfer.
+for(const dialog of document.querySelectorAll('dialog')){
+ dialog.showModal=function(){
+  nativeShow.call(this)
+  const i=padStack.indexOf(this)
+  if(i>=0)padStack.splice(i,1)
+  padStack.push(this)
+ }
+}
+function padLabel(p){
+ const ps=/054c|sony|playstation|dualshock|dualsense|wireless controller.*054c/i.test(p.id)
+ const xbox=/xbox|045e|xinput/i.test(p.id)
+ const labels=ps?['L2','×','R2','○','PS']:xbox?['LT','A','RT','B','Xbox']:['LT','1','RT','2',padCopy('Геймпад','Gamepad')]
+ ;['brake','boost','gas'].forEach((id,i)=>padText(id).dataset.pad=labels[i])
+ padText('padLegend').textContent=labels[4]+'   ·   '+labels[1]+padCopy(' Выбор · ',' Select · ')+labels[3]+padCopy(' Назад',' Back')
+ padText('padHints').textContent=padCopy('Крестовина или стик — выбор. ','D-pad or stick to move. ')+labels[1]+padCopy(' — действие, ',' for action, ')+labels[3]+padCopy(' — назад. Start — пауза.',' to go back. Start pauses.')
+}
+function padReset(){
+ inputs.gas.delete('pad');inputs.brake.delete('pad')
+ if(padHeld)releaseAction('pad')
+ padHeld=false
+}
+function padMark(b){
+ padTarget?.classList.remove('padFocus')
+ padTarget=b
+ if(!b)return
+ b.classList.add('padFocus')
+ b.focus({preventScroll:true})
+ b.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'})
+}
+function padSwitch(on,p){
+ if(on)padLabel(p)
+ if(on===padSource)return
+ padSource=on
+ document.body.classList.toggle('usingPad',on)
+ if(on){keyboardHints=false;unlockFx()}
+ else{padMark(null);padReset();driver=null}
+ padScope=null
+}
+function otherInput(e){
+ if(e.type==='keydown'&&e.repeat)return
+ if(padSource)padSwitch(false)
+}
+addEventListener('pointerdown',otherInput,true)
+addEventListener('keydown',otherInput,true)
+function pauseRide(lost){
+ if(!padPause.open){
+  if(padScreen()||movie>=0||car.status!=='running')return
+  padReset();release();motor(false);acc=0
+  padPause.showModal()
+ }
+ padText('padReason').textContent=lost?padCopy('Геймпад отключён','Controller disconnected'):padCopy('Пауза','Paused')
+ padText('padNote').textContent=lost?padCopy('Подключи геймпад и нажми кнопку или продолжи с экрана.','Reconnect and press a button or resume on screen.'):padCopy('Время и запас топлива сохранены.','Time and fuel are frozen.')
+ padText('padResume').focus()
+ padGate=true
+}
+function resumeRide(){
+ if(!padPause.open)return
+ padPause.close();padReset();release();padGate=true;last=performance.now();acc=0
+}
+padText('padResume').onclick=resumeRide
+padText('padResume').textContent=padCopy('Продолжить ▶','Resume ▶')
+padText('padHome').textContent=padCopy('Выйти из заезда','Leave run')
+padPause.oncancel=e=>{e.preventDefault();resumeRide()}
+padText('padHome').onclick=()=>{
+ resumeRide()
+ if(training)leaveSchool()
+ else if(outing)exitOuting()
+ else showMenu()
+}
+function dropPad(index){
+ padSlots.delete(index)
+ if(index!==driver)return
+ pauseRide(true);padSwitch(false)
+}
+addEventListener('gamepadconnected',()=>{padProbe=0})
+addEventListener('gamepaddisconnected',e=>dropPad(e.gamepad.index))
+addEventListener('blur',()=>{if(padSource){pauseRide(false);padGate=true}})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&padSource){pauseRide(false);padGate=true}})
+function padRumble(event,amount){
+ if(!padSource||!prefs.buzz||document.hidden)return
+ const power={crash:[180,.8,.65],boost:[90,.22,.5],beam:[55,.1,.27],pickup:[35,.08,.18],cannon:[90,.4,.32]}[event]
+ if(!power)return
+ try{
+  const v=padSlots.get(driver)?.pad.vibrationActuator
+  if(!v?.playEffect)return
+  const scale=event==='crash'?Math.min(1,amount):1
+  v.playEffect('dual-rumble',{duration:power[0],startDelay:0,strongMagnitude:scale*power[1],weakMagnitude:scale*power[2]})?.catch(()=>{})
+ }catch{}
+}
+function padItems(scope){
+ return [...scope.querySelectorAll('button,input,select,summary,textarea,[tabindex="0"]')].filter(b=>!b.disabled&&!b.closest('[hidden],[inert]')&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden')
+}
+function padBack(scope){
+ if(scope===menu)return
+ if(scope===result){if(!padText('home').hidden)showMenu();return}
+ if(scope===padPause){resumeRide();return}
+ if(scope.dispatchEvent(new Event('cancel',{cancelable:true}))&&scope.open)scope.close()
+}
+function padMove(scope,items,d){
+ const b=padTarget
+ if(!b||!items.length)return
+ const step=['left','up','prev'].includes(d)?-1:1
+ if(d==='left'||d==='right'){
+  if(b.type==='range'){
+   b.value=String(+b.value+step*Math.max(+b.step||1,((+b.max||100)-(+b.min||0))/20))
+   b.dispatchEvent(new Event('input',{bubbles:true}));b.dispatchEvent(new Event('change',{bubbles:true}));return
+  }
+  if(b.tagName==='SELECT'){
+   let i=b.selectedIndex+step
+   while(b.options[i]?.disabled)i+=step
+   if(b.options[i]){b.selectedIndex=i;b.dispatchEvent(new Event('change',{bubbles:true}))}
+   return
+  }
+ }
+ let best=null,min=Infinity
+ if(!['prev','next'].includes(d)){
+  const a=b.getBoundingClientRect(),row=d==='left'||d==='right'
+  for(const node of items){
+   if(node===b)continue
+   const r=node.getBoundingClientRect()
+   const dx=r.x+r.width/2-a.x-a.width/2,dy=r.y+r.height/2-a.y-a.height/2
+   const along=step*(row?dx:dy),side=Math.abs(row?dy:dx)
+   if(along<4)continue
+   const score=along+side*2.2
+   if(score<min){best=node;min=score}
+  }
+ }
+ padMark(best||items[(items.indexOf(b)+step+items.length)%items.length])
+}
+function padUI(scope,edge,d,t){
+ if(scope!==padScope||!padTarget?.isConnected||padTarget.disabled||!padTarget.getClientRects().length||!scope.contains(padTarget)){
+  const items=padItems(scope)
+  const first=scope===menu?'play':scope===result?'again':scope===padPause?'padResume':scope.id==='confirm'?'cancel':''
+  padMark(items.find(b=>b.id===first)||items[0])
+  padScope=scope
+ }
+ if(edge(1)){padBack(scope);return}
+ if(edge(0)&&padTarget){padTarget.click();return}
+ if(!d){padDir='';return}
+ if(d!==padDir||t>=padNext){
+  padNext=t+(d===padDir?155:390);padDir=d
+  padMove(scope,padItems(scope),d)
+ }
+}
 function samplePad(p){
- const down=i=>!!p?.buttons[i]?.pressed
- const axis=p?.axes[1]||0
- const axisX=p?.axes[0]||0
- const gas=down(7)||down(12)||down(15)||axis<-.55||axisX>.55
- const brake=down(6)||down(13)||down(14)||axis>.55||axisX<-.55
- inputs.gas[gas?'add':'delete']('pad')
- inputs.brake[brake?'add':'delete']('pad')
- const trigger=down(0)
+ if(!p){padReset();return}
+ const down=i=>p.buttons[i]?.pressed||p.buttons[i]?.value>.45
+ const x=p.axes[0]||0,y=p.axes[1]||0
+ const gas=down(7)||down(12)||down(15)||y<-.55||x>.55
+ const brake=down(6)||down(13)||down(14)||y>.55||x<-.55
+ inputs.gas[gas?'add':'delete']('pad');inputs.brake[brake?'add':'delete']('pad')
+ const trigger=!!down(0)
  if(trigger&&!padHeld)pressAction('pad')
  if(!trigger&&padHeld)releaseAction('pad')
  padHeld=trigger
 }
-window.addEventListener('gamepadconnected',()=>{padLive=true})
-window.addEventListener('gamepaddisconnected',()=>{samplePad(null)})
 function pollPad(){
- if(!padLive)return
- if(document.hidden||!menu.hidden||!result.hidden||movie>=0||document.querySelector('dialog[open]'))return samplePad(null)
- try{samplePad(Array.from(navigator.getGamepads()).find(p=>p?.mapping==='standard'))}
- catch{samplePad(null);padLive=false}
+ const t=performance.now()
+ if(document.hidden||!navigator.getGamepads||!padSlots.size&&t<padProbe)return
+ let pads
+ try{pads=Array.from(navigator.getGamepads()).filter(p=>p&&p.connected!==false&&p.mapping==='standard')}
+ catch{pads=[]}
+ padProbe=t+450
+ for(const i of padSlots.keys())if(!pads.some(p=>p.index===i))dropPad(i)
+ let active
+ for(const p of pads){
+  const prev=padSlots.get(p.index)
+  const keys=p.buttons.map(b=>b.pressed||b.value>.45)
+  const x=p.axes[0]||0,y=p.axes[1]||0
+  const d=keys[4]?'prev':keys[5]?'next':keys[12]?'up':keys[13]?'down':keys[14]?'left':keys[15]?'right':Math.max(Math.abs(x),Math.abs(y))<.55?'':Math.abs(x)>Math.abs(y)?x<0?'left':'right':y<0?'up':'down'
+  const edge=i=>keys[i]&&!prev?.keys[i]
+  const state={keys,d,pad:p,edge}
+  padSlots.set(p.index,{keys,d,pad:p})
+  if(driver===null&&(keys.some((_,i)=>edge(i))||d&&d!==prev?.d)){
+   driver=p.index;padSwitch(true,p)
+   if(padPause.open){
+    padGate=true
+    padText('padReason').textContent=padCopy('Геймпад подключён','Controller connected')
+    padText('padNote').textContent=padCopy('Нажми Start, чтобы продолжить.','Press Start to resume.')
+   }
+  }
+  if(driver===p.index)active=state
+ }
+ if(!active)return
+ const {pad,keys,edge,d}=active,scope=padScreen()
+ if(padGate){padGate=keys.some(Boolean)||!!d;if(padGate)return}
+ if(scope){
+  padReset()
+  if(scope===padPause&&edge(9))return resumeRide()
+  padUI(scope,edge,d,t)
+ }else{
+  if(padScope){padScope=null;padMark(null);padDir='';padHeld=!!keys[0]&&!edge(0)}
+  if(movie>=0){if(edge(0)||edge(9))skip();return}
+  if(edge(9)&&car.status==='running'){pauseRide(false);return}
+  if(car.status==='ready'&&edge(1)){
+   if(training)leaveSchool()
+   else if(outing)exitOuting()
+   else showMenu()
+   return
+  }
+  samplePad(pad)
+ }
 }
-
 function route(c,random=Math.random){
  let raceKey='',rival=null
  const scanners=[]
@@ -2520,6 +2732,7 @@ function reset(){
 document.querySelector('#reset').onclick=reset
 window.onpagehide=window.onblur=document.onvisibilitychange=release
 window.onkeydown=e=>{
+  if(padPause.open)return
   if(el('invite').open||el('badLink').open||el('mem').open||el('school').open||el('evolution').open)return
   if(training&&e.code==='Escape')return leaveSchool()
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open||options.open||el("confirm").open)return
@@ -3196,7 +3409,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'41 / WORLD TOUR · 10 LAPS   ·   LAP ':'41 / WORLD TOUR · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'42 / CONTROLLER EDITION · 10 LAPS   ·   LAP ':'42 / CONTROLLER EDITION · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -3462,6 +3675,7 @@ function steamWhistle(ctx,bus,duration){
  air.start(t);air.stop(end+.43)
 }
 function fx(event,strength=1){
+ padRumble(event,strength)
  if(ac&&musicBus&&prefs.music&&prefs.sfx&&prefs.fxLevel&&['victory','cannon','overheat','crash','memory'].includes(event)){
   const p=musicBus.gain,t=ac.currentTime,level=prefs.musicLevel/100
   p.cancelScheduledValues(t);p.setTargetAtTime(level*.55,t,.03);p.setTargetAtTime(level,t+.23,.13)
@@ -5312,6 +5526,7 @@ function coach(ended){
 
 function frame(t){
   pollPad()
+  if(padPause.open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
   const speedScale=training?trainingRate():portalRate()
