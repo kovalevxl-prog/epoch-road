@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>42 / CONTROLLER EDITION · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>43 / PARK MODE · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,7 +731,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>42 / CONTROLLER EDITION · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>43 / PARK MODE · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -893,7 +893,62 @@ body #padPause{width:min(370px,92vw);border:1px solid #87faff;padding:22px;borde
 #padPause p{font:500 15px/1.35 system-ui;color:#c8d9fa;margin:12px 0 16px}
 body #padPause button{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:12px;background:#231e47;color:#fff;border:1px solid #9e91ed}
 body #padPause #padResume{background:linear-gradient(120deg,#7affdc,#65dbff);color:#0a1030}
-</style><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
+#menu #park,#parkPause{display:none}
+body #parkDialog{width:min(465px,90vw);max-height:92dvh;padding:28px;border:1px solid #72fafa;border-radius:22px;background:linear-gradient(140deg,#242050,#0b102c);color:white}
+#parkDialog small{font-weight:900;color:#75ffff}
+#parkDialog p{font:500 18px/1.5 system-ui;color:#d1daf9}
+#parkDialog button{display:block;width:100%;height:60px;margin-top:12px;border-radius:12px;background:#211e44;border:1px solid #a8b2ff}
+#parkDialog #parkOn{background:#76fafa;color:#111338}
+#parkDialog::backdrop{background:#050929cc}
+@media(min-width:960px) and (min-height:540px) and (orientation:landscape){
+ #menu .actions #park{display:flex;gap:10px;align-items:center;justify-content:center;padding:0 16px;color:#afffff;border-color:#66cde6}
+ #park i{font:900 18px/25px system-ui;border:2px solid;border-radius:7px;width:28px;text-align:center}
+ #park span{font-size:16px}
+ body.parked #menu .actions{gap:10px;bottom:24%}
+ body.parked #menu .actions button{font-size:clamp(17px,1.5vw,23px);height:clamp(60px,9vh,86px);padding:0 18px}
+ body.parked #menu .actions #settings{width:64px;padding:0;font-size:28px}
+ body.parked #menu #park{background:#12404f;color:#86fff1}
+ body.parked #menu nav button{min-height:72px}
+ body.parked #menu nav button b{font-size:15px}
+ body.parked #menu nav button span{font-size:23px}
+ body.parked #menu :is(#release,#chapter,#recordOpen,#awards,#artOpen){min-height:52px;font-size:16px}
+ body.parked footer{left:3%;right:3%;bottom:3%}
+ body.parked footer button{width:29vw;height:clamp(80px,14vh,142px);font-size:clamp(21px,2vw,36px);border-radius:22px}
+ body.parked #panel{width:min(36vw,490px);font-size:16px}
+ body.parked #pace{font-size:15px}
+ body.parked #signal{font-size:18px;white-space:normal;max-width:65vw;width:max-content}
+ body.parked #signal::after{font-size:16px}
+ body.parked header{left:3%;right:3%}
+ body.parked header output{font-size:clamp(20px,2vw,34px)}
+ body.parked #parkPause,body.parked #reset{display:block;width:60px;height:60px;padding:0;border-radius:18px;font-size:25px}
+ body.parked #parkPause{background:#141737;color:#8ffff6;border:2px solid;box-shadow:none}
+ body.parked #parkPause:disabled{visibility:hidden}
+ body.parked #garage{left:3%;min-height:56px;font-size:18px}
+ body.parked #result{width:min(54vw,660px);max-height:94dvh;overflow-y:auto;touch-action:pan-y}
+ body.parked #result :is(button,.partRow),body.parked #options button:not(#optionsClose),body.parked #confirm button{min-height:57px;font-size:18px}
+ body.parked #result #again{font-size:24px;min-height:68px}
+ body.parked #result :is(#details,.partRow em,#breakdown){font-size:16px}
+ body.parked #options{width:min(520px,85vw)}
+ body.parked #options #optionsClose{width:56px;height:56px}
+}
+@media(width:960px){
+ body.parked #menu :is(#artOpen,#recordOpen){top:calc(max(5%,env(safe-area-inset-top)) + 62px)}
+}
+@media(min-width:961px){
+ body.parked #menu #artOpen{top:calc(max(5%,env(safe-area-inset-top)) + 62px)}
+}
+body.parked #result .garageTools :is(#home,#paintOpen),body.parked #skip{min-height:56px;font-size:18px}
+@media(max-height:580px),(max-width:1140px){
+ body.parked #panel{top:86px;left:3%;transform:none;width:38vw;padding:7px 10px}
+ body.parked #stats{font-size:14px}
+ body.parked #garage{top:86px;left:auto;right:3%}
+ body.parked #signal:not(.forkHint){top:86px;right:3%;left:auto;transform:none;max-width:51vw}
+ body.parked #garage:not([hidden])~#signal{display:none!important}
+}
+</style>
+<dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 43</small>
+<h2 id="parkTitle"></h2><p id="parkInfo"></p><button id="parkOn"></button><button id="parkOff"></button></dialog>
+<main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
 <path fill="#fff9cc" d="M4 22 43 6 31 42 20 31 14 37 15 27Z"/>
 <path fill="#55dcff" d="M15 27 43 6 20 31 14 37Z"/>
@@ -901,7 +956,7 @@ body #padPause #padResume{background:linear-gradient(120deg,#7affdc,#65dbff);col
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 42</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 43</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -915,14 +970,14 @@ body #padPause #padResume{background:linear-gradient(120deg,#7affdc,#65dbff);col
 <path fill="#ff67af" d="M0 66H21V72H0ZM4 78H21V84H4ZM10 90H21V96H10ZM261 66H283V72H261ZM261 78H279V84H261ZM261 90H274V96H261Z"/>
 </g></svg></h1>
 <p id="rule"></p></div>
-  <div class="actions"><span id="padLegend"></span><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button></div>
+  <div class="actions"><span id="padLegend"></span><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button><button id="park" aria-pressed="false" aria-haspopup="dialog"><i>P</i><span></span></button></div>
   <nav aria-label="Выбор эпохи">
     <button><b></b><span>STEAM</span></button>
     <button><b></b><span>RIFT GT</span></button>
     <button><b></b><span>UFO</span></button>
   </nav>
 </main>
-<header><section><strong>EPOCH ROAD</strong><small>01 / STEAM</small></section><output>0 м</output><button id="reset" aria-label="Сначала">↻</button></header>
+<header><section><strong>EPOCH ROAD</strong><small>01 / STEAM</small></section><output>0 м</output><button id="parkPause">Ⅱ</button><button id="reset" aria-label="Сначала">↻</button></header>
 
 <div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Время заезда"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div><div id="pace" hidden><b id="delta"></b><b id="target"></b></div></div>
 
@@ -2319,6 +2374,31 @@ function padLabel(p){
  padText('padLegend').textContent=labels[4]+'   ·   '+labels[1]+padCopy(' Выбор · ',' Select · ')+labels[3]+padCopy(' Назад',' Back')
  padText('padHints').textContent=padCopy('Крестовина или стик — выбор. ','D-pad or stick to move. ')+labels[1]+padCopy(' — действие, ',' for action, ')+labels[3]+padCopy(' — назад. Start — пауза.',' to go back. Start pauses.')
 }
+const parkScreen=matchMedia('(min-width:960px) and (min-height:540px) and (orientation:landscape)')
+const parkDialog=padText('parkDialog'),parkButton=padText('park'),parkPause=padText('parkPause')
+let parkEnabled=false,parkActive=false
+function applyPark(){
+ parkActive=parkEnabled&&parkScreen.matches
+ document.body.classList.toggle('parked',parkActive)
+ parkButton.setAttribute('aria-pressed',String(parkActive))
+ parkButton.querySelector('span').textContent=parkActive?padCopy('Обычный экран','Standard view'):padCopy('На стоянке','Park mode')
+}
+padText('parkTitle').textContent=padCopy('На стоянке','Park mode')
+padText('parkInfo').textContent=padCopy('Крупные педали, подсказки и кнопка паузы. В автомобиле играй только на стоянке. Игра не определяет движение машины.','Larger pedals, hints and a pause button. In a vehicle, play only while parked. The game cannot detect vehicle motion.')
+padText('parkOn').textContent=padCopy('Включить до перезагрузки','Enable until reload')
+padText('parkOff').textContent=padCopy('Назад','Back')
+parkPause.setAttribute('aria-label',padCopy('Пауза','Pause'))
+parkButton.onclick=()=>{
+ if(parkEnabled){parkEnabled=false;applyPark()}
+ else parkDialog.showModal()
+}
+padText('parkOn').onclick=()=>{parkEnabled=true;parkDialog.close();applyPark()}
+padText('parkOff').onclick=()=>parkDialog.close()
+parkPause.onclick=()=>pauseRide(false)
+parkScreen.addEventListener('change',()=>{if(parkDialog.open)parkDialog.close();applyPark()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&parkActive&&!padSource)pauseRide(false)})
+applyPark()
+
 function padReset(){
  inputs.gas.delete('pad');inputs.brake.delete('pad')
  if(padHeld)releaseAction('pad')
@@ -3409,7 +3489,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'42 / CONTROLLER EDITION · 10 LAPS   ·   LAP ':'42 / CONTROLLER EDITION · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'43 / PARK MODE · 10 LAPS   ·   LAP ':'43 / PARK MODE · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -5526,6 +5606,7 @@ function coach(ended){
 
 function frame(t){
   pollPad()
+  if(parkActive)parkPause.disabled=car.status!=="running"||!!padScreen()||movie>=0
   if(padPause.open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
