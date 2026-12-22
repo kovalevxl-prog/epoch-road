@@ -1912,7 +1912,7 @@ function missionStep(c,brake){
 }
 function missionName(c){
  const q=c.mission
- return q.boss?(c.ufo?(window.epochEnglish?'GUARDIAN 51':'СТРАЖ 51'):c.jet?(window.epochEnglish?'BLACK PATROL':'ЧЁРНЫЙ ПАТРУЛЬ'):(window.epochEnglish?'RAIL BARON':'БАРОН ПУТЕЙ')):q.farm?(window.epochEnglish?'AREA 51':'ЗОНА 51'):c.ufo?(window.epochEnglish?'DEFENSE':'ЗАЩИТА'):c.jet?(window.epochEnglish?'PATROL':'ПАТРУЛЬ'):(window.epochEnglish?'RAID':'НАЛЁТ')
+ return q.boss?(c.ufo?(window.epochEnglish?'GUARDIAN 51':'СТРАЖ 51'):c.jet?(window.epochEnglish?'BLACK PATROL':'ЧЁРНЫЙ ПАТРУЛЬ'):(window.epochEnglish?'RAIL BARON':'БАРОН ПУТЕЙ')):q.farm?(c.ufo?(window.epochEnglish?'AREA 51':'ЗОНА 51'):c.jet?(window.epochEnglish?'RADIO SILENCE':'РАДИОМОЛЧАНИЕ'):(window.epochEnglish?'DEPOT':'ДЕПО')):c.ufo?(window.epochEnglish?'DEFENSE':'ЗАЩИТА'):c.jet?(window.epochEnglish?'PATROL':'ПАТРУЛЬ'):(window.epochEnglish?'RAID':'НАЛЁТ')
 }
 function missionReport(c){
  const q=c.mission,n=c.ufo&&q.farm?q.signals:q.points
@@ -1973,7 +1973,7 @@ function missionHud(c){
   return show(ground?(window.epochEnglish?'Brake on blue':'Тормози на синей полосе'):(window.epochEnglish?'BOOST or brake on blue':'BOOST или тормози на синей'),jump?'boost':'')
  }
  if(!c.jet&&gap<=25){
-  if(gap>steamWindow(c))return show((q.farm?(window.epochEnglish?'Farm':'Ферма'):(window.epochEnglish?'Raid':'Налёт'))+' · '+Math.ceil(gap)+(window.epochEnglish?' m':' м'))
+  if(gap>steamWindow(c))return show((q.farm?(window.epochEnglish?'Depot':'Депо'):(window.epochEnglish?'Raid':'Налёт'))+' · '+Math.ceil(gap)+(window.epochEnglish?' m':' м'))
   b.disabled=false;b.textContent=(window.epochEnglish?'STEAM':'ПАР');b.dataset.phase='go'
   show(q.farm?(window.epochEnglish?'STEAM · unload':'ПАР · выгрузи груз'):q.boss&&q.count===1?(q.armor?(window.epochEnglish?'STEAM · again!':'ПАР · ещё раз!'):(window.epochEnglish?'STEAM · tap twice':'ПАР · нажми дважды')):(window.epochEnglish?'STEAM · fire back!':'ПАР · огонь назад!'),'boost','go')
  }
@@ -2173,7 +2173,12 @@ function drawMission(cx,s,y){
     box(-.12,0,.24,3,'#ad6c5d')
     box(-1.8,-1.4,3.6,1.9,gold,.2)
     box(-1.64,-1.25,3.28,1.6,dark,.1)
-    ctx.fillStyle=gold;ctx.textAlign='center';ctx.font='900 1.2px system-ui';ctx.fillText('51',0,-.04)
+    // Freight depot: crate and unloading arrow
+    box(-1.39,-1.04,1.39,1.15,gold,.06)
+    box(-1.23,-.89,1.07,.84,dark)
+    poly(gold,-1.23,-.89,-1,-.89,-.16,-.26,-.16,-.05,-.39,-.05,-1.23,-.68)
+    poly(gold,-1.23,-.05,-1,-.05,-.16,-.68,-.16,-.89,-.39,-.89,-1.23,-.26)
+    poly(gold,.68,-1.05,1.03,-1.05,1.03,-.48,1.47,-.48,.85,.15,.24,-.48,.68,-.48)
    }else{
     if(q.boss){
      ctx.scale(1.2,1.2)
@@ -3576,7 +3581,7 @@ lessons.push([
  [(window.epochEnglish?'Patrol':'Патруль'),(window.epochEnglish?'Before the patrol press BOOST or brake on the ground for 0.2 s to enter a tunnel.':'Перед патрулём жми BOOST или тормози 0,2 с на земле для тоннеля.')],
  [(window.epochEnglish?'Intercepted':'Перехват'),(window.epochEnglish?'Once detected, hold BEAM for 0.35 s or dodge after lock-on. Stealth counts too.':'После обнаружения держи ЛУЧ 0,35 с или смени высоту после захвата. Скрытный проход тоже засчитывается.')]
 ],[
- [(window.epochEnglish?'Secret cargo':'Секретный груз'),(window.epochEnglish?'Hold gas to attach the wagon. Tap STEAM at the amber marker to unload.':'Прицепи вагон на газу. У янтарной метки дай пар для выгрузки на ферме.')],
+ [(window.epochEnglish?'Secret cargo':'Секретный груз'),(window.epochEnglish?'Hold gas to attach the wagon. Tap STEAM at the amber crate to unload at the depot.':'Прицепи вагон на газу. У янтарного знака с ящиком нажми ПАР для выгрузки в депо.')],
  [(window.epochEnglish?'Radio silence':'Радиомолчание'),(window.epochEnglish?'Brake for 0.2 s in the blue zone. Stay on the ground until the check ends.':'Проедь по синей полосе с тормозом 0,2 с. Останься на земле до конца проверки.')],
  [(window.epochEnglish?'Farm signals':'Сигналы фермы'),(window.epochEnglish?'Hold BEAM for 0.3 s over the farm to read a signal. Watch the heat.':'Над фермой удерживай ЛУЧ 0,3 с, чтобы считать сигнал. Следи за перегревом.')]
 ],[
@@ -5016,10 +5021,32 @@ function markers(anchor,road){
 function drawTrailer(anchor,road,trainY){
  if(!car.depotPassed){
   const x=anchor+(18-car.x)*m,y=road(x)
-  box(x-1,y-3*m,2,3*m,'#eaab66')
-  box(x-1.4*m,y-4*m,2.8*m,1.85*m,'#1f1530',5)
-  box(x-m,y-3.7*m,2*m,.76*m,'#ffb442',2)
-  for(const n of [-1,1])dot(x+n*.58*m,y-2.65*m,m*.22,'#ffeaaa')
+  // The coupling post stays at 18 m, including on narrow displays.
+  ctx.save()
+  const u=Math.max(.78,Math.min(1.65,m/23)),ink='#160f1d',brass='#ffcf72'
+  ctx.translate(x,y);ctx.scale(u,u)
+  box(-4,-96,8,97,ink,1);box(-2,-87,4,87,'#bd8557')
+  for(const v of [-31,-10])box(-5,v,10,4,ink,1)
+  box(-9,-5,18,5,'#53383a',1)
+  box(-54,-113,108,78,ink,8)
+  box(-51,-110,102,72,brass,6)
+  box(-49,-108,98,68,'#322135',5)
+  for(const j of [-44,44])for(const k of [-102,-46])dot(j,k,1.8,brass)
+  box(-34,-100,68,23,'#a03729',2)
+  box(-37,-103,74,4,brass,1)
+  box(-38,-79,76,4,brass,1)
+  ctx.strokeStyle=brass;ctx.lineWidth=2.3
+  for(const j of [-32,-10,12]){
+   ctx.beginPath();ctx.rect(j,-99,20,20)
+   ctx.moveTo(j,-99);ctx.lineTo(j+20,-79);ctx.moveTo(j,-79);ctx.lineTo(j+20,-99);ctx.stroke()
+  }
+  for(const j of [-23,23]){
+   dot(j,-74,7,ink);dot(j,-74,5,brass);dot(j,-74,2,ink)
+  }
+  box(-38,-68,76,2,'#e4b683')
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4cd'
+  ctx.font='900 17px system-ui';ctx.fillText(window.epochEnglish?'WAGON':'ВАГОН',0,-53,78)
+  ctx.restore()
   return
  }
  if(!car.trailer)return
@@ -5258,7 +5285,7 @@ function draw(t){
   document.body.classList.add('weatherDark')
   if(car.ufo){
     m=Math.min(h/20,w/16)
-    if(car.cycle>=9)valley(t);else space(t,car.x)
+    if(car.cycle>=9)area51Valley(t);else space(t,car.x)
     if(k)box(0,0,w,h,['','#3462904a','#05042066','#89dbff3b','#98228a36'][k])
     if(k===4)lightning(t)
     precipitation(k,t)
@@ -5268,7 +5295,7 @@ function draw(t){
     return
   }
   m=car.jet?gtMeter(car):Math.min(h/23,w/(car.cycle>=6?30:24))
-  if(car.cycle>=9)valley(t);else car.jet?city(t):sky(t)
+  car.jet?city(t):sky(t)
   const anchor=w*(car.jet?.24:car.cycle>=6?.39:.32), y=h*.67
   const axle=(rail(car.x-1.5,car.fork)+rail(car.x+1.5,car.fork))/2
   const road=x=>car.jet?y:y+m*(axle-height(car.x+(x-anchor)/m))
@@ -5937,7 +5964,7 @@ function ridge(x){
  return z
 }
 // Painted in three independently scrolling layers. No external assets or network calls.
-function valley(t){
+function area51Valley(t){
  const x=car.x,H=h*.677,S=Math.min(h/310,w/510),night=!car.jet
  const osc=reduced.matches?0:t/1000
  const bg=ctx.createLinearGradient(0,0,0,H+40)
