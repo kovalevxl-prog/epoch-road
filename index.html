@@ -1996,69 +1996,75 @@ function missionSchool(c,n,i){
 }
 
 function drawInterceptor(q,t){
+ // V44-SKIMMER
  ctx.save()
  ctx.scale(.0205,.0205)
- const night=q.boss,ink='#080e27',blue=night?'#a955ff':'#1461c6',ice=night?'#fc7dff':'#64faff'
- const gradient=(a,b,...stops)=>{
+ ctx.rotate(.018*Math.sin(t*3))
+ const night=q.boss,ink='#060e21',ice=night?'#e993ff':'#65faff'
+ const grad=(a,b,...stops)=>{
   const g=ctx.createLinearGradient(0,a,0,b)
-  stops.forEach((col,i)=>g.addColorStop(i/(stops.length-1),col))
+  stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c))
   return g
  }
- const shell=night?gradient(-69,8,'#b0beee','#3d4575','#111936','#323265'):gradient(-65,10,'#fff','#cce3fa','#fff','#6887a6')
- const glass=gradient(-63,-20,'#8ad8fc','#265583','#101c39','#080c24')
- const steel=gradient(-27,25,'#e8f3ff','#506d9a','#212c50','#101832')
- function lit(col,x,y,w,h){
-  ctx.shadowColor=col;ctx.shadowBlur=10
-  box(x,y,w,h,col,h*.4);ctx.shadowBlur=0
-  box(x+1,y+1,w-2,h*.36,'#f7ffff',1)
+ const armor=night?grad(-60,14,'#afbee0','#514a79','#24203f','#514372'):grad(-55,16,'#fff','#b9d3eb','#f7fcff','#869eb9')
+ const paint=grad(-45,6,night?'#d373ff':'#42b9ff',night?'#6d36c6':'#1256ac','#15285a')
+ const glass=grad(-61,-24,'#81c7db','#224d68','#0a203b','#050e24')
+ const alloy=grad(-21,16,'#92abc6','#415476','#19213b','#050b1c')
+ function strip(col,x,y,w,h){
+  ctx.shadowColor=col;ctx.shadowBlur=9;box(x,y,w,h,col,h*.32);ctx.shadowBlur=0
+  box(x+1,y+.7,w-2,h*.31,'#fff',.6)
  }
- ctx.rotate(-.025+.012*Math.sin(t*3))
- // Ion exhaust, rear stabilizer and illuminated chassis.
- const plume=gradient(3,79,'#efffff','#4ddfffbd','#4965ff00')
- for(const x of [-95,88]){
-  const len=68+8*Math.sin(t*26+x)
-  poly(plume,x-12,4,x+12,4,x+20,len,x-20,len)
-  poly('#cfffffb0',x-5,6,x+5,6,x,42)
- }
- poly(ink,-155,-39,-148,-52,-92,-54,-62,-68,18,-68,89,-37,142,-19,160,-3,145,10,94,13,-114,9,-141,-8)
- poly(steel,-120,-19,151,-6,134,7,-108,5)
- lit(ice,-51,2,101,3)
- poly(shell,-151,-42,-125,-51,-84,-53,-58,-64,17,-65,87,-34,137,-18,155,-4,123,-4,105,-16,66,-14,51,-1,-68,-5,-93,-18,-133,-21)
- poly(blue,-155,-41,-146,-50,-93,-50,-65,-41,-109,-36)
- poly('#ffffff',-131,-51,-74,-59,-48,-55,-85,-49)
- poly(ink,-115,-28,-82,-40,-91,-16,-107,-14)
- poly('#34496b',-88,-35,-96,-16,-99,-16)
- // Panoramic canopy, A-pillar, contrasting door stripe.
- poly(ink,-68,-50,-52,-64,18,-65,94,-31,33,-28,-56,-31)
- poly(glass,-60,-49,-48,-60,-15,-60,-9,-33,-52,-35)
- poly(glass,-8,-61,16,-61,81,-34,0,-33)
- poly('#bafaff80',-6,-60,10,-60,42,-34,27,-34)
- poly('#e4fcff',-48,-63,17,-64,76,-39,13,-59)
- poly(blue,-65,-34,66,-31,88,-19,50,-9,-53,-12)
- poly('#9ef9ff',-65,-34,64,-32,73,-29,-64,-31)
- for(let i=0;i<3;i++)poly('#fff',-58+i*7,-30,-54+i*7,-30,-61+i*7,-14,-65+i*7,-14)
- ctx.font='italic 1000 17px system-ui';ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText('POLICE',4,-15)
- poly(ink,96,-24,138,-17,149,-7,118,-9)
- lit(ice,113,-16,25,5);lit('#ff3355',-145,-38,22,6)
- poly(steel,-116,-3,-74,-6,-36,0,-67,16,-131,16)
- poly(blue,-115,2,-64,4,-86,11,-126,11)
- // Recessed vector thrusters with segmented ceramic rims.
- for(const x of [-95,88]){
-  ctx.save();ctx.translate(x,0)
-  dot(0,0,28,ink);dot(0,0,25,steel);dot(0,0,21,ink)
-  ctx.shadowColor=ice;ctx.shadowBlur=8;dot(0,0,17,ice);ctx.shadowBlur=0
-  dot(0,0,13,'#142143');dot(0,0,8,'#030c20')
-  for(let j=0;j<3;j++){ctx.rotate(2*Math.PI/3);box(-2,18,4,9,ink)}
-  ctx.restore()
- }
- box(-47,-72,71,8,ink,3)
+ // A continuous cushion of light below the keel and a horizontal tail jet.
+ const power=.7+.1*Math.sin(t*9)
+ ctx.globalAlpha=power
+ poly(grad(9,49,ice,'#469fff4d','#469fff00'),-102,9,106,9,124,49,-131,49)
+ const jet=ctx.createLinearGradient(-187,0,-113,0)
+ jet.addColorStop(0,'#5599ff00');jet.addColorStop(1,ice)
+ poly(jet,-117,-20,-117,-6,-188,-7,-180,-15)
+ ctx.globalAlpha=1
+ // Aft boom, dark armored keel and far nose blade.
+ poly(ink,-159,-43,-133,-54,-82,-55,-53,-67,11,-66,56,-55,111,-33,150,-21,165,-5,149,10,94,16,66,12,-68,12,-118,3,-130,-12,-128,-27,-158,-34)
+ poly(alloy,-127,-24,143,-18,157,-5,138,5,83,11,-88,6,-119,-5)
+ poly(armor,25,-59,107,-35,148,-21,160,-9,133,-15,81,-23)
+ poly(ink,81,-30,146,-19,157,-9,114,-15)
+ strip(ice,137,-16,15,3)
+ poly(armor,-155,-42,-114,-51,-87,-52,-56,-64,8,-63,60,-47,106,-23,135,-14,150,-2,109,5,60,0,-67,-2,-124,-26)
+ poly(paint,-158,-41,-130,-51,-99,-51,-73,-42,-119,-33,-158,-36)
+ strip('#ff234d',-150,-37,22,4)
+ // Deep ram intake with slanted vanes.
+ poly(ink,-120,-29,-72,-43,-56,-32,-77,-8,-105,-16)
+ for(let i=0;i<3;i++)poly('#567696',-108+i*9,-29-i*2,-104+i*9,-30-i*2,-96+i*9,-18,-99+i*9,-19)
+ poly(armor,-124,-26,-97,-16,-72,-13,-57,-4,-106,-9)
+ poly('#f0fcff',-121,-48,-74,-56,-53,-53,-89,-48)
+ // Long tinted canopy with a narrow, swept central pillar.
+ poly(ink,-66,-47,-46,-62,9,-63,49,-54,112,-24,39,-24,-52,-30)
+ poly(glass,-59,-47,-44,-59,-10,-59,-1,-30,-50,-34)
+ poly(glass,-4,-60,10,-60,46,-52,103,-26,5,-30)
+ poly('#b5faff50',-2,-59,11,-59,43,-29,27,-30)
+ poly('#b5faff33',23,-56,29,-55,63,-28,57,-28)
+ poly('#dbffff',-59,-61,-43,-66,12,-65,48,-55,8,-60,-43,-61)
+ poly(paint,-69,-45,-52,-32,44,-30,95,-22,57,-6,-52,-9)
+ poly(ice,-53,-33,46,-31,67,-27,-52,-31)
+ for(let i=0;i<3;i++)poly('#e3faff',-45+i*7,-29,-41+i*7,-29,-48+i*7,-12,-52+i*7,-12)
+ ctx.fillStyle='white';ctx.font='italic 1000 17px system-ui';ctx.textAlign='center';ctx.fillText('POLICE',9,-14)
+ // Swept wing and recessed drive slot, no wheel arches or exposed fans.
+ poly(ink,-62,-12,-16,-6,-88,21,-148,17,-103,1)
+ poly(armor,-62,-10,-24,-6,-89,16,-140,14,-99,0)
+ poly(paint,-101,1,-62,3,-89,13,-136,13)
+ poly(ice,-133,11,-87,11,-90,13,-138,13)
+ strip(ice,-44,5,95,3)
+ poly(ink,48,-6,74,-26,107,-25,139,-13,158,0,132,12,73,17,47,11)
+ poly(armor,47,-8,73,-27,107,-24,135,-14,153,-2,125,-6,90,-12,65,-5)
+ poly(alloy,55,-2,84,-12,143,-3,125,6,75,13,49,9)
+ poly(ink,68,1,92,-7,135,-2,114,5,72,8)
+ poly(ice,88,-9,137,-4,142,0,128,4,131,0,87,-5)
+ strip('#ff375f',61,-14,17,3)
+ strip(ice,74,10,32,3)
+ box(-42,-70,64,6,ink,2)
  const pulse=Math.sin(t*10)
- lit(pulse<-.15?'#376ed0':'#00cfff',-42,-80,28,9)
- lit(pulse>.15?'#bd2145':'#ff2050',-10,-80,28,9)
- if(!reduced.matches){
-  ctx.globalAlpha=.13+.14*Math.abs(pulse)
-  const x=pulse>0?-28:4
-  oval(x,-76,44,3,pulse>0?'#75faff':'#ff5784')
+ for(let i=0;i<3;i++){
+  strip(pulse<-.15?'#2677cc':'#00cfff',-39+i*10,-77,9,8)
+  strip(pulse>.15?'#bd2145':'#ff2050',-7+i*10,-77,9,8)
  }
  ctx.restore()
 }
