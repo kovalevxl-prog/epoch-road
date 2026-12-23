@@ -758,7 +758,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </div>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>55 / FLOW · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>56 / NEON · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -794,7 +794,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>55 / FLOW · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>56 / NEON · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1029,7 +1029,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>55 / FLOW</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>56 / NEON</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -1049,7 +1049,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 55</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 56</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -4161,10 +4161,10 @@ function roadster(t,altitude=car.z||0,paint,vehicle=car){
 // Each entry is an era-specific backdrop. Weather and game rules remain independent.
 const landscapes=[
  ['Заводская долина','Дождливый порт','Часовой город','Белый перевал','Долина смерчей','Золотые мельницы','Виадук','Закатная бухта','Полярное сияние','Цитадель'],
- ['Неоновый центр','Док № 2','Лунный квартал','Ледяные шпили','Энергосеть','Солнечная арка','Маглев','Орбитальный лифт','Купола','Грозовой мост'],
+ ['Неоновый центр','Док № 2','Лунный квартал','Ледяные шпили','Энергосеть','Солнечная арка','Маглев','Орбитальный лифт','Неоновый район','Грозовой мост'],
  ['Кольца Тефии','Две луны','Затмение','Ледяная комета','Глаз бури','Красный гигант','Пояс астероидов','Звёздный ковчег','Ночная ферма','Зона 51'],
  ['Foundry Valley','Rain Harbor','Clocktown','White Pass','Tornado Valley','Golden Mills','Viaduct','Sunset Bay','Aurora','Citadel'],
- ['Neon Core','Dock 02','Moonlight District','Ice Spires','Power Grid','Solar Arch','Maglev','Sky Elevator','Domes','Storm Bridge'],
+ ['Neon Core','Dock 02','Moonlight District','Ice Spires','Power Grid','Solar Arch','Maglev','Sky Elevator','Neon District','Storm Bridge'],
  ['Tethys Rings','Twin Moons','Eclipse','Ice Comet','Storm Eye','Red Giant','Asteroid Belt','Star Ark','Night Farm','Area 51']
 ]
 function worldName(c){
@@ -4324,13 +4324,7 @@ function skylineProps(urban,ms){
     }
     for(let j=0;j<4;j++){oval(0,-272-j*19,113-14*j,19,dark);oval(0,-274-j*19,108-14*j,11,light)}
     box(-14,-620+(T*45)%254,28,36,accent,6);break
-   case 19:
-    for(let j=-1;j<=1;j++){
-     const x=j*196,r=j?101:170
-     dot(x,-132,r,mid);rim(x,-132,r,6,light)
-     for(const k of [.3,.67]){ctx.beginPath();ctx.ellipse(x,-132,r*k,r,0,0,Math.PI*2);ctx.stroke()}
-     box(x-r,-132,2*r,194,dark)
-    }
+
   }
   ctx.restore()
  }
@@ -4799,7 +4793,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'55 / FLOW · 10 LAPS   ·   LAP ':'55 / FLOW · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'56 / NEON · 10 LAPS   ·   LAP ':'56 / NEON · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -7411,7 +7405,122 @@ function frame(t){
 }
 requestAnimationFrame(frame)
 
+// Repeating scenery built once. The road, hints and vehicles use the live canvas.
+function districtTiles(){
+ const W=2048,H=640
+ let seed=91
+ const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+ return [0,1,2].map(layer=>{
+  const tile=document.createElement('canvas');tile.width=W;tile.height=H
+  const g=tile.getContext('2d')
+  const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)}
+  const grad=(y,h,...cs)=>{
+   const f=g.createLinearGradient(0,y,0,y+h)
+   cs.forEach((c,i)=>f.addColorStop(i/(cs.length-1),c));return f
+  }
+  const haze=(x,y,r,color)=>{
+   const f=g.createRadialGradient(x,y,0,x,y,r)
+   f.addColorStop(0,color);f.addColorStop(1,color.slice(0,7)+'00')
+   rect(x-r,y-r,r*2,r*2,f)
+  }
+  const poly=(color,...ps)=>{
+   g.beginPath();for(let i=0;i<ps.length;i+=2)g.lineTo(ps[i],ps[i+1])
+   g.closePath();g.fillStyle=color;g.fill()
+  }
+  if(!layer){
+   rect(0,0,W,H,grad(0,610,'#080e28','#292459','#99436a','#fb815e','#311b50'))
+   haze(1050,387,386,'#ffad68c9');haze(1650,338,350,'#3080d980')
+   for(let i=0;i<190;i++)rect(rand()*W,rand()*380,1+rand(),1,'#ffd3cd70')
+   for(let i=0;i<48;i++)rect(rand()*W,135+rand()*280,50+rand()*300,rand()*4,'#fb96bd12')
+  }
+  const night=['#3c2855','#171932','#090f26'][layer]
+  function tower(x,y,b,neon,hero){
+   const side=Math.round(b*.3)
+   rect(x,y,b,H-y,night)
+   rect(x+b-side,y,side,H-y,'#070f2c66')
+   rect(x,y,b-side,2,neon+'99')
+   rect(x,y,2,H-y,neon+'55')
+   const step=hero?11:8
+   for(let k=y+10;k<H;k+=step){
+    if(rand()<.23)continue
+    for(let j=5;j<b-side-4;j+=7)if(rand()<.62)rect(x+j,k,4,hero?3:2,rand()<.34?'#ffb87b88':neon+'66')
+    if(rand()<.3)rect(x+b-side+3,k,side-6,2,neon+'66')
+   }
+   if(hero){
+    rect(x-6,y+32,b+12,13,'#11132b')
+    rect(x-7,y+35,b+14,3,neon)
+    rect(x+b-side-5,y+46,6,180,'#0d1329')
+    rect(x+b-side-3,y+46,2,155,neon)
+    for(let i=0;i<3;i++){
+     const xx=x+10+12*i,hh=22+rand()*72
+     rect(xx,y-hh,2,hh,night);rect(xx-1,y-hh,4,4,'#ff776f')
+    }
+   }
+  }
+  if(!layer){
+   for(let i=0;i<W;){
+    const b=14+Math.floor(rand()*42),y=260+Math.floor(rand()*175)
+    rect(i+5,y-26,b*.55,30,night)
+    if(rand()<.35)rect(i+9,y-76,2,78,night)
+    tower(i,y,b,'#ffa773',false);i+=b+3
+   }
+   rect(0,240,W,400,grad(240,400,'#f6988300','#fe876d93','#4c2a6a'))
+  }else if(layer===1){
+   for(const [x,y,b,n] of [[16,270,120,0],[146,197,85,1],[239,315,163,0],[454,367,112,0],[608,217,104,1],[705,113,148,1],[850,270,97,0],[989,390,154,0],[1190,300,100,0],[1302,168,140,1],[1480,243,87,1],[1662,325,113,0],[1794,105,110,1],[1917,310,112,0]]){
+    const c=x%3?'#50e5ff':'#ff528f'
+    if(n){
+     poly(night,x,y,x+b*.41,y-40,x+b*.89,y-40,x+b*.89,y,x,y)
+     rect(x+b*.41,y-41,b*.48,2,c)
+     rect(x+b*.83,y-73,3,80,night)
+    }
+    tower(x,y,b,c,n)
+   }
+   for(const [x,y,b] of [[310,355,364],[1392,305,370],[864,421,396]]){
+    rect(x,y,b,20,night);rect(x,y+3,b,2,'#56c7e8')
+    for(let j=5;j<b-10;j+=14)rect(x+j,y+9,8,3,'#ffc687aa')
+   }
+   for(const [x,y,c] of [[728,182,'#ff387f'],[1317,230,'#53dcff'],[1814,170,'#ff794c']]){
+    haze(x+30,y+92,159,c+'64')
+    rect(x-5,y-5,72,197,'#0b1029');rect(x,y,62,187,c)
+    rect(x+3,y+3,56,181,'#201434')
+    g.save();g.shadowBlur=12;g.shadowColor=c;g.fillStyle=c;g.font='bold 42px sans-serif';g.textAlign='center'
+    Array.from(x===728?'夜行':x===1317?'電光':'未来').forEach((v,i)=>g.fillText(v,x+31,y+56+53*i))
+    g.font='bold 16px monospace';g.fillText('ER–09',x+31,y+159);g.restore()
+    for(let j=6;j<184;j+=5)rect(x+2,y+j,58,1,'#080c293d')
+   }
+   rect(0,320,W,320,grad(320,320,'#52388a00','#8a4d8888','#255f8588'))
+  }else{
+   for(let i=0;i<W;){
+    const b=36+Math.floor(rand()*96),y=Math.floor(433+rand()*135)
+    rect(i+8,y-18,b*.43,20,night)
+    tower(i,y,b,i%2?'#27758c':'#974571',false);i+=b+2
+   }
+   rect(0,415,W,225,grad(415,225,'#0d0e2a00','#090e28d9'))
+  }
+  return tile
+ })
+}
+let districtCache
+function neonDistrict(t){
+ const tiles=districtCache??=districtTiles()
+ const s=h/950
+ for(let i=0;i<3;i++){
+  const tile=tiles[i],width=tile.width*s
+  const offset=(car.x*[1.2,4.6,10][i]*s)%width
+  for(let x=-offset;x<w;x+=width)ctx.drawImage(tile,x,0,width+.6,Math.ceil(tile.height*s))
+  if(i===0){
+   for(let j=0;j<4;j++){
+    const x=((j*.31+(reduced.matches?0:t*.000023)*(j%2?-1:1))%1.2+1.2)%1.2*w-.1*w
+    const y=h*(.19+j*.055)
+    box(x,y,(j%2?1:-1)*s*53,1,'#84d7ff55')
+    box(x-7*s,y-2*s,15*s,4*s,'#151734');dot(x,y,1.6,'#ffd9a4')
+   }
+  }
+ }
+}
+
 function city(t){
+  if(car.cycle===9)return neonDistrict(t)
   const u=Math.min(w,h),g=ctx.createLinearGradient(0,0,0,h*.68)
   const k=climateIndex(),cl=climates[k]
   if(k){g.addColorStop(0,cl.sky[0]);g.addColorStop(.62,cl.sky[1]);g.addColorStop(1,cl.sky[2])}else{
