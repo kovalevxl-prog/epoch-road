@@ -758,7 +758,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </div>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>52 / FINAL CONTACT · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>53 / INTERCEPT · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -794,7 +794,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>52 / FINAL CONTACT · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>53 / INTERCEPT · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1029,7 +1029,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>52 / FINAL CONTACT</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>53 / INTERCEPT</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -1049,7 +1049,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 52</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 53</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1171,7 +1171,7 @@ const routeLength=c=>c.jet?1300:c.ufo?1150:665
 const finish=665, hazards=[70,155,240], safeSpeed=28/3.6
 const burn=1.16, largeTank=140
 function newRun(capacity=100){
-  return {rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,splits:[0],centers:0,score:null,refilled:0,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
+  return {heartTick:null,rushHold:0,shortTap:-500,learnedAt:-1000,rushHit:false,usedRush:-1,pressureBar:0,pressureEnd:0,surge:0,paid:false,x:0,v:0,capacity,splits:[0],centers:0,score:null,refilled:0,fuel:capacity,status:'ready',next:0,hits:0,notice:'',timer:0}
 }
 function update(car,gas,brake,dt){
   if(car.status==='ready' && gas && !brake)car.status='running'
@@ -1191,6 +1191,7 @@ function update(car,gas,brake,dt){
   const fork=car.fork
   if(fork&&!fork.chosen)fork.upper=!!gas&&!brake
   step(car,gas,brake,dt)
+  if(car.x>=427&&car.heartTick==null)car.heartTick=car.ticks
   if(car.cycle>=6&&!car.depotPassed&&car.x>=18){
    car.depotPassed=true;car.trailer=!!gas&&!brake
   }
@@ -1918,6 +1919,7 @@ function makeMission(c,scanners,zones){
 function resolveAttack(c,ok,note,loss=0){
  const q=c.mission
  if(!q||q.count>=q.total)return
+ q.flyby=ok&&q.boss&&c.ufo&&q.rocket&&!q.rocket.decoy&&q.rocket.charge<42?q.rocket:null
  q.discharge=ok&&q.boss&&c.ufo&&(q.rocket?.decoy||q.rocket?.charge>=42)?q.rocket:null
  q.defenses??=[];q.defenses.push(ok)
  q.at=c.ticks;q.count++;q.ok=ok;q.streak=0;q.tunnel=false;q.rocket=null
@@ -1933,7 +1935,7 @@ function resolveAttack(c,ok,note,loss=0){
 }
 function fireMissile(c){
  const q=c.mission
- q.discharge=null
+ q.flyby=null; q.discharge=null
  if(q.flare&&q.direct.length&&!q.practice){
   q.flare=false;q.rocket={at:c.ticks,z:c.z,charge:0,lock:0,decoy:true};return
  }
@@ -2072,7 +2074,9 @@ function missionStep(c,brake){
    if(age>=60)resolveAttack(c,true,window.epochEnglish?'Flare diverted orb':'Ловушка отвела шар')
    return
   }
-  if(age<30)r.z+=(c.z-r.z)*.18
+  if(q.boss&&!outing?.duel?.oldAim&&!r.decoy){
+   if(r.lock===0||age<30)r.z=c.z
+  }else if(age<30)r.z+=(c.z-r.z)*.18
   r.charge=c.activeBeam?r.charge+1:0
   if(r.charge>=42){
    resolveAttack(c,true,q.boss?(window.epochEnglish?'Orb shattered':'Шар разбит'):(window.epochEnglish?'Missile down':'Ракета сбита'))
@@ -2425,6 +2429,11 @@ function drawFireRock(t){
 function guardianShot(cx,s,project){
  const c=car,q=c.mission
  if(!q?.boss||c.status!=='running')return
+ if(q.flyby&&c.ticks-q.at<42){
+  const pass=(c.ticks-q.at)/42
+  plasmaOrb(cx-(cx+s*2)*pass,project(q.flyby.z)+pass*s*1.55,s*1.16,reduced.matches?0:c.ticks/120,0,0)
+  return
+ }
  const r=q.rocket||q.discharge
  if(!r)return
  const dt=c.ticks-q.at
@@ -2433,15 +2442,15 @@ function guardianShot(cx,s,project){
  const t=reduced.matches?0:c.ticks/120
  const launch=reduced.matches?0:r.at/120
  const {x:gx,y:gy}=guardPose(q.count-(q.rocket?0:1),launch)
- const u=Math.min(1,age/42),aim=project(r.z)
- const x=gx+(cx+2.6*s-gx)*age/144
- const y=gy+(aim-gy)*u*u*(3-2*u)-Math.sin(Math.PI*u)*s*1.55
+ const u=Math.min(1,age/144),aim=project(r.z)
+ const x=gx+(cx-gx)*(.66*u+.34*u*u)
+ const y=gy+(aim-gy)*(1-(1-u)**2)-Math.sin(Math.PI*u)*s*1.7
  const hit=q.rocket?0:Math.max(.01,dt/36)
  const radius=s*1.16*(.2+.8*Math.min(1,age/15))*(1+.032*Math.sin(t*10))
  ctx.save()
  if(!hit&&r.lock!==0&&age>=30){
   ctx.setLineDash([s*.35,s*.33]);ctx.strokeStyle='#ff90e0b3';ctx.lineWidth=1.5
-  ctx.beginPath();ctx.moveTo(cx-4*s,aim);ctx.lineTo(x,aim);ctx.stroke();ctx.setLineDash([])
+  ctx.beginPath();ctx.moveTo(cx,aim);ctx.lineTo(x,y);ctx.stroke();ctx.setLineDash([])
  }
  if(!hit&&r.charge){
   ctx.beginPath();ctx.moveTo(cx,project(c.z));ctx.lineTo(x,y)
@@ -2643,6 +2652,54 @@ function risks(c){
  if(c.ufo)return [2,6,11].map(i=>({x:rings[i].x+31,z:rings[i].z,laser:0,i}))
  return [0,3].map(i=>({x:hazards[i]+28,post:i+1}))
 }
+// Distance is the collision clock. Store altitude in world coordinates so
+// resizing, camera movement and frame rate cannot affect a dodge.
+function acquisition(c){return c.parts.radar?43:30}
+function trackRock(c,a,gap){
+ if(outing?.duel?.oldAim||gap>acquisition(c)||a.fixed)return
+ a.target=c.z
+ if(gap<=21)a.fixed=true
+}
+function rockPath(c,a,cx,s,project){
+ const span=acquisition(c),gap=a.x-c.x
+ const f=Math.min(1,gap/span),d=Math.max(0,f)
+ const aim=project(a.target??a.z)
+ const above=(a.i%4===2?1:-1)
+ const start=h*(above>0?.23:.68)
+ const offset=(start-aim)*d*d
+ const reach=w-cx+1.9*s
+ const x=cx+reach*(1.22*f-.22*f*f)
+ const y=aim+offset
+ const tilt=Math.atan2(2*d*(start-aim),reach*(1.22-.44*f))
+ return {x,y,aim,tilt,size:1.13-.61*d}
+}
+function incomingRock(c,a,cx,s,project){
+ const gap=a.x-c.x
+ if(gap>acquisition(c)||a.done&&(!a.ok||a.shot))return
+ const {x,y,aim,tilt,size}=rockPath(c,a,cx,s,project)
+ if(x< -9*s)return
+ ctx.save()
+ if(!a.done){
+  const locked=a.fixed||outing?.duel?.oldAim
+  ctx.strokeStyle=locked?'#ffb35fb0':'#ffe49c80'
+  ctx.lineWidth=Math.max(1,.055*s)
+  ctx.setLineDash([s*.28,s*.36])
+  ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo((cx+x)*.5,aim,cx,aim);ctx.stroke()
+  ctx.setLineDash([])
+  if(a.laser){
+   for(const [width,color] of [[.43,'#37ffbe59'],[.16,'#61ffdc'],[.065,'#fff']]){
+    ctx.strokeStyle=color;ctx.lineWidth=s*width
+    ctx.beginPath();ctx.moveTo(cx,project(c.z));ctx.lineTo(x,y);ctx.stroke()
+   }
+   ctx.strokeStyle='#77ffe2';ctx.lineWidth=s*.1;ctx.beginPath()
+   ctx.arc(x,y,1.48*s*size,-Math.PI/2,Math.PI*2*a.laser/36-Math.PI/2);ctx.stroke()
+  }
+ }
+ ctx.translate(x,y);ctx.rotate(tilt+.31);ctx.scale(s*size,s*size)
+ drawFireRock(reduced.matches?0:c.ticks/120)
+ ctx.restore()
+}
+
 function riskStep(c,held,brake){
  const a=c.risks?.find(r=>!r.done)
  if(!a||c.status!=='running')return
@@ -2653,13 +2710,14 @@ function riskStep(c,held,brake){
   a.ok=c.z>=3||!!a.tunnel||!!c.parts.jammer&&!c.z
   a.note=!a.ok?(window.epochEnglish?'Drone caught you':'Дрон догнал'):c.z>=3?(window.epochEnglish?'Drone lost!':'Ушёл от дрона!'):a.tunnel?(window.epochEnglish?'Tunnel · drone lost':'Тоннель · дрон отстал'):(window.epochEnglish?'Jammed · drone lost':'Помехи · дрон отстал')
  }else if(c.ufo){
+  trackRock(c,a,gap)
   if(gap>30)return
   a.laser=held&&c.activeBeam?a.laser+1:0
   if(a.laser>=36){
    a.shot=true;c.heat=Math.min(1,c.heat+.32)
    if(c.heat>=1){c.locked=true;c.activeBeam=false}
   }else if(gap>0)return
-  a.ok=a.shot||Math.abs(c.z-a.z)>=1.65
+  a.ok=a.shot||Math.abs(c.z-(a.target??a.z))>=1.65
   a.note=a.shot?(window.epochEnglish?'Meteor down · release beam':'Метеор разбит · отпусти луч'):a.ok?(window.epochEnglish?'Dodged':'Манёвр удался'):(window.epochEnglish?'Contact · −2 plasma':'Касание · −2 плазмы')
   if(!a.ok)c.fuel=Math.max(0,c.fuel-2)
  }else{
@@ -2699,12 +2757,20 @@ function riskCue(){
   say(go?(window.epochEnglish?'Drone · BOOST now!':'Дрон · BOOST сейчас!'):(window.epochEnglish?'Drone · ':'Дрон · ')+Math.ceil(g)+(window.epochEnglish?' m':' м'),g<=48?(window.epochEnglish?'Or brake for tunnel':'Или нажми тормоз для тоннеля'):(window.epochEnglish?'Get ready for BOOST':'Готовь BOOST'),go?'boost':'')
  }else if(c.ufo){
   if(g>(c.parts.radar?43:30))return
-  const high=a.z>4
-  say(high?(window.epochEnglish?'Meteor above · ▼ lower':'Метеор сверху · ▼ ниже'):(window.epochEnglish?'Meteor below · ▲ higher':'Метеор снизу · ▲ выше'),c.locked?(window.epochEnglish?'Overheated · dodge':'Перегрев · уйди в сторону'):a.laser?(window.epochEnglish?'Laser ':'Лазер ')+Math.floor(a.laser/36*100)+'%':(window.epochEnglish?'Or hold BEAM for 0.3 s':'Или держи ЛУЧ 0,3 с'),high?'brake':'gas')
- }else if(a.wait)say((window.epochEnglish?'Bridge rising · ':'Мост поднимается · ')+(a.wait/120).toFixed(1)+(window.epochEnglish?' s':' с'),(window.epochEnglish?'Wait for green':'Жди зелёного сигнала'))
+  const en=window.epochEnglish
+  if(!a.fixed&&!outing?.duel?.oldAim)return say(en?'Meteor tracking you':'Метеор наводится',g>30?(en?'Radar · get ready':'Радар · приготовься'):c.locked?(en?'Get ready to dodge':'Готовься уклониться'):(en?'Hold BEAM for 0.3 s':'Держи ЛУЧ 0,3 с'),'')
+  const z=a.target??a.z,high=z>4.5
+  if(Math.abs(c.z-z)>=1.65)return say(en?'Clear · hold altitude':'Мимо · держи высоту',en?'Let it pass':'Дай метеору пролететь')
+  say(high?(en?'Meteor · ▼ down':'Метеор · ▼ вниз'):(en?'Meteor · ▲ up':'Метеор · ▲ вверх'),c.locked?(en?'Overheated · dodge':'Перегрев · уклонись'):a.laser?(en?'Laser ':'Лазер ')+Math.floor(a.laser/36*100)+'%':(en?'Or hold BEAM for 0.3 s':'Или держи ЛУЧ 0,3 с'),high?'brake':'gas')
+ }else if(a.wait)say((window.epochEnglish?'Bridge wait · ':'Жди у моста · ')+(a.wait/120).toFixed(1)+(window.epochEnglish?' s':' с'),(window.epochEnglish?'Wait for green':'Жди зелёного сигнала'))
  else if(g<28){
   const quick=c.usedRush===a.post
-  say(quick?(window.epochEnglish?'Bridge open · hold GAS':'Мост открыт · держи ГАЗ'):rushReady(c)?(window.epochEnglish?'Bridge · hold GAS + DASH':'Мост · зажми ГАЗ + РЫВОК'):(window.epochEnglish?'Bridge · slow to 28 km/h':'Мост · сбавь до 28 км/ч'),
+  if(!quick&&!rushReady(c)&&c.next>=a.post){
+   const fast=c.v>safeSpeed
+   return say(fast?(window.epochEnglish?'Bridge · brake to 28 km/h':'Мост · сбавь до 28 км/ч'):(window.epochEnglish?'Bridge · wait ahead':'Мост · впереди остановка'),
+    fast?(window.epochEnglish?'Shorten wait to 0.8 s':'Сократи ожидание до 0,8 с'):(window.epochEnglish?'At this speed · 0.8 s stop':'На этой скорости · пауза 0,8 с'),fast?'brake':'')
+  }
+  say(quick?(window.epochEnglish?'Bridge clear · hold GAS':'Путь свободен · держи ГАЗ'):rushReady(c)?(window.epochEnglish?'Bridge · hold GAS + DASH':'Мост · зажми ГАЗ + РЫВОК'):(window.epochEnglish?'Bridge · brake to 28 km/h':'Мост · сбавь до 28 км/ч'),
    quick?(window.epochEnglish?'On time!':'Успеваешь!'):(c.parts.clockwork?Math.ceil(g)+(window.epochEnglish?' m · ':' м · '):'')+(window.epochEnglish?'No dash means a stop':'Без рывка будет остановка'),quick?'gas':rushReady(c)?'boost':'brake')
  }
 }
@@ -2877,20 +2943,7 @@ function drawRisk(cx,s,ground,project){
   if(g< -12||g>70)continue
   ctx.save()
   if(c.ufo){
-   if(!a.done&&g<(c.parts.radar?48:31)){
-    const y=project(a.z),p=Math.min(g,15),xx=cx+p*s
-    ctx.translate(xx,y);ctx.scale(s,s)
-    // Show the impact altitude, with motion towards the player.
-    for(let d=1.4+(reduced.matches?0:c.ticks%24/18);d<p-1;d+=1.34){
-     ctx.globalAlpha=.85-.63*d/p
-     poly('#ffb780',-d-.28,0,-d+.12,-.13,-d+.12,.13)
-    }
-    ctx.globalAlpha=1
-    ctx.beginPath();ctx.arc(0,0,1.15+.65*Math.max(0,p)/15,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,1-g/30))
-    ctx.strokeStyle=a.laser?mint:'#ffdf99';ctx.lineWidth=.06;ctx.stroke()
-    drawFireRock(reduced.matches?0:c.ticks/120)
-    if(a.laser){ctx.strokeStyle=mint;ctx.lineWidth=.18;ctx.beginPath();ctx.moveTo(-p,(project(c.z)-y)/s);ctx.lineTo(0,0);ctx.stroke()}
-   }
+   incomingRock(c,a,cx,s,project)
   }else if(c.jet){
    if(g<68){
     ctx.translate(x,ground(x));ctx.scale(s,s)
@@ -2899,13 +2952,7 @@ function drawRisk(cx,s,ground,project){
    }
   }else{
    ctx.translate(x,ground(x));ctx.scale(s,s)
-   const col=a.wait?red:c.usedRush===a.post?mint:amber
-   box(-.2,-4.4,.35,5,navy);box(-.6,-4.6,1.2,1.2,navy,.22);glow(0,-4,.38,col)
-   for(const k of [0,5.6])box(k,.1,.55,4.2,navy)
-   ctx.rotate(Math.atan2(ground(x+6*s)-ground(x),6*s)-(a.wait?.78*Math.sin(Math.PI*a.wait/a.total):0))
-   box(0,-.16,6,.8,navy)
-   for(let j=0;j<6;j++)poly(amber,j,.52,j+.55,.52,j+.96,0,j+.42,0)
-   box(0,-.2,6,.13,col)
+   drawLiftBridge(a,c,x,s,ground)
   }
   ctx.restore()
  }
@@ -3575,6 +3622,7 @@ document.getElementById('chapter').onclick=()=>{
  climateLabel()
 }
 function skyDetails(k,t,urban=false){
+ if(k===4)return thunderBank(t)
  const u=Math.min(w,h),x=w*.77,y=h*(urban?.325:.31)
  if(k===2){
   for(let i=1;i<88;i++)dot((i*313.7)%w,i*i*47.4%(h*.4),.48+i%3*.37,'#dbf7ffbc')
@@ -3597,26 +3645,156 @@ function skyDetails(k,t,urban=false){
   dot(x,y,u*.10,'#e7f9ff5c');dot(x,y,u*.068,'#fff9e3')
  }
 }
+// Cached turbulent condensation, shared by the cloud banks and the funnel.
+let stormArt
+function stormTextures(){
+ let v=798
+ const table=Float32Array.from({length:4096},()=>((v=Math.imul(1664525,v)+1013904223>>>0)/4294967296))
+ function noise(x,y){
+  const i=Math.floor(x),j=Math.floor(y),a=i&63,b=(i+1)&63,c=(j&63)*64,d=((j+1)&63)*64
+  const f=x-i,g=y-j,u=f*f*(3-2*f),p=g*g*(3-2*g)
+  return (table[c+a]*(1-u)+table[c+b]*u)*(1-p)+(table[d+a]*(1-u)+table[d+b]*u)*p-.5
+ }
+ function cloud(x,y){
+  return noise(x,y)+.55*noise(2*x,2*y)+.31*noise(x*4,y*4)+.17*noise(x*8,y*8)+.09*noise(16*x,16*y)
+ }
+ function tile(n,m,paint){
+  const a=document.createElement('canvas');a.width=n;a.height=m
+  const g=a.getContext('2d'),pixels=g.createImageData(n,m)
+  for(let j=0;j<m;j++) for(let i=0;i<n;i++)paint(pixels.data,4*(j*n+i),i/n,j/m)
+  g.putImageData(pixels,0,0);return a
+ }
+ const bank=tile(512,144,(d,k,x,y)=>{
+  const f=cloud(x*16,y*4),r=y+.29*f+.055*Math.sin(x*41)
+  const l=Math.max(0,14+41*y+40*f+22*Math.sin(x*23)-22*Math.cos(r*10))
+  d[k]=9+l*.56;d[k+1]=14+l*.74;d[k+2]=37+l*.86
+  d[k+3]=255*Math.min(1,Math.max(0,(.73-r)*9))
+ })
+ const puff=tile(144,144,(d,k,x,y)=>{
+  const f=cloud(4*x,4*y),r=Math.hypot(x-.5,y-.5)*2+.24*f
+  const l=Math.max(0,44*(1-x)+43*f+45*Math.max(0,.44-y)+15*Math.cos(r*9))
+  d[k]=12+l*.72;d[k+1]=17+l*.85;d[k+2]=36+l
+  d[k+3]=255*Math.min(1,Math.max(0,(.92-r)*4))
+ })
+ return {bank,puff}
+}
+if(window.requestIdleCallback)window.requestIdleCallback(()=>{stormArt??=stormTextures()})
+function thunderBank(t){
+ const {bank}=stormArt??=stormTextures()
+ const offset=.10+.075*Math.sin(t*.00021)
+ ctx.drawImage(bank,-w*offset,0,w*1.2,h*.36)
+}
+function stormHalo(x,y,r,color){
+ const g=ctx.createRadialGradient(x,y,0,x,y,r)
+ g.addColorStop(0,color);g.addColorStop(.45,color.slice(0,7)+'45');g.addColorStop(1,color.slice(0,7)+'00')
+ dot(x,y,r,g)
+}
 function lightning(t,menu=false){
  if(reduced.matches)return
- const phase=t%6400,seed=Math.floor(t/6400)
- if(phase>=1100)return
+ const steam=!menu&&!car.ufo&&!car.jet&&climateIndex()===4
+ const beat=Math.floor(t/5500),kind=beat%3
+ const elapsed=steam&&car.x>=427?(car.ticks-car.heartTick)/264:Infinity
+ const heart=elapsed>=0&&elapsed<1
+ const age=heart?elapsed:(t%5500)/1550
+ if(age>=1||elapsed>=1&&elapsed<1.65)return
+ const u=Math.min(w,h),seed=heart?73:beat
+ const x=w*(heart?.496:.61+.18*Math.cos(seed*7)),y=h*(heart?.265:.21)
+ const alpha=Math.min(1,age*6,(1-age)*2.5)
  ctx.save()
- ctx.globalAlpha=Math.sin(Math.PI*phase/1100)*.85
- let x=w*(.68+.16*Math.cos(seed*37)),y=h*(menu?.15:.22)
- ctx.shadowColor='#ac9aff';ctx.shadowBlur=10
- ctx.strokeStyle='#f2edff';ctx.lineWidth=2
- ctx.beginPath();ctx.moveTo(x,y)
- for(let j=1;j<=14;j++){
-  x+=w*(.046*Math.sin(seed*12+j*8)-.006)
-  y+=h*.019
-  ctx.lineTo(x,y)
-  if(j===6||j===9){
-   ctx.lineTo(x+w*.06,y+h*.025);ctx.lineTo(x+w*.05,y+h*.042);ctx.lineTo(x+w*.1,y+h*.075);ctx.moveTo(x,y)
+ ctx.globalAlpha=alpha*.69
+ stormHalo(x,y,u*.36,kind===0&&!heart?'#5b97ffff':'#e1d4ffff')
+ ctx.globalAlpha=alpha
+ const bolt=new Path2D(),twigs=new Path2D()
+ let n=seed+123
+ const rnd=()=>((n=Math.imul(n,1664525)+1013904223>>>0)/4294967296)-.5
+ function trace(path,X,Y,count,span,point,rough,branch){
+  path.moveTo(X,Y)
+  for(let i=1;i<=count;i++){
+   const [a,b]=point(i/count)
+   const jitter=i===count?0:rough
+   const px=a+jitter*rnd(),py=b+jitter*rnd()
+   if(i/count<=span){
+    path.lineTo(px,py)
+    if(branch&&i%13===6){
+     const dx=u*.095*rnd(),dy=u*(.02+Math.abs(rnd())*.083)
+     trace(twigs,px,py,9,1,f=>[px+dx*f,py+dy*f],u*.009,false)
+    }
+   }
   }
  }
- ctx.stroke();ctx.restore()
+ if(heart){
+  const {puff}=stormArt??=stormTextures()
+  for(const side of [-1,1]){
+   const r=u*.147
+   ctx.drawImage(puff,x+side*r*.49-r,y-r*1.12,r*2,r*1.88)
+  }
+  ctx.drawImage(puff,x-u*.125,y-u*.077,u*.25,u*.24)
+  for(const side of [-1,1]){
+   trace(bolt,x,y-u*.043,64,(age-.07)*3.4,k=>{
+    const a=k*Math.PI
+    return [x+side*u*.159*Math.sin(a)**3,y-u*.0086*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))]
+   },u*.009,true)
+  }
+ }
+ if(heart||kind===1){
+  const top=heart?y+.1462*u:y
+  trace(bolt,x,top,64,heart?(age-.35)*6:(age-.13)*5,k=>[x+u*(.03*Math.sin(9*k)+.013*Math.sin(21*k)+.054*k),top+(h*.81-top)*k],u*.017,true)
+ }else if(kind===2){
+  trace(bolt,x,y,78,(age-.12)*3,k=>[x-k*u*.64,y+u*(.07*Math.sin(k*5)+.045*Math.sin(13*k)+.11*k)],u*.016,true)
+ }
+ ctx.lineJoin='round';ctx.lineCap='round'
+ ctx.globalAlpha=alpha*.57;ctx.strokeStyle='#c1d8ff';ctx.lineWidth=.8;ctx.stroke(twigs)
+ for(const [width,color] of [[.027,'#737ff526'],[.012,'#8ccaff55'],[.005,'#b3dbff'],[.0024,'#ffffff']]){
+  ctx.globalAlpha=alpha;ctx.lineWidth=Math.max(.9,u*width);ctx.strokeStyle=color;ctx.stroke(bolt)
+ }
+ ctx.restore()
 }
+function stormFunnel(t,ridge,shift,u){
+ const f=(car.x-224)/155
+ if(f<=0||f>=1)return
+ const {puff}=stormArt??=stormTextures()
+ const smooth=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+ const depth=smooth(f/.33)*smooth((1-f)/.24)
+ const time=reduced.matches?0:t*.001
+ const x=w*(.736-.35*f),base=ridge((x+shift)/u)
+ const top=.125*h,H=base-top
+ ctx.save()
+ ctx.globalAlpha=smooth(f*10)*smooth((1-f)*10)
+ function mist(a,b,r,s){ctx.drawImage(puff,a-r,b-s,2*r,2*s)}
+ for(let j=0;j<12;j++){
+  const a=j*2.4+time*.55
+  mist(x+Math.cos(a)*u*.15,top+Math.sin(a)*u*.03,u*.145,u*.106)
+ }
+ for(let i=56;i>=0;i--){
+  const p=i/56
+  if(p>depth)continue
+  const r=u*(.021+.132*(1-p)**2+.012*p)
+  const xx=x+u*(.056*Math.sin(p*5+time*.85)+.026*Math.cos(p*7-time*.63))*Math.sin(Math.PI*p)
+  const y=top+H*p
+  const angle=time*3.8+p*31
+  mist(xx,y,r*1.28,r*.83)
+  for(let j=0;j<3;j++){
+   const a=angle+j*2.094
+   if(Math.sin(a)<-.2)continue
+   mist(xx+r*.75*Math.cos(a),y+r*.14*Math.sin(a),r*.59,r*.46)
+   if(i%3===0){ctx.save();ctx.globalCompositeOperation="screen";ctx.globalAlpha*=.23;mist(xx+r*.55*Math.cos(a),y+r*.1*Math.sin(a),r*.67,r*.28);ctx.restore()}
+  }
+ }
+ if(depth>.86){
+  ctx.globalAlpha*=smooth((depth-.86)/.14)
+  for(let j=0;j<30;j++){
+   const a=j*2.37+time*4,p=(j*.618+time*.46)%1
+   const xx=x+u*(.036+.092*p)*Math.sin(a),yy=base-u*p*.118
+   if(j<10)mist(xx,base-u*p*.033,u*.055,u*.041)
+   else{
+    ctx.save();ctx.translate(xx,yy);ctx.rotate(a*2)
+    box(-u*.005,-u*.002,u*.011,u*.005,'#14142d');ctx.restore()
+   }
+  }
+ }
+ ctx.restore()
+}
+
 function precipitation(k,t,menu=false){
  if(k===0||k===2)return
  if(reduced.matches)t=0
@@ -3927,13 +4105,142 @@ function roadster(t,altitude=car.z||0,paint,vehicle=car){
  ctx.restore()
 }
 
+function sunsetRun(){return car.cycle===8&&!car.ufo&&!car.jet}
+function coastRand(seed){
+ let n=seed|0
+ return ()=>((n=Math.imul(1664525,n)+1013904223>>>0)/4294967296)
+}
+// Cache each crown as a silhouette. Individual leaflets taper and droop.
+const frondSets=[]
+function islandCrown(id){
+ if(frondSets[id])return frondSets[id]
+ const rand=coastRand(id+465),leaves=[]
+ for(let i=0;i<14;i++){
+  const path=new Path2D(),side=i%2?1:-1,k=i>>1
+  const len=side*(.21+.25*Math.sin(k*.51)+rand()*.14)
+  const lift=.54-.122*k+rand()*.10,drop=.25+.11*rand()
+  const at=f=>[len*f,-lift*f+drop*f*f]
+  path.moveTo(0,0);path.quadraticCurveTo(len*.5,-lift*.5,...at(1))
+  path.quadraticCurveTo(len*.48,-lift*.49+.018,0,.025)
+  for(let j=1;j<32;j++){
+   const f=j/33,[x,y]=at(f),size=(.045+.103*Math.sin(f*Math.PI))*(.54+rand()*.67)
+   const dx=side*size*(.76-.65*f),dy=size*(.5+f*.68)
+   path.moveTo(x,y);path.quadraticCurveTo(x+dx*.62,y+dy*.27,x+dx,y+dy)
+   path.quadraticCurveTo(x+dx*.53,y+dy*.32,...at(f+.046))
+   if(k<5){
+    path.moveTo(x,y);path.lineTo(x+side*size*.67,y-size*.37);path.lineTo(...at(f+.044))
+   }
+  }
+  leaves.push(path)
+ }
+ return frondSets[id]=leaves
+}
+function shorePalm(x,y,size,tilt,t,id){
+ ctx.save();ctx.translate(x,y);ctx.scale(size,size)
+ const bend=tilt*.3
+ ctx.beginPath();ctx.moveTo(-.049,0)
+ ctx.quadraticCurveTo(bend*1.2,-.56,bend-.018,-1)
+ ctx.lineTo(bend+.018,-1);ctx.quadraticCurveTo(bend*1.2+.08,-.56,.049,0)
+ fill('#20152c')
+ ctx.save();ctx.clip()
+ for(let i=0;i<28;i++){
+  const p=i/28
+  const mid=bend*(2.4*p-1.4*p*p)
+  poly('#523040',mid-.08,-p,mid+.09,-p-.026,mid+.07,-p-.017,mid-.09,-p+.008)
+ }
+ ctx.restore()
+ ctx.translate(bend,-1)
+ const crown=islandCrown(id)
+ for(let j=0;j<crown.length;j++){
+  ctx.save();ctx.rotate(.038*Math.sin(t*1.6+j*.58+x*.001))
+  ctx.fillStyle=j%3===1?'#352037':'#15132b'
+  ctx.fill(crown[j]);ctx.restore()
+ }
+ for(let j=-1;j<=1;j++)dot(j*.032,.035+.015*(j%2),.033,'#21142b')
+ ctx.restore()
+}
+function sunsetBay(ms){
+ const t=reduced.matches?0:ms*.001,u=Math.min(w,h),line=h*.412
+ const sun=w*.636+.057*w*Math.cos(car.x*.008),sy=line-u*.088
+ const rand=coastRand(460)
+ ctx.save()
+ box(0,0,w,line+2,enamel(0,line,'#342b6c','#92508a','#ec7880','#ffb269','#ffe1a0'))
+ const light=ctx.createRadialGradient(sun,sy,0,sun,sy,u*.61)
+ light.addColorStop(0,'#ffffbd');light.addColorStop(.19,'#ffbd48ed');light.addColorStop(.57,'#ff7e464f');light.addColorStop(1,'#ff844000')
+ box(0,0,w,line,light)
+ for(let i=0;i<36;i++){
+  const x=((rand()*1.6+2-car.x*.0007)%1.6-.35)*w,y=rand()*sy
+  const l=(rand()*.34+.04)*u
+  for(let j=0;j<8;j++){
+   const X=x+l*rand(),Y=y+u*rand()*.026
+   oval(X,Y,l*(.08+rand()*.34),u*(.001+rand()*.006),j<5?'#552f7145':'#ffbb884d',-.046)
+  }
+ }
+ dot(sun,sy,u*.051,'#fffcd9')
+ // Slower far islands and warm cliff faces.
+ for(let layer=0;layer<3;layer++){
+  const shift=car.x*(.002+.0012*layer)
+  const ridge=x=>{
+   const p=x/u+shift+2*layer
+   const shape=.10+.049*Math.sin(6*p)+.041*Math.cos(11*p)+.014*Math.cos(29*p)+.005*Math.sin(97*p)+.002*Math.sin(257*p)
+   return line-u*shape*(1-layer*.15)*Math.min(1,Math.max(0,Math.abs(x-sun)/u*3-.16-layer*.22))
+  }
+  ctx.beginPath();ctx.moveTo(0,line)
+  for(let x=0;x<=w+3;x+=2)ctx.lineTo(x,ridge(x))
+  ctx.lineTo(w,line);fill(['#b26076','#703e65','#392e58'][layer])
+  ctx.save();ctx.clip()
+  for(let j=0;j<55;j++){
+   const x=rand()*w,y=ridge(x),a=x<sun?1:-1
+   poly('#ffac7b25',x,y-1,x+a*u*.083,line,x+a*u*.027,line)
+  }
+  ctx.restore()
+ }
+ box(0,line,w,h-line,enamel(line,h*.42,'#c18a9c','#4c5782','#23496d','#152240'))
+ const sheen=ctx.createLinearGradient(sun-u*.5,0,sun+u*.5,0)
+ for(const [k,c] of [[0,'#fe987000'],[.32,'#ff776e57'],[.5,'#ffca76ee'],[.68,'#ff776e57'],[1,'#fe987000']])sheen.addColorStop(k,c)
+ box(0,line,w,h*.4,sheen)
+ for(let i=0;i<1050;i++){
+  const f=rand(),d=f*f
+  const x=((rand()*1.2+20-car.x*(.0002+d*.0008))%1.2-.1)*w
+  const y=line+u*(d*.44+.003*d*Math.cos(3*t+i))
+  const glint=Math.abs(x-sun)<u*(.04+d*.17)*(.6+rand())
+  ctx.fillStyle=glint?'#ffe4a8b3':i%2?'#ffd0ab52':'#18193662'
+  ctx.fillRect(x,y,u*(.007+.083*rand())*(.33+f),.45+u*.004*d)
+ }
+ for(let i=0;i<136;i++){
+  const p=rand(),x=sun+(rand()-.5)*u*(.075+.26*p)
+  ctx.globalAlpha=.55+.41*Math.sin(i+3*t)
+  ctx.fillStyle='#fffac1';ctx.fillRect(x,line+p*p*u*.38,u*(.004+.069*rand()),.65+p*u*.004)
+ }
+ ctx.globalAlpha=1
+ for(let j=0;j<2;j++){
+  const period=u*(j?1.93:2.28),shift=car.x*u*(j?.017:.006)
+  for(let i=Math.floor(shift/period)-1;i<=(w+shift)/period+1;i++){
+   const seed=coastRand(730+i*19+j*41),x=i*period-shift+period*(j?.44:.71),y=line+u*(j?.255:.13)
+   if(x<-.6*u||x>w+.6*u)continue
+   const r=(j?.35:.18)*u
+   shorePalm(x,y,r*(.97+.27*seed()),seed()>.5?1:-1,t,1+(i&1))
+   if(j||i%2===0)shorePalm(x+r*.31,y,r*.69,.85,t,0)
+   for(let k=0;k<17;k++){
+    const px=x+r*(seed()-.45)*1.4,b=r*(.04+seed()*.08)
+    poly('#241e39',px-b,y,px-b*.6,y-b*.79,px+.4*b,y-b,px+b,y)
+    poly('#b66b65',px-b*.6,y-b*.79,px+.4*b,y-b,px+.32*b,y-b*.85)
+   }
+   oval(x,y,r*.76,r*.039,'#26223f')
+   for(let k=0;k<8;k++)oval(x+r*(seed()-.5),y+r*seed()*.11,r*.16,r*.006,'#f9b29785')
+  }
+ }
+ ctx.restore()
+}
+
 function sky(t=0){
+  if(sunsetRun())return sunsetBay(t)
   const k=climateIndex(),cl=climates[k]
   const gradient=ctx.createLinearGradient(0,0,0,h*.65)
   gradient.addColorStop(0,cl.sky[0]);gradient.addColorStop(.58,cl.sky[1]);gradient.addColorStop(1,cl.sky[2])
   box(0,0,w,h,gradient)
   const u=Math.min(w,h)
-  if(k){skyDetails(k,reduced.matches?0:t);if(k===4)lightning(t)}else{
+  if(k){skyDetails(k,reduced.matches?0:t)}else{
   duskSun(w*.75,h*.31,u*.137)
   for(let i=0;i<11;i++){
     let x=((i*.37+1-car.x*.0006)%1.3+1.3)%1.3-.2
@@ -3944,6 +4251,7 @@ function sky(t=0){
     const base=h*(.39+layer*.074)
     const shift=car.x*m*(.04+.065*layer)
     const ridge=x=>base-u*(.077*Math.sin(x*8+layer)+.04*Math.sin(x*17)+.012*Math.cos(x*51))
+    if(k===4&&layer===2){lightning(t);stormFunnel(t,ridge,shift,u)}
     ctx.beginPath();ctx.moveTo(0,h)
     for(let i=0;i<w+10;i+=8)ctx.lineTo(i,ridge((i+shift)/u))
     ctx.lineTo(w,h);fill(color)
@@ -4162,7 +4470,7 @@ lessons.push([
 lessons.push([
  [(window.epochEnglish?'Drawbridges':'Подъёмные мосты'),(window.epochEnglish?'Brake to 28 km/h at the detonator. Then hold GAS and DASH. Otherwise wait for the bridge.':'Тормози у детонатора до 28 км/ч. После него держи ГАЗ и РЫВОК. Без рывка дождись моста.')],
  [(window.epochEnglish?'Chase':'Погоня'),(window.epochEnglish?'Lose the drone before the finish. Tap BOOST and hold GAS to reach 3 m, or tap BRAKE on the road for the tunnel.':'Перед финишем уйди от дрона. По сигналу нажми BOOST и держи ГАЗ до высоты 3 м или коротко нажми ТОРМОЗ на дороге для входа в тоннель.')],
- [(window.epochEnglish?'Meteors':'Метеориты'),(window.epochEnglish?'Dodge vertically or hold BEAM for 0.3 s. Release to cool down.':'Уходи с высоты метеора или держи ЛУЧ 0,3 с. Отпусти для охлаждения.')]
+ [(window.epochEnglish?'Meteors':'Метеориты'),(window.epochEnglish?'Wait for the arrow, then dodge. Or hold BEAM for 0.3 s and release.':'Дождись стрелки и смени высоту. Или держи ЛУЧ 0,3 с и отпусти.')]
 ])
 const goals=[(window.epochEnglish?'3 safe detonators':'3 безопасных детонатора'),(window.epochEnglish?'3 radars at 50 km/h or less':'3 радара до 50 км/ч'),(window.epochEnglish?'5 gates in a row':'5 ворот подряд'),(window.epochEnglish?'3 coal hits with steam':'3 куска угля паром'),(window.epochEnglish?'2 distant tanks with magnet':'2 дальних баллона магнитом'),(window.epochEnglish?'2 cows without overheating':'2 коровы без перегрева'),(window.epochEnglish?'Dash for silver or gold':'Серебро или золото рывком'),(window.epochEnglish?'Capsule and magnet in one jump':'Капсула и магнит за прыжок'),(window.epochEnglish?'1 drawing':'1 рисунок'),(window.epochEnglish?'2 timely whistles':'2 гудка вовремя'),(window.epochEnglish?'2 rings and a precise landing':'2 кольца и точная посадка'),(window.epochEnglish?'1 tourist rescued':'1 спасённый турист'),(window.epochEnglish?'Upper track cargo':'Груз с верхней ветки'),(window.epochEnglish?'2 charges':'2 подзарядки'),(window.epochEnglish?'2 portal entries':'2 входа в порталы'),(window.epochEnglish?'Wagon with no emergency stops':'Вагон без автостопа'),(window.epochEnglish?'Beat the ghost':'Обгони тень'),(window.epochEnglish?'2 stealth passes':'2 скрытых прохода'),(window.epochEnglish?'2 bridge dashes':'2 моста рывком'),(window.epochEnglish?'Lose drone':'Уйди от дрона'),(window.epochEnglish?'3 waves without a hit':'3 волны без касания')]
 lessons.push([
@@ -4181,7 +4489,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'52 / FINAL CONTACT · 10 LAPS   ·   LAP ':'52 / FINAL CONTACT · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'53 / INTERCEPT · 10 LAPS   ·   LAP ':'53 / INTERCEPT · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -5385,7 +5693,7 @@ function indicators(){
   document.body.classList.toggle('ship',car.ufo)
   el('gas').textContent=car.ufo?(window.epochEnglish?'UP ▲':'ВВЕРХ ▲'):(window.epochEnglish?'GAS  ▶':'ГАЗ  ▶')
   el('brake').textContent=car.ufo?(window.epochEnglish?'▼ DOWN':'▼ ВНИЗ'):car.jet&&car.cycle>=4&&car.z>0?(window.epochEnglish?'▼ DIVE':'▼ СНИЖЕНИЕ'):(window.epochEnglish?'◀  BRAKE':'◀  ТОРМОЗ')
-  document.querySelector('header small').textContent=(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+(window.epochEnglish?' · LAP ':' · КРУГ ')+player.cycle+' · '+climates[climateIndex()].name
+  document.querySelector('header small').textContent=(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+(window.epochEnglish?' · LAP ':' · КРУГ ')+player.cycle+' · '+(sunsetRun()?(window.epochEnglish?'Sunset Bay':'Закатная бухта'):climates[climateIndex()].name)
   el('boost').hidden=car.cycle<2
   el('signal').classList.remove('forkHint')
   el('signal').removeAttribute('data-goal')
@@ -5534,7 +5842,7 @@ function choiceHud(){
  }
  if(f&&car.x>=f.start-18-car.parts.semaphore*7&&car.x<f.end){
   if(!f.chosen)hint((window.epochEnglish?'Switch ':'Стрелка ')+Math.ceil(f.start-car.x)+(window.epochEnglish?' m · GAS ↑ cargo · release ↓':' м · ГАЗ ↑ груз · отпусти ↓'),'gas',f.upper?'go':'soon')
-  else hint(car.cargo?(window.epochEnglish?'✓ Cargo loaded · rejoin':'✓ Груз взят · к главной ветке'):f.upper?(window.epochEnglish?'Upper track · hold gas':'Верхний путь · держи газ'):(window.epochEnglish?'Lower track · gas':'Нижний путь · дай газ'),'gas')
+  else hint(car.cargo?(window.epochEnglish?'✓ Cargo loaded · rejoin':'✓ Груз взят · к главной ветке'):f.upper?(window.epochEnglish?'Cargo loads automatically':'Груз подберётся сам'):(window.epochEnglish?'Lower track · no cargo':'Нижний путь · без груза'),'gas')
  }
  if(car.jet&&!car.z){
   const z=car.zones.find(a=>!a.used&&car.x<a.end)
@@ -5760,6 +6068,157 @@ function drawRiftCell(cap,r){
  ctx.restore()
 }
 
+// All station props use track metres. The deck follows the same curve as the train.
+function girder(x,y,X,Y,width,paint){
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.strokeStyle=paint;ctx.lineWidth=width;ctx.stroke()
+}
+function signalLamp(x,y,r,color){
+ dot(x,y,r*1.55,'#0b1126');dot(x,y,r*1.29,'#bf7852');dot(x,y,r*1.13,'#221829')
+ ctx.save();ctx.shadowColor=color;ctx.shadowBlur=10;dot(x,y,r*.83,color);ctx.restore()
+ dot(x-r*.22,y-r*.25,r*.29,'#ffffdd')
+}
+function steamLimit(fast,d){
+ const iron='#11162b',lit=fast?'#ff5548':'#46fcb0'
+ const fs=Math.max(12,Math.min(20,m*.52))
+ const cy=-2.15-fs/m-2.9*Math.min(1,Math.max(0,(10-(d-car.x))/5))
+ for(const side of [-1,1]){
+  const j=side*.62
+  box(j-.11,cy,.22,-cy,iron)
+  box(j-.055,cy,.08,-cy,'#9e6670')
+  box(j-.2,-.18,.4,.2,iron,.04)
+ }
+ ctx.save();ctx.translate(0,cy);ctx.scale(fs/m,fs/m)
+ box(-3.27,-1.04,6.54,2.08,iron,.36)
+ box(-3.13,-.91,6.26,1.82,enamel(-.91,1.82,'#fff1a9','#e29442','#84402c'),.28)
+ box(-3.02,-.8,6.04,1.6,fast?'#461927':'#10313b',.22)
+ for(const j of [-2.75,2.75])dot(j,0,.089,'#ffe39c')
+ ctx.font='900 1px system-ui';ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=fast?'#ffb097':'#90ffd7'
+ ctx.fillText(window.epochEnglish?'≤ 28 km/h':'≤ 28 км/ч',0,.015,5.06)
+ ctx.restore()
+ ctx.save();ctx.translate(0,-.84);ctx.rotate(-angle(d))
+ box(-1.2,-.47,2.4,.94,iron,.13)
+ box(-1.1,-.36,2.2,.72,'#343956',.08)
+ for(let j=-1.07;j<.68;j+=.56)poly('#ffb834',j,-.05,j+.28,-.34,j+.53,-.34,j+.06,.27,j,.27)
+ box(-1.04,.29,2.08,.05,'#b27036')
+ for(const j of [-1.03,1.03])dot(j,0,.056,'#fff3b4')
+ signalLamp(0,0,.39,lit);ctx.restore()
+}
+function drawLiftBridge(a,c,x,s,ground){
+ const ink='#0c1228',gold='#ffbd50',steel='#6595ae',edge='#c6eaf1'
+ const col=a.wait?'#ff505c':a.done||c.usedRush===a.post?'#51ffd0':gold
+ // The trigger stops the locomotive at its centre, four metres behind its nose.
+ x+=4.2*s;ctx.translate(4.2,(ground(x)-ground(x-4.2*s))/s)
+ const deck=d=>(ground(x+d*s)-ground(x))/s
+ const lift=a.wait?(Math.atan2(deck(6),6)+.79)*Math.sin(a.wait/a.total*Math.PI):0
+ // Cut away the road stripe so the lifted span exposes the gap.
+ ctx.beginPath();ctx.moveTo(0,0)
+ for(let i=0;i<=12;i++)ctx.lineTo(i/2,deck(i/2)-.055)
+ ctx.lineTo(6,deck(6)+6);ctx.lineTo(0,6);fill('#0d1229')
+ for(let j=0;j<4;j++){
+  const yy=2.2+j*.46+Math.max(0,deck(6))
+  box(.55,yy,4.9,.055,'#1e3954')
+  box(.74+(j*1.25)%3,yy,1.12,.05,'#377491')
+ }
+ for(const j of [0,6]){
+  const y=deck(j)
+  box(j-.54,y+.08,1.08,6,ink,.06)
+  for(let i=0;i<11;i++){
+   const yy=y+.22+i*.48
+   box(j-.45,yy,.9,.43,i%2?'#545072':'#434469',.035)
+   box(j-.44,yy,.88,.055,'#897b92')
+   box(j-.36+(i%2)*.45,yy,.06,.43,'#272640')
+  }
+  box(j-.74,y+.09,1.48,.44,ink,.05)
+  box(j-.62,y+.15,1.24,.12,steel)
+ }
+ // Cast iron lifting tower, pulley and tension cables.
+ const tipX=6*Math.cos(lift)+deck(6)*Math.sin(lift),tipY=deck(6)*Math.cos(lift)-6*Math.sin(lift)
+ for(const side of [-1,1]){
+  girder(side*.45,.12,side*.22,-3.65,.26,ink)
+  girder(side*.45,.12,side*.22,-3.65,.11,steel)
+ }
+ for(let j=0;j<5;j++)girder((j%2?1:-1)*(.4-.04*j),-.68*j,(j%2?-1:1)*(.36-.04*j),-.68*(j+1),.1,ink)
+ girder(0,-3.56,tipX,tipY,.115,ink);girder(0,-3.6,tipX,tipY-.04,.036,'#cbb59a')
+ box(-.53,-4.54,1.06,1.24,ink,.16);box(-.58,-4.61,1.16,.15,gold,.04)
+ signalLamp(0,-3.99,.31,col)
+ ctx.save();ctx.rotate(-lift)
+ for(let i=0;i<6;i++){
+  const a=deck(i),b=deck(i+1)
+  poly('#14243b',i,a,i+1,b,i+1,b+1.08,i,a+1.08)
+  for(const j of [0,1]){
+   girder(i,a+.18+j*.8,i+1,b+.98-j*.8,.12,j?'#406780':steel)
+  }
+  for(const [dy,width,tint] of [[.12,.28,ink],[1,.23,ink],[.08,.13,edge],[1,.08,steel],[-.035,.075,gold]]){
+   girder(i,a+dy,i+1,b+dy,width,tint)
+  }
+  box(i-.07,a+.15,.14,.81,'#86aabc')
+  for(const y of [.15,.96])dot(i,a+y,.067,gold)
+ }
+ for(const j of [0,6]){
+  const y=deck(j)+.22
+  dot(j,y,.34,ink);dot(j,y,.255,gold);dot(j,y,.16,ink);dot(j,y,.09,edge)
+ }
+ ctx.restore()
+}
+function freightTrack(f,screen,top,road){
+ const ink='#1b1429',gold='#ffbe55',beam='#bf6636'
+ const active=f.upper||!f.chosen
+ const len=f.end-f.start
+ ctx.save();ctx.translate(screen(f.start),0);ctx.scale(m,m)
+ const y=d=>top(d+f.start)/m,base=d=>road(screen(f.start+d))/m
+ for(let j=3;j<len-3;j+=2){
+  const a=y(j),b=y(j+2),lo=base(j)-.15,hi=base(j+2)-.15
+  for(const [a1,b1] of [[a+.21,hi],[lo,b+.21]]){
+   girder(j,a1,j+2,b1,.21,ink);girder(j,a1,j+2,b1,.095,beam)
+  }
+  box(j-.16,a,.32,lo-a,ink);box(j-.08,a,.12,lo-a,'#e0924e')
+  box(j-.26,a,.52,.22,ink,.04);dot(j,a+.15,.065,gold)
+  box(j-.34,lo-.16,.68,.26,ink,.04)
+  box(j-.28,lo-.15,.56,.07,'#b7b2b1')
+ }
+ ctx.beginPath()
+ for(let j=0;j<=len;j+=.25)ctx.lineTo(j,y(j))
+ for(const [width,color] of [[.46,ink],[.29,'#814830'],[.145,active?'#ffd17c':'#9392ac']]){
+  ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()
+ }
+ for(let j=3;j<len-2;j+=2)dot(j,y(j)+.09,.073,'#ffdf92')
+ ctx.restore()
+ if(!car.cargo&&car.x<f.crate){
+  ctx.save();ctx.translate(screen(f.crate),top(f.crate));ctx.scale(m,m)
+  if(!active)ctx.globalAlpha=.72
+  const wood=enamel(-2.2,2,'#ffb252','#d16429','#812b24')
+  ctx.shadowColor='#ffb42c';ctx.shadowBlur=active?13:0
+  box(-1.19,-2.25,2.38,2.08,ink,.12);ctx.shadowBlur=0
+  box(-1.09,-2.15,2.18,1.88,wood,.07)
+  for(let j=1;j<6;j++){
+   const a=-1.09+j*.36
+   box(a,-2.1,.048,1.8,'#823722');box(a+.05,-2.1,.04,1.8,'#ffb447')
+  }
+  for(const k of [-1,1]){
+   girder(k*.94,-2,-k*.94,-.41,.27,ink);girder(k*.94,-2,-k*.94,-.41,.16,'#ffd478')
+   box(k*.97-.1,-2.18,.2,1.93,ink)
+   for(const y of [-2.04,-.42])dot(k*.97,y,.064,'#fff0aa')
+  }
+  for(const y of [-2.19,-.42])box(-.86,y,1.72,.13,gold)
+  box(-1.32,-.21,2.64,.18,ink,.055)
+  box(-1.2,-.18,2.4,.062,'#acc4cb')
+  const fs=Math.max(11/m,.52)
+  ctx.save();ctx.translate(0,-2.36-.75*fs);ctx.scale(fs,fs)
+  box(-1.94,-.72,3.88,1.44,ink,.3)
+  ctx.fillStyle='#ffdc86';ctx.font='900 1px system-ui';ctx.textBaseline='middle';ctx.textAlign='center'
+  ctx.fillText(window.epochEnglish?'CARGO':'ГРУЗ',0,0,3.38);ctx.restore()
+  ctx.restore()
+ }
+ const xx=screen(f.start),yy=top(f.start)
+ ctx.save();ctx.translate(xx,yy);ctx.scale(m,m)
+ box(-.105,-2.45,.21,2.5,ink);box(-.05,-2.45,.075,2.45,'#df9550')
+ ctx.translate(0,-2.3);ctx.rotate(active?-.48:.48)
+ poly(ink,0,-.22,1.18,-.22,1.18,-.48,1.86,0,1.18,.48,1.18,.22,0,.22)
+ poly(active?gold:'#73deff',0,-.11,1.28,-.11,1.28,-.27,1.67,0,1.28,.27,1.28,.11,0,.11)
+ signalLamp(0,0,.25,active?gold:'#73deff')
+ ctx.restore()
+}
+
 function markers(anchor,road){
   for(const d of [...(car.jet?gates:hazards).slice(car.next),routeLength(car)]){
     const x=anchor+(d-car.x)*m
@@ -5782,24 +6241,7 @@ function markers(anchor,road){
     }else if(car.jet){
       drawRiftBollard()
     }else{
-      const fast=car.v>safeSpeed
-      const color=fast?'#ff9787':'#85ffc0'
-      ctx.save()
-      ctx.translate(0,-2.55)
-      ctx.scale(1/m,1/m)
-      const fs=Math.max(12,Math.min(20,m*.52))
-      const ry=fs*.85
-      box(-fs*3,-2*ry,fs*6,2*ry,'#10232e',6)
-      ctx.strokeStyle=color;ctx.lineWidth=2;ctx.stroke()
-      ctx.fillStyle=color;ctx.font='900 '+fs+'px system-ui';ctx.textAlign='center'
-      ctx.fillText((window.epochEnglish?'≤ 28 km/h':'≤ 28 км/ч'),0,-ry+fs*.33)
-      ctx.restore()
-      ctx.rotate(-angle(d))
-      box(-.5,-1.45,.22,1.45,dark)
-      box(.5,-1.45,.22,1.45,dark)
-      box(-.8,-1.55,1.8,.85,dark,.08)
-      for(let i=-.75;i<.6;i+=.56)poly(brass,i,-.78,i+.28,-.78,i+.57,-1.47,i+.29,-1.47)
-      dot(.1,-1.85,.26,fast?red:'#2ec773');dot(.1,-1.85,.14,cream)
+      steamLimit(car.v>safeSpeed,d)
     }
     ctx.restore()
   }
@@ -5811,27 +6253,46 @@ function drawTrailer(anchor,road,trainY){
   ctx.save()
   const u=Math.max(.78,Math.min(1.65,m/23)),ink='#160f1d',brass='#ffcf72'
   ctx.translate(x,y);ctx.scale(u,u)
-  box(-4,-96,8,97,ink,1);box(-2,-87,4,87,'#bd8557')
-  for(const v of [-31,-10])box(-5,v,10,4,ink,1)
-  box(-9,-5,18,5,'#53383a',1)
-  box(-54,-113,108,78,ink,8)
-  box(-51,-110,102,72,brass,6)
-  box(-49,-108,98,68,'#322135',5)
-  for(const j of [-44,44])for(const k of [-102,-46])dot(j,k,1.8,brass)
-  box(-34,-100,68,23,'#a03729',2)
-  box(-37,-103,74,4,brass,1)
-  box(-38,-79,76,4,brass,1)
-  ctx.strokeStyle=brass;ctx.lineWidth=2.3
-  for(const j of [-32,-10,12]){
-   ctx.beginPath();ctx.rect(j,-99,20,20)
-   ctx.moveTo(j,-99);ctx.lineTo(j+20,-79);ctx.moveTo(j,-79);ctx.lineTo(j+20,-99);ctx.stroke()
+  // Enamel station marker with a freight car resting on the sign cap.
+  const steel=enamel(-101,38,'#dbeffe','#678ca7','#20304a')
+  const bevel=enamel(-67,35,'#fff7b0','#e28a38','#935036')
+  const timber=enamel(-100,27,'#fa9845','#c34826','#642338')
+  for(const j of [-34,34]){
+   box(j-4,-50,8,51,ink,1);box(j-2,-41,4,40,'#89533b')
+   box(j-2,-36,1.5,31,'#e5ab5f');box(j-7,-5,14,5,ink,1)
   }
-  for(const j of [-23,23]){
-   dot(j,-74,7,ink);dot(j,-74,5,brass);dot(j,-74,2,ink)
+  box(-49,-103,98,32,ink,3);box(-46,-100,92,26,timber,1)
+  for(let i=-95;i<-74;i+=5){box(-46,i,92,1,'#5b203977');box(-46,i+1,92,.6,'#ffbf6f99')}
+  for(const side of [-1,1]){
+   ctx.save();ctx.scale(side,1)
+   poly(ink,16,-77,39,-99,44,-98,21,-76)
+   poly(brass,17,-77,40,-99,42,-98,20,-77)
+   for(const j of [14,44]){
+    box(j-2.6,-100,5.2,26,ink);box(j-1.5,-100,3,26,steel)
+    for(const k of [-97,-78])dot(j,k,1,'#fff2ab')
+   }
+   ctx.restore()
   }
-  box(-38,-68,76,2,'#e4b683')
-  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#fff4cd'
-  ctx.font='900 17px system-ui';ctx.fillText(window.epochEnglish?'WAGON':'ВАГОН',0,-53,78)
+  box(-51,-105,102,6,ink,2);box(-49,-104,98,3,brass,1)
+  box(-12,-99,24,23,ink,3);box(-10,-97,20,19,'#243550',2)
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='#ffe0a2'
+  ctx.font='900 13px system-ui';ctx.fillText('ER',0,-87,18)
+  box(-54,-75,108,8,ink,2);box(-51,-74,102,2.5,brass,1)
+  box(-15,-69,30,6,steel,2)
+  for(const j of [-31,31]){
+   dot(j,-67,10,ink);dot(j,-67,8,steel);dot(j,-67,6.6,ink)
+   for(let i=0;i<8;i++){
+    const a=i*Math.PI/4
+    ctx.beginPath();ctx.moveTo(j,-67);ctx.lineTo(j+6.7*Math.cos(a),-67+6.7*Math.sin(a))
+    ctx.strokeStyle=brass;ctx.lineWidth=1.3;ctx.stroke()
+   }
+   dot(j,-67,3,ink);dot(j,-67,2,brass)
+  }
+  box(-62,-59,124,33,ink,6);box(-60,-57,120,28,bevel,5)
+  box(-58,-55,116,24,'#13263b',4)
+  for(const j of [-52,52])dot(j,-43,1.6,brass)
+  ctx.font='900 16px system-ui';ctx.fillStyle='#fff2c8'
+  ctx.fillText(window.epochEnglish?'HOLD GAS':'Держи ГАЗ',0,-43,91)
   ctx.restore()
   return
  }
@@ -6041,21 +6502,7 @@ function drawChoice(anchor,road,y){
  ctx.save()
  if(f&&screen(f.start)<w+5*m&&screen(f.end)>-5*m){
   const top=d=>road(screen(d))-m*(rail(d,f,true)-height(d))
-  ctx.beginPath()
-  for(let d=f.start;d<=f.end;d+=.25)ctx.lineTo(screen(d),top(d))
-  ctx.strokeStyle='#211332';ctx.lineWidth=.55*m;ctx.stroke()
-  ctx.strokeStyle=f.upper?'#ffdd74':'#edab60';ctx.lineWidth=.18*m;ctx.stroke()
-  ctx.setLineDash([.19*m,.52*m]);ctx.lineWidth=.34*m;ctx.stroke();ctx.setLineDash([])
-  if(!car.cargo&&car.x<f.crate){
-   ctx.save();ctx.translate(screen(f.crate),top(f.crate));ctx.scale(m,m)
-   ctx.shadowColor='#ffb638';ctx.shadowBlur=14
-   box(-.95,-2,1.9,1.9,'#ffda63',.18);ctx.shadowBlur=0
-   box(-.78,-1.83,1.56,1.56,'#ad4927',.08)
-   box(-.18,-1.97,.36,1.86,'#ffe17b');box(-.91,-1.3,1.82,.3,'#ffe17b')
-   poly('#ffe75c',-.55,-2.95,.55,-2.95,0,-2.36)
-   ctx.restore()
-  }
-  dot(screen(f.start),top(f.start),.33*m,'#ffefad')
+  freightTrack(f,screen,top,road)
  }
  for(const z of car.zones){
   if(screen(z.end)<0||screen(z.start)>w)continue
@@ -6099,7 +6546,7 @@ function draw(t){
   }else for(let i=Math.floor(car.x-anchor/m);i<car.x+w/m;i++){
     const x=anchor+(i-car.x)*m
     box(x,road(x)+m*(1.2+.45*Math.sin(i*41)),m*.35,m*.095,'#713570',2)
-    if(!car.jet && i>0 && i<routeLength(car) && i%25===0 && car.risks.every(a=>Math.abs(a.x-i)>7) && hazards.every(d=>Math.abs(d-i)>5)){
+    if(!car.jet && i>0 && i<routeLength(car) && i%25===0 && (!car.fork||i<car.fork.start-4||i>car.fork.end+4)&&car.risks.every(a=>i<a.x-7||i>a.x+13) && hazards.every(d=>Math.abs(d-i)>5)){
       box(x,road(x)-2*m,m*.12,2*m,dark)
       const fs=Math.max(10,m*.48)
       box(x-fs*1.87,road(x)-2*m-fs*.75,fs*3.74,fs*1.5,cream,3)
@@ -6113,7 +6560,7 @@ function draw(t){
   ctx.shadowBlur=10;ctx.lineWidth=2;ctx.stroke();ctx.restore()
   surface(k,t,anchor,road)
   headlights(k,anchor,y,road)
-  if(car.job?.id===4)lightning(t)
+  if(car.job?.id===4&&k!==4)lightning(t)
   if(car.jet&&car.job&&car.z>0){
    ctx.save()
    const x=anchor-4.6*m,cy=y-(car.z+1)*m
@@ -6129,6 +6576,7 @@ function draw(t){
   if(car.job&&!car.jet&&car.parts.rails)for(let d=4-car.x%4;d<30;d+=4){const x=anchor+d*m;dot(x,road(x)+6,2.6,'#ffec9f')}
   markers(anchor,road)
   if(car.cycle>=5)drawChoice(anchor,road,y)
+  if(!car.jet)drawRisk(anchor,m,road)
   if(car.cycle>=6&&!car.jet)drawTrailer(anchor,road,y)
   if(car.rival&&car.status==='running')drawGhost(t,anchor,y)
   if(car.jet&&car.cycle>=4){
@@ -6168,7 +6616,7 @@ function draw(t){
     }
   }
   if(!car.jet)drawCannon(anchor,y)
-  drawRisk(anchor,m,road)
+  if(car.jet)drawRisk(anchor,m,road)
   drawCoins(t,anchor,m,(x,z)=>y-(z+1.1)*m)
   indicators()
   if(car.jet){
@@ -6329,7 +6777,7 @@ function exerciseHud(ended,jetKey){
   if(ended)return done(false,topic[1])
   if(!i&&car.next===0)return cue(hazards[0]-car.x<14&&car.v>safeSpeed?'brake':'gas',(window.epochEnglish?'Detonator ≤ 28 km/h':'У детонатора ≤ 28 км/ч'),(window.epochEnglish?'Then hold GAS and DASH':'После него держи ГАЗ и РЫВОК'))
   if(i===1&&car.x<1208)return cue('gas',(window.epochEnglish?'Accelerate · drone ahead':'Разгоняйся · впереди дрон'),(window.epochEnglish?'On cue press BOOST or brake':'На сигнал нажми BOOST или тормоз'))
-  if(i===2&&car.x<19)return cue('brake',(window.epochEnglish?'Drop below the meteor':'Спустись ниже метеора'),(window.epochEnglish?'Or hold BEAM on cue':'Или держи ЛУЧ по сигналу'))
+  if(i===2&&car.x<19)return cue('',(window.epochEnglish?'Wait for the arrow':'Дождись стрелки'),(window.epochEnglish?'Dodge on cue or hold BEAM':'По сигналу уклонись или держи ЛУЧ'))
   riskCue();return
  }
  if(car.hits&&!(i===1&&n===6))return done(false,i===2?(window.epochEnglish?'Gate hit. Keep the center of the saucer inside the gap.':'Задел створку. Держи центр тарелки в просвете ворот.'):!i?(window.epochEnglish?'Brake to 28 km/h or less before the sign.':'Тормози перед знаком до 28 км/ч или ниже.'):n===1?(window.epochEnglish?'Radar limit is 50 km/h.':'У радара нужно 50 км/ч или меньше.'):(window.epochEnglish?'Barrier hit. On green press BOOST, while holding gas.':'Задел барьер. На зелёный нажми BOOST, не отпуская газ.'))
@@ -8663,13 +9111,14 @@ const scoreLabel=d=>(d.era===2?d.centers+(window.epochEnglish?' centered · ':' 
 const duelTitle=d=>vehicles[d.era]+(window.epochEnglish?' · Lap ':' · Круг ')+d.cycle
 function duelURL(d){
  const raw=[d.era,d.cycle,d.seed,d.kit,d.ticks,d.centers].join('.')
- return gameUrl+(d.era===2&&[6,8,10].includes(d.cycle)&&!d.oldSky?'#er3.':d.era===2&&d.cycle>=5&&!d.legacy?'#er2.':'#er1.')+raw+'.'+checksum(raw)
+ return gameUrl+(d.era===2&&d.cycle>=7&&!d.oldAim?'#er4.':d.era===2&&[6,8,10].includes(d.cycle)&&!d.oldSky?'#er3.':d.era===2&&d.cycle>=5&&!d.legacy?'#er2.':'#er1.')+raw+'.'+checksum(raw)
 }
 function parseDuel(hash){
- if(hash.length>100||!/^#er[123]\.\d\.(?:[1-9]|10)\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
+ if(hash.length>100||!/^#er[1234]\.\d\.(?:[1-9]|10)\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
  const [,e,c,s,kit,t,n]=hash.split('.')
  const d={era:+e,cycle:+c,seed:+s,kit,ticks:+t,centers:+n}
- if(!hash.startsWith('#er3.'))d.oldSky=true
+ if(!hash.startsWith('#er4.'))d.oldAim=true
+ if(d.oldAim&&!hash.startsWith('#er3.'))d.oldSky=true
  if(d.era===2&&d.cycle>=5&&hash.startsWith('#er1.'))d.legacy=true
  const keys=raceKit(d.era,d.cycle)
  if(!keys||!d.cycle||d.cycle>10||!d.seed||d.seed>=2147483647||kit.length!==keys.length||
