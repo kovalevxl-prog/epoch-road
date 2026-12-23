@@ -694,14 +694,77 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="racePrivacy" hidden>По ссылке любой сможет увидеть имя, трассу, настройки родстера и движение машины. Личная подпись и прогресс останутся у тебя.</p>
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
+<style>
+#capsule51{box-sizing:border-box;width:min(94vw,660px);max-width:94vw;max-height:92vh;max-height:92dvh;margin:auto;padding:16px 20px 20px;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;color:#f9f6ff;background:radial-gradient(ellipse at top left,#40245d,transparent 65%),#0d102b;border:1px solid #8985ea;border-top:2px solid #82faff;border-radius:22px;font:600 14px/1.4 system-ui;text-align:left}
+#capsule51::backdrop{background:#040716cf}
+#capsule51 *{box-sizing:border-box;touch-action:pan-y}
+#capsule51 .capTop,#capsule51 .capRow{display:flex;align-items:center;gap:8px;justify-content:space-between}
+#capsule51 small{font-size:10px;letter-spacing:2px;color:#86fff0}
+#capsule51 h2{font:italic 900 23px/1.2 system-ui;margin:3px 0 0}
+#capsule51 button,#capsule51 input{width:100%;height:auto;min-height:44px;background:#25244e;border:1px solid #7679b9;border-radius:12px;color:white;font:800 14px system-ui;box-shadow:none;padding:9px;cursor:pointer}
+#capsule51 input{font-size:16px;min-width:0;color-scheme:dark;background:#101333}
+#capsule51 button:disabled{opacity:.48}
+#capsule51 #capClose{border-radius:50%;width:44px;height:44px;flex-shrink:0}
+#capsule51 .capGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:16px;margin-top:13px}
+#capsule51 .capStack{display:flex;flex-direction:column;gap:9px;min-width:0}
+#capsule51 p{margin:0;font-size:13px;color:#c6d3ec;overflow-wrap:anywhere;white-space:normal}
+#capsule51 .capPrint{position:relative;display:grid;place-items:center;overflow:hidden;min-height:118px;border-radius:15px;background:radial-gradient(ellipse at 48% 85%,#df7d8c,transparent 53%),linear-gradient(165deg,#0a1944,#583e93);border:1px solid #a9b6ee66}
+#capsule51 img{display:block;width:100%;height:clamp(122px,32vh,256px);object-fit:contain;background:#090e23}
+#capEmpty{font-size:45px;color:#fff4c9}
+#capsule51 #capPerson{font:900 21px/1.2 system-ui;color:#fff;overflow-wrap:anywhere}
+#capsule51 #capWhen{color:#ffc8ae}
+#capsule51 audio{width:100%;height:44px;touch-action:auto}
+#capsule51 .capGo{background:linear-gradient(100deg,#86ffde,#65dbff);color:#101330;border:none;font-size:16px}
+#capsule51 .capMinor{color:#ffb7da;background:#311f40;max-width:38%}
+#capsule51 #capNotice{color:#ffcf88}
+#capsule51 #capRec.live{background:#a02852;border-color:#ff98a8}
+#mem .capsuleLink{border-color:#cd8ae0;color:#ffe0f9;background:linear-gradient(110deg,#442155,#252150)}
+@media(max-width:580px){#capsule51 .capGrid{grid-template-columns:1fr;gap:10px}#capsule51{padding:13px}#capsule51 img{height:23vh}}
+@media(min-width:581px) and (max-height:480px){
+ #capsule51{padding:9px 15px 12px;max-height:96dvh}
+ #capsule51 .capStack{gap:5px}
+ #capsule51 .capGrid{margin-top:5px}
+ #capsule51 p{font-size:12px}
+ #capsule51 h2{font-size:20px}
+ #capsule51 .capPrint{min-height:85px}
+ #capsule51 img{height:30vh}
+ #capsule51 #capSave{position:sticky;bottom:0;z-index:1}
+}
+#capsule51 .capRow:has(>button[hidden]+button[hidden]){display:none}
+#capsule51 #capSave[hidden]{display:none!important}
+</style>
+<dialog id="capsule51" aria-labelledby="capTitle">
+<div class="capTop"><div><small>EPOCH ROAD · RIFT GT</small><h2 id="capTitle"></h2></div><button id="capClose" class="closeIcon"></button></div>
+<div class="capGrid">
+<div class="capStack">
+<div class="capPrint"><span id="capEmpty">♡</span><img id="capImage" hidden alt=""></div>
+<div id="capPhotoRow" class="capRow"><button id="capPhoto"></button><button id="capDropPhoto" class="capMinor"></button></div>
+<input hidden id="capPicture" type="file" accept="image/*">
+<p id="capPerson"></p><p id="capWhen"></p><p id="capNote"></p>
+</div>
+<div class="capStack">
+<p id="capNotice" role="status"></p>
+<div class="capStack" id="capEditor">
+<label for="capDate" id="capDateLabel"></label><input type="date" id="capDate" required min="0001-01-01" max="9999-12-31">
+<button id="capRec"></button><input hidden id="capSound" type="file" accept="audio/*">
+<div class="capRow"><button id="capChoose"></button><button id="capDropVoice" class="capMinor"></button></div>
+</div>
+<audio id="capPlayer" controls playsinline hidden preload="metadata"></audio>
+<button id="capSave" class="capGo"></button>
+<button id="capRide" class="capGo"></button>
+<div class="capRow"><button id="capEdit"></button><button id="capExport"></button></div>
+<p id="capPrivacy"></p>
+</div>
+</div>
+</dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>50 / ANNIVERSARY · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>51 / TIME CAPSULE · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
 <p><b>Карьера и заезды сохраняются отдельно.</b> Не стирай старый телефон, пока не проверишь обе копии на новом.</p>
 <h3>Памятные заезды</h3>
-<ol><li>В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
+<ol><li class="capHelp51">В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
 <li>Если файл скачался, перемести его из «Загрузок» в iCloud Drive. Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне.</li>
 <li>Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из iCloud / Файлов». Выбери файл JSON и проверь «Проехать вместе».</li></ol>
 <h3>Карьера и монеты</h3>
@@ -731,7 +794,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>50 / ANNIVERSARY · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>51 / TIME CAPSULE · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -775,7 +838,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <summary>Как перенести игру на новый телефон?</summary>
 <p><b>Карьера и заезды сохраняются отдельно.</b> Не стирай старый телефон, пока не проверишь обе копии на новом.</p>
 <h3>Памятные заезды</h3>
-<ol><li>В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
+<ol><li class="capHelp51">В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться · iCloud Drive» → «Сохранить в Файлы» → iCloud Drive → «Сохранить».</li>
 <li>Если файл скачался, перемести его из «Загрузок» в iCloud Drive. Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне.</li>
 <li>Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из iCloud / Файлов». Выбери файл JSON и проверь «Проехать вместе».</li></ol>
 <h3>Карьера и монеты</h3>
@@ -966,7 +1029,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>50 / ANNIVERSARY</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>51 / TIME CAPSULE</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -986,7 +1049,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 50</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 51</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -4029,7 +4092,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'50 / ANNIVERSARY · 10 LAPS   ·   LAP ':'50 / ANNIVERSARY · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'51 / TIME CAPSULE · 10 LAPS   ·   LAP ':'51 / TIME CAPSULE · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -7594,7 +7657,7 @@ function mix(){
  el('trackName').textContent=playlist[eraIndex()]
  if(!ac||!musicBus)return
  const now=ac.currentTime
- musicBus.gain.setTargetAtTime(muted?0:prefs.musicLevel/100,now,.025)
+ musicBus.gain.setTargetAtTime(muted||capsuleBox.open&&(!el('capPlayer').paused||session51?.mic)?0:prefs.musicLevel/100,now,.025)
  worldLevel()
  fxBus.gain.setTargetAtTime(prefs.sfx?prefs.fxLevel/100:0,now,.018)
 }
@@ -7824,6 +7887,245 @@ el('inviteCopy').onclick=async()=>{
  inviteStatus.textContent=raceInvite?(window.epochEnglish?'Link copied. Send it to a friend.':'Ссылка скопирована. Отправь её другу.'):(window.epochEnglish?'Invite copied. Paste it into a message.':'Приглашение скопировано. Вставь его в сообщение другу.')
 }
 const mem=el('mem'), albumPrefix='epoch-keepsake-'
+// Private attachments never become fields of the race or the challenge URL.
+const capsuleBox=el('capsule51'),say51=(ru,en)=>window.epochEnglish?en:ru
+let db51,session51=null
+for(const li of document.querySelectorAll('.capHelp51')){
+ li.textContent=say51('Открой «Заезды на память». Для фото и голоса выбери «Открыть капсулу» → «Файл · iCloud». Без вложений выбери «Только заезд · iCloud Drive». Затем «Сохранить в Файлы» → iCloud Drive.','Open Memories. For photos and voice choose Open capsule → File · iCloud. For the ride alone choose Share ride only · iCloud Drive. Then Save to Files → iCloud Drive.')
+}
+function attachments51(op,key,value){
+ if(!db51)db51=new Promise((resolve,reject)=>{
+  const req=indexedDB.open('epoch-road-capsules',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('media')
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{req.result.onversionchange=()=>{req.result.close();db51=null};resolve(req.result)}
+ }).catch(e=>{db51=null;throw e})
+ return db51.then(db=>new Promise((resolve,reject)=>{
+  const tx=db.transaction('media',op==='get'||op==='count'?'readonly':'readwrite'),store=tx.objectStore('media')
+  const req=op==='put'?store.put(value,key):store[op](key)
+  tx.oncomplete=()=>resolve(req.result)
+  tx.onabort=()=>reject(tx.error)
+ }))
+}
+function capsuleDate(time){
+ const d=new Date(time)
+ return [String(d.getFullYear()).padStart(4,'0'),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function validDate51(day){
+ if(typeof day!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(day)||day.startsWith('0000'))return false
+ const d=new Date(day+'T12:00:00Z')
+ return Number.isFinite(+d)&&d.toISOString().slice(0,10)===day
+}
+function asData51(blob){
+ return new Promise((ok,fail)=>{
+  const reader=new FileReader()
+  reader.onload=()=>ok(reader.result)
+  reader.onerror=fail;reader.readAsDataURL(blob)
+ })
+}
+async function photo51(file){
+ if(file.size>25000000||!file.type.startsWith('image/')||file.type.includes('svg'))throw Error()
+ const url=URL.createObjectURL(file)
+ try{
+  const im=new Image();im.src=url;await im.decode()
+  const s=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),canvas=document.createElement('canvas')
+  canvas.width=Math.max(1,Math.round(im.naturalWidth*s));canvas.height=Math.max(1,Math.round(im.naturalHeight*s))
+  const painter=canvas.getContext('2d')
+  painter.fillStyle='#0d102b';painter.fillRect(0,0,canvas.width,canvas.height)
+  painter.drawImage(im,0,0,canvas.width,canvas.height)
+  const data=canvas.toDataURL('image/jpeg',.86)
+  if(data.length>3000000||!data.startsWith('data:image/jpeg;base64,'))throw Error()
+  return data
+ }finally{URL.revokeObjectURL(url)}
+}
+function audioType51(type){
+ return /^audio\/(mp4|mpeg|wav|x-wav|webm|ogg|aac|x-m4a|m4a)$/.test(type)
+}
+async function verify51(v){
+ if(v?.format!=='ER-CAPSULE-1'||!validDate51(v.day)||typeof v.photo!=='string'||typeof v.voice!=='string')throw Error()
+ if(v.photo){
+  if(v.photo.length>3000000||!v.photo.startsWith('data:image/jpeg;base64,'))throw Error()
+  const im=new Image();im.src=v.photo;await im.decode()
+  if(Math.max(im.naturalWidth,im.naturalHeight)>1280)throw Error()
+ }
+ if(v.voice){
+  const header=v.voice.slice(0,50).match(/^data:(audio\/[\w-]+);base64,/)
+  if(v.voice.length>5500000||!header||!audioType51(header[1])||atob(v.voice.slice(header[0].length)).length<8)throw Error()
+ }
+ return {format:v.format,day:v.day,photo:v.photo,voice:v.voice}
+}
+function capStatus(text){el('capNotice').textContent=text;el('capNotice').hidden=!text}
+function muteScore51(){
+ const a=el('capPlayer')
+ if(ac&&musicBus)musicBus.gain.setTargetAtTime(capsuleBox.open&&(!a.paused||session51?.mic)?0:prefs.music?prefs.musicLevel/100:0,ac.currentTime,.04)
+}
+function render51(s){
+ if(s!==session51)return
+ const v=s.data,edit=s.edit,busy=s.busy||!!s.mic
+ const text=(id,ru,en)=>el(id).textContent=say51(ru,en)
+ text('capTitle','Капсула времени','Time capsule')
+ el('capClose').setAttribute('aria-label',say51('Закрыть','Close'))
+ el('capPerson').textContent=s.r.name
+ el('capNote').textContent=s.r.note
+ el('capWhen').textContent=new Date(v.day+'T12:00:00').toLocaleDateString(window.epochEnglish?'en-US':'ru-RU',{year:'numeric',month:'long',day:'numeric'})
+ el('capWhen').hidden=edit
+ el('capEditor').hidden=el('capPhotoRow').hidden=el('capSave').hidden=!edit
+ el('capRide').hidden=el('capEdit').hidden=el('capExport').hidden=edit
+ el('capDate').value=v.day
+ text('capDateLabel','Дата воспоминания','Memory date')
+ text('capPhoto',v.photo?'Заменить фото':'＋ Фото',v.photo?'Replace photo':'＋ Photo')
+ text('capDropPhoto','Убрать','Remove')
+ text('capDropVoice','Убрать','Remove')
+ text('capChoose','Аудиофайл','Audio file')
+ text('capSave','Сохранить капсулу','Save capsule')
+ text('capRide','Проехать вместе ▶','Ride together ▶')
+ text('capEdit','Изменить','Edit')
+ text('capExport','Файл · iCloud','File · iCloud')
+ text('capRec',s.mic?'■ Остановить':'● Записать голос · 30 с',s.mic?'■ Stop':'● Record voice · 30 s')
+ el('capRec').hidden=!(window.MediaRecorder&&navigator.mediaDevices?.getUserMedia)
+ el('capRec').classList.toggle('live',!!s.mic)
+ for(const id of ['capSave','capPhoto','capDropPhoto','capChoose','capDropVoice','capDate'])el(id).disabled=busy
+ el('capClose').disabled=!!s.saving
+ el('capRec').disabled=!!s.busy
+ el('capDropPhoto').hidden=!v.photo;el('capDropVoice').hidden=!v.voice
+ el('capImage').hidden=!v.photo;el('capEmpty').hidden=!!v.photo
+ if(v.photo&&el('capImage').getAttribute('src')!==v.photo)el('capImage').src=v.photo
+ const a=el('capPlayer')
+ a.hidden=!v.voice||!!s.mic
+ if(v.voice&&a.getAttribute('src')!==v.voice)a.src=v.voice
+ if(!v.voice){a.pause();a.removeAttribute('src')}
+ text('capPrivacy',edit?'Общий альбом на этом устройстве. В ссылку на гонку фото и голос не попадут.':'Для переноса нажми «Файл · iCloud» → «Сохранить в Файлы» → iCloud Drive. На новом телефоне открой файл в «Заездах на память». Файл включает личные вложения.',
+ edit?'Shared album on this device. Race links exclude photos and voice.':'Tap File · iCloud → Save to Files → iCloud Drive. On your new device open the file in Memories. The file includes personal media.')
+}
+function open51(key,r,data,button){
+ if(capsuleBox.open)return
+ stopScreening()
+ const s=session51={key,r,button,edit:!data,data:data?{...data}:{format:'ER-CAPSULE-1',day:capsuleDate(r.date),photo:'',voice:''}}
+ s.saved={...s.data}
+ capStatus('');render51(s);capsuleBox.showModal();capsuleBox.scrollTop=0
+}
+function close51(){
+ const s=session51
+ if(s?.saving)return
+ if(s?.mic){stopMic51(s);return}
+ if(s?.edit&&(s.busy||Object.keys(s.saved).some(k=>s.saved[k]!==s.data[k]))){
+  if(!window.confirm(say51('Закрыть без сохранения изменений капсулы?','Discard unsaved capsule changes?')))return
+ }
+ session51=null
+ const a=el('capPlayer');a.pause();a.removeAttribute('src');a.load()
+ el('capImage').removeAttribute('src')
+ capsuleBox.close();muteScore51()
+}
+capsuleBox.oncancel=e=>{e.preventDefault();close51()}
+el('capClose').onclick=close51
+el('capDate').oninput=e=>{session51.data.day=e.target.value}
+el('capEdit').onclick=()=>{session51.edit=true;capStatus('');render51(session51)}
+el('capRide').onclick=()=>{const r=session51.r;close51();beginOuting('together',r)}
+el('capPlayer').onplay=el('capPlayer').onpause=muteScore51
+el('capPlayer').onerror=()=>{if(session51&&el('capPlayer').hasAttribute('src'))capStatus(say51('Браузер не смог воспроизвести голос. Попробуй M4A или MP3.','Cannot play voice here. Try M4A or MP3.'))}
+el('capSave').onclick=async()=>{
+ const s=session51
+ if(s.busy||s.mic)return
+ if(!validDate51(s.data.day))return capStatus(say51('Выбери дату.','Choose a date.'))
+ s.saving=s.busy=true;render51(s)
+ try{
+  const v=await verify51(s.data)
+  if(!localStorage.getItem(s.key))throw Error()
+  await attachments51('put',s.key,v)
+  s.saved={...v};s.edit=false;s.button.textContent=say51('♡ Открыть капсулу','♡ Open capsule')
+  capStatus(say51('Сохранено на устройстве. Сделай копию в Файлах.','Saved on device. Back it up in Files.'))
+ }catch{capStatus(say51('Не удалось сохранить. Проверь свободное место. Заезд не изменён.','Could not save. Check storage. Your ride is unchanged.'))}
+ finally{s.saving=s.busy=false;render51(s)}
+}
+for(const [kind,btn,input,remove] of [['photo','capPhoto','capPicture','capDropPhoto'],['voice','capChoose','capSound','capDropVoice']]){
+ el(btn).onclick=()=>el(input).click()
+ el(remove).onclick=()=>{session51.data[kind]='';render51(session51)}
+ el(input).onchange=e=>{
+  const f=e.target.files[0];e.target.value=''
+  if(f&&session51)load51(session51,kind,f)
+ }
+}
+async function load51(s,kind,f){
+ s.busy=true;capStatus('');render51(s)
+ try{
+  if(kind==='photo')s.data.photo=await photo51(f)
+  else{
+   const type=f.type.split(';')[0].toLowerCase()
+   if(f.size<8||f.size>4000000||!audioType51(type))throw Error()
+   const data=await asData51(f.slice(0,f.size,type))
+   const a=new Audio()
+   await new Promise((resolve,reject)=>{
+    const limit=setTimeout(reject,8000)
+    a.onloadedmetadata=()=>{clearTimeout(limit);a.duration>31&&isFinite(a.duration)?reject():resolve()}
+    a.onerror=()=>{clearTimeout(limit);reject()}
+    a.preload='metadata';a.src=data
+   })
+   s.data.voice=data
+  }
+ }catch{if(session51===s)capStatus(kind==='photo'?say51('Выбери фото до 25 МБ.','Choose a photo up to 25 MB.'):say51('Выбери запись до 30 с и 4 МБ. Попробуй M4A или MP3.','Use up to 30 s and 4 MB. Try M4A or MP3.'))}
+ finally{s.busy=false;render51(s)}
+}
+function stopMic51(s){
+ const m=s.mic
+ if(!m)return
+ clearInterval(m.timer);clearTimeout(m.limit)
+ if(m.rec.state!=='inactive')m.rec.stop()
+ m.stream.getTracks().forEach(track=>track.stop())
+}
+el('capRec').onclick=async()=>{
+ const s=session51
+ if(s.mic)return stopMic51(s)
+ s.busy=true;el('capPlayer').pause();render51(s)
+ let stream
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({audio:true})
+  if(session51!==s||document.hidden){stream.getTracks().forEach(t=>t.stop());return}
+  const mimeType=['audio/mp4;codecs=mp4a.40.2','audio/mp4','audio/webm;codecs=opus'].find(t=>MediaRecorder.isTypeSupported?.(t))
+  const rec=new MediaRecorder(stream,mimeType?{mimeType}:{})
+  const parts=[],start=Date.now()
+  const m=s.mic={stream,rec}
+  rec.ondataavailable=e=>{if(e.data.size)parts.push(e.data)}
+  rec.onerror=()=>{m.failed=true;stopMic51(s)}
+  rec.onstop=()=>{
+   stopMic51(s);s.mic=null;muteScore51()
+   if(session51!==s)return
+   if(!parts.length||m.failed){capStatus(say51('Запись прервана. Попробуй ещё раз.','Recording stopped. Try again.'));render51(s);return}
+   load51(s,'voice',new Blob(parts,{type:parts[0].type||rec.mimeType}))
+  }
+  rec.start();muteScore51();capStatus('')
+  m.limit=setTimeout(()=>stopMic51(s),30000)
+  m.timer=setInterval(()=>{el('capRec').textContent=say51('■ Стоп · ','■ Stop · ')+Math.floor((Date.now()-start)/1000)+' / 30'},250)
+ }catch{
+  stream?.getTracks().forEach(t=>t.stop());s.mic=null
+  if(session51===s)capStatus(say51('Микрофон недоступен. Разреши доступ или выбери аудиофайл.','Microphone unavailable. Allow access or choose an audio file.'))
+ }finally{s.busy=false;render51(s)}
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden&&session51){stopMic51(session51);el('capPlayer').pause()}
+})
+window.addEventListener('pagehide',()=>{if(session51)stopMic51(session51)})
+function card51(card,key,r){
+ const btn=document.createElement('button')
+ btn.className='capsuleLink';card.append(btn)
+ btn.textContent=say51('＋ Капсула времени · фото и голос','＋ Time capsule · photo and voice')
+ const read=()=>attachments51('get',key)
+ attachments51('count',key).then(data=>{if(data)btn.textContent=say51('♡ Открыть капсулу','♡ Open capsule')}).catch(()=>{})
+ const open=async ride=>{
+  try{
+   const data=await read()
+   if(!card.isConnected||!mem.open||el('mHub').hidden)return
+   if(ride&&!data)beginOuting('together',r)
+   else open51(key,r,data,btn)
+  }catch{
+   if(ride)beginOuting('together',r)
+   else notifyMem(say51('Нет доступа к альбому. Проверь хранилище браузера.','Cannot access media. Check browser storage.'))
+  }
+ }
+ btn.onclick=()=>open(false)
+ return ()=>open(true)
+}
+el('capExport').onclick=()=>exportRace(session51.r,false,session51.data)
+
 let task='',mPending=null
 const brief=r=>new Date(r.date).toLocaleDateString(window.epochEnglish?'en-US':'ru-RU')+' · '+(r.ticks/120).toFixed(2)+(window.epochEnglish?' s · ':' с · ')+(r.won?(window.epochEnglish?'Finish':'Финиш'):Math.floor(r.end/10)+(window.epochEnglish?' m':' м'))
 function validateRace(r){
@@ -7866,8 +8168,9 @@ function buttonHere(parent,title,action,hot=false){
  if(hot)b.className='mHot'
  parent.append(b)
 }
-async function exportRace(r,download){
- const file=new File([packRace(r)],'Epoch-Road-'+new Date(r.date).toISOString().slice(0,10)+'-'+checksum(packRace(r))+'.json',{type:'application/json'})
+async function exportRace(r,download,media=null){
+ const data=media?JSON.stringify({format:'ER-ARCHIVE-1',memory:r,capsule:media,check:checksum(JSON.stringify([r,media]))}):packRace(r)
+ const file=new File([data],(media?'Epoch-Capsule-':'Epoch-Road-')+new Date(r.date).toISOString().slice(0,10)+'-'+checksum(data)+'.json',{type:'application/json'})
  try{
   if(!download&&navigator.share&&navigator.canShare?.({files:[file]})){
    await navigator.share({files:[file]})
@@ -7878,6 +8181,7 @@ async function exportRace(r,download){
  a.href=URL.createObjectURL(file);a.download=file.name
  mem.append(a);a.click();a.remove()
  setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ if(media)return capStatus(say51('Файл капсулы скачан. Перенеси его в iCloud Drive.','Capsule downloaded. Move it to iCloud Drive.'))
  notifyMem((window.epochEnglish?'Move the downloaded file to iCloud Drive using “Files.':'Перемести скачанный файл в iCloud Drive через приложение «Файлы».'))
 }
 // Read-only keepsake player. Time and coordinates come from the stored GT trace.
@@ -8001,18 +8305,20 @@ function library(){
   name.textContent=r.name;info.textContent=brief(r)+(r.note?' · '+r.note:'')
   card.append(name,info)
 
-  buttonHere(card,(window.epochEnglish?'Ride together ▶':'Проехать вместе ▶'),()=>beginOuting('together',r),true)
+  const ride=card51(card,key,r)
+  buttonHere(card,(window.epochEnglish?'Ride together ▶':'Проехать вместе ▶'),ride,true)
   const syncPin=addFilm(card,r,key)
   buttonHere(card,(window.epochEnglish?'Ghost race':'Гонка с тенью'),()=>beginOuting('race',r))
   buttonHere(card,(window.epochEnglish?'Challenge a friend ↗':'Вызвать на гонку ↗'),()=>challenge(r))
   card.lastElementChild.className='raceLink'
-  buttonHere(card,(window.epochEnglish?'Share · iCloud Drive':'Поделиться · iCloud Drive'),()=>exportRace(r,false))
+  buttonHere(card,(window.epochEnglish?'Share ride only · iCloud Drive':'Только заезд · iCloud Drive'),()=>exportRace(r,false))
   const row=document.createElement('div');row.className='mRow';card.append(row)
   buttonHere(row,(window.epochEnglish?'Download file':'Скачать файл'),()=>exportRace(r,true))
   buttonHere(row,(window.epochEnglish?'Delete':'Удалить'),()=>{
-   if(window.confirm((window.epochEnglish?'Delete recording “':'Удалить запись «')+r.name+(window.epochEnglish?'” from ':'» от ')+brief(r)+(window.epochEnglish?' from this device? The file in iCloud will remain.':' с этого устройства? Файл в iCloud останется.'))){
+   if(window.confirm((window.epochEnglish?'Delete recording “':'Удалить запись «')+r.name+(window.epochEnglish?'” from ':'» от ')+brief(r)+(window.epochEnglish?' and its capsule from this device? The file in iCloud will remain.':' вместе с капсулой с этого устройства? Файл в iCloud останется.'))){
     if(readLocal('epoch-star:'+key,false))return
     localStorage.removeItem(key);localStorage.removeItem('epoch-star:'+key);library()
+    attachments51('delete',key).catch(()=>notifyMem(say51('Не удалось удалить вложения.','Unable to delete attachments.')))
    }
   })
   row.lastElementChild.classList.add('removeRun');syncPin()
@@ -8055,7 +8361,7 @@ el('mForm').onsubmit=e=>{
   catch{return notifyMem((window.epochEnglish?'Could not save run. Check free space.':'Не удалось сохранить заезд. Проверь свободное место.'))}
   fx('memory');if(outing)outing.saved=true
   el('keepRace').hidden=el('mKeep').hidden=true
-  library();notifyMem((window.epochEnglish?'♡ Run saved on device. To back it up choose Share · iCloud Drive.':'♡ Запись сохранена на устройстве. Для копии выбери «Поделиться · iCloud Drive».'))
+  library();notifyMem((window.epochEnglish?'♡ Saved. Add a photo and voice in Time capsule.':'♡ Заезд сохранён. Добавь фото и голос в «Капсуле времени».'))
   return
  }
  if(Object.entries(users.names).some(([id,n])=>(task==='add'||id!==uid)&&n.toLowerCase()===name.toLowerCase()))return notifyMem((window.epochEnglish?'Name already taken':'Это имя уже занято'))
@@ -8067,8 +8373,18 @@ el('mFile').onchange=async e=>{
  const f=e.target.files[0];e.target.value=''
  if(!f)return
  try{
-  if(f.size>100000)throw Error()
-  const {memory:r,check}=JSON.parse(await f.text())
+  if(f.size>9000000)throw Error()
+  const record=JSON.parse(await f.text())
+  const {memory:r,check}=record
+  if(record.format==='ER-ARCHIVE-1'){
+   if(check!==checksum(JSON.stringify([r,record.capsule]))||JSON.stringify(r).length>100000)throw Error()
+   validateRace(r)
+   const data=await verify51(record.capsule)
+   const key=stash(r)
+   try{await attachments51('put',key,data)}catch(e){localStorage.removeItem(key);throw e}
+   library();notifyMem(say51('Капсула и заезд добавлены.','Time capsule and ride added.'));return
+  }
+  if(f.size>100000||record.capsule||record.format)throw Error()
   if(check!==checksum(JSON.stringify(r)))throw Error()
   stash(r);library();notifyMem((window.epochEnglish?'Run added. Progress preserved.':'Заезд добавлен. Прогресс сохранён.'))
  }catch{notifyMem((window.epochEnglish?'Could not open recording. Check file and free space.':'Не удалось открыть запись. Проверь файл и свободное место.'))}
