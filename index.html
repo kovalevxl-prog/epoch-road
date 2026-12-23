@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>48 / NIGHT FARM · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>49 / IMMERSION · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,12 +731,13 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>48 / NIGHT FARM · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>49 / IMMERSION · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
 <div id="trackName"></div><button type="button" id="nextSong">С начала ↻</button>
 <label>Музыка<input type="range" id="musicLevel" min="0" max="100"></label>
+<label>Окружение<input type="range" id="worldLevel" min="0" max="100"></label>
 <label>Эффекты<input type="range" id="fxLevel" min="0" max="100"></label>
 <label>Обучение<input type="checkbox" switch id="guide"></label>
 <label>Звуки игры<input type="checkbox" switch id="sfx"></label>
@@ -965,7 +966,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>48 / NIGHT FARM</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>49 / IMMERSION</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -985,7 +986,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 48</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 49</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1035,7 +1036,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
  window.epochEnglish=lang==='en'
  document.documentElement.lang=lang
  if(window.epochEnglish){
- const strings={"Проедем вместе ещё раз": "Ride together again", "Гонка сквозь три эпохи. Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину": "Race through three eras. Let a parent or friend take the wheel and save the run. Years later, choose Ride together to see their car beside you again", "Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину": "Let a parent or friend take the wheel and save the run. Years later, choose Ride together to see their car beside you again", "Закрыть коллекцию": "Close collection", "ЛАЗЕРНЫЙ АЛЬБОМ": "LASER ALBUM", "С круга 3 на": "From lap 3 in", "держи ЛУЧ до конца контура. В обучении рисунки не сохраняются": "hold BEAM to trace the outline. Practice drawings are not saved", "В меню": "Menu", "Эволюция": "Evolution", "Подсказки": "Hints", "уроков": "lessons", "Ссылка неполная или устарела": "Incomplete or expired link", "Попроси друга ещё раз скопировать ссылку на заезд целиком. Твой прогресс сохранён": "Ask your friend to copy the entire race link again. Your progress is safe", "Приглашение": "Invitation", "Закрыть": "Close", "ВЫЗОВ ДРУГУ": "CHALLENGE A FRIEND", "Транспорт для вызова": "Challenge vehicle", "Паровоз": "Steam engine", "Родстер": "Roadster", "Тарелка": "Saucer", "Круг соревнования": "Challenge lap", "Начать заезд": "Start race", "Финишируй и отправь ссылку. Друг получит твою трассу и улучшения. Карьера не изменится": "Finish and share the link. Your friend gets the same track and upgrades. Career progress stays intact", "Поделиться игрой без заезда": "Share the game only", "В": "In", "можно прокатиться на паровозе, взлететь на родстере и пересесть на НЛО": "you can drive a steam engine, fly a roadster and pilot a UFO", "Играй прямо в браузере": "Play in your browser", "Ссылка на заезд": "Race link", "Поделиться": "Share", "Скопировать текст и ссылку": "Copy text and link", "По ссылке любой сможет увидеть имя, трассу, настройки родстера и движение машины. Личная подпись и прогресс останутся у тебя": "Anyone with this link can see the name, track, roadster setup and driving path. Your note and progress stay private", "В приглашение входят только текст и ссылка. Профили и записи остаются у тебя": "Only the message and link are shared. Profiles and recordings stay on your device", "КРУГОВ": "LAPS", "Заезды на память": "Memories", "Как перенести игру на новый телефон": "Moving to a new phone", "Карьера и заезды сохраняются отдельно": "Career and recordings are saved separately", "Не стирай старый телефон, пока не проверишь обе копии на новом": "Keep your old phone until you check both copies on the new one", "Памятные заезды": "Saved runs", "В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться": "Open Players and memories in Settings. In the album choose Share", "Сохранить в Файлы": "Save to Files", "Сохранить": "Save", "Если файл скачался, перемести его из «Загрузок» в": "If the file downloaded, move it from Downloads to", "Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне": "Repeat for each run. Check the files appear on the new phone", "Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из": "Launch the game from its new icon. In Players and memories tap Open from", "Файлов». Выбери файл": "Files. Choose the file", "и проверь «Проехать вместе": "and try Ride together", "Карьера и монеты": "Career and coins", "Выбери игрока. В настройках нажми «Перенести прогресс» → «Скопировать текущий прогресс». Сохрани код целиком в личной заметке. Для каждого игрока нужен свой код": "Select a player. In Settings choose Transfer progress → Copy current progress. Save the entire code in a private note. Each player needs a separate code", "На новом телефоне создай или выбери профиль": "Create or select a profile on the new phone", "Импорт заменит его прогресс": "Importing replaces its progress", "Если он важен, сначала скопируй и этот код": "To keep existing progress, copy its code first", "Открой «Перенести прогресс», вставь весь код, сверь круг и монеты. Нажми «Перенести и открыть игру». Проверь гараж и рекорды": "Open Transfer progress, paste the entire code and check the lap and coins. Tap Import and play. Check the garage and records", "Игрок на этом устройстве": "Player on this device", "Игрок": "Player", "Изменить имя": "Rename", "Тень в карьере": "Career ghost", "с круга": "from lap", "Мой рекорд или учебная тень": "Personal best or training ghost", "Только мой рекорд": "Personal best only", "Без тени": "No ghost", "Дать поиграть": "Guest drive", "Гость сразу садится за руль. Прогресс хозяина не меняется": "Guests can drive right away. Your progress stays intact", "Поделиться игрой": "Share game", "Общий альбом": "Shared album", "Можно просто посмотреть заезд или снова проехать вместе. Закреплённые записи остаются наверху и защищены от удаления в игре. Храни копию в Файлах": "Watch a run or ride together again. Pinned runs stay on top and cannot be deleted in the game. Keep a copy in Files", "Открыть файл из": "Open from", "Файлов": "Files", "Записи хранятся на устройстве. Для копии в": "Recordings stay on this device. To back up to", "выбери «Сохранить в Файлы": "choose Save to Files", "Профили и монеты в файл не входят": "Profiles and coins are not included", "Имя игрока": "Player name", "Например, Папа": "For example, Dad", "Маршрут для гостя": "Guest route", "Прогулка · без барьеров": "Cruise · no barriers", "Полёт · с барьерами": "Flight · barriers", "Подпись · по желанию": "Optional note", "Наш первый заезд": "Our first drive", "Назад": "Back", "Вызвать на гонку": "Challenge a friend", "Сохранить на память": "Save memory", "Ещё раз": "Again", "В главное меню": "Main menu", "Настройки": "Settings", "Закрыть настройки": "Close settings", "Подготовка к игре без сети": "Getting ready for offline play", "Перезапустить и обновить": "Restart and update", "Игроки и заезды на память": "Players and memories", "Перенести прогресс": "Transfer progress", "С начала": "Start over", "Музыка": "Music", "Эффекты": "Effects", "Обучение": "Tutorial", "Звуки игры": "Game sounds", "Вибрация": "Vibration", "Проверить отклик": "Test feedback", "Готово": "Done", "Достижения": "Achievements", "Вернуться": "Back", "Статистика круга": "Lap stats", "Удары": "Hits", "и больше": "or more", "Рекорды": "Records", "Лучшее время": "Best time", "Всего звёзд": "Total stars", "Сортировка": "Sort", "Сначала новые": "Newest first", "Сначала быстрые": "Fastest first", "Сначала больше звёзд": "Most stars", "Круг": "Lap", "Время": "Time", "Звёзды": "Stars", "ГАРАЖ / ЦВЕТ": "GARAGE / PAINT", "Отмена": "Cancel", "Перенос сохранения": "Transfer save", "Перенос прогресса": "Transfer progress", "Вставь код из старой игры и проверь круг и монеты перед переносом": "Paste the old code and check your lap and coins before importing", "Удерживай палец здесь и нажми «Вставить": "Hold here and tap Paste", "Перенести и открыть игру": "Import and play", "Скопировать текущий прогресс": "Copy current progress", "Вызови друга": "Challenge a friend", "Рисунки": "Art", "ВЕРСИЯ": "VERSION", "Обновить игру": "Update game", "Играть": "Play", "Гараж": "Garage", "Выкл": "Off", "Выбор эпохи": "Choose era", "м": "m", "Сначала": "Restart", "Время заезда": "Run time", "ГАРАЖ": "GARAGE", "На старт": "Start", "Расцветки": "Paint", "Главное меню": "Main menu", "ГАРАЖ · УСТАНОВКА": "GARAGE · INSTALL", "Купить": "Buy", "ТОРМОЗ": "BRAKE", "ГАЗ": "GAS", "Пропустить": "Skip"}
+ const strings={"Проедем вместе ещё раз": "Ride together again", "Гонка сквозь три эпохи. Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину": "Race through three eras. Let a parent or friend take the wheel and save the run. Years later, choose Ride together to see their car beside you again", "Дай руль папе, маме или другу и сохрани заезд. Даже через годы можно нажать «Проехать вместе» и снова увидеть рядом знакомую машину": "Let a parent or friend take the wheel and save the run. Years later, choose Ride together to see their car beside you again", "Закрыть коллекцию": "Close collection", "ЛАЗЕРНЫЙ АЛЬБОМ": "LASER ALBUM", "С круга 3 на": "From lap 3 in", "держи ЛУЧ до конца контура. В обучении рисунки не сохраняются": "hold BEAM to trace the outline. Practice drawings are not saved", "В меню": "Menu", "Эволюция": "Evolution", "Подсказки": "Hints", "уроков": "lessons", "Ссылка неполная или устарела": "Incomplete or expired link", "Попроси друга ещё раз скопировать ссылку на заезд целиком. Твой прогресс сохранён": "Ask your friend to copy the entire race link again. Your progress is safe", "Приглашение": "Invitation", "Закрыть": "Close", "ВЫЗОВ ДРУГУ": "CHALLENGE A FRIEND", "Транспорт для вызова": "Challenge vehicle", "Паровоз": "Steam engine", "Родстер": "Roadster", "Тарелка": "Saucer", "Круг соревнования": "Challenge lap", "Начать заезд": "Start race", "Финишируй и отправь ссылку. Друг получит твою трассу и улучшения. Карьера не изменится": "Finish and share the link. Your friend gets the same track and upgrades. Career progress stays intact", "Поделиться игрой без заезда": "Share the game only", "В": "In", "можно прокатиться на паровозе, взлететь на родстере и пересесть на НЛО": "you can drive a steam engine, fly a roadster and pilot a UFO", "Играй прямо в браузере": "Play in your browser", "Ссылка на заезд": "Race link", "Поделиться": "Share", "Скопировать текст и ссылку": "Copy text and link", "По ссылке любой сможет увидеть имя, трассу, настройки родстера и движение машины. Личная подпись и прогресс останутся у тебя": "Anyone with this link can see the name, track, roadster setup and driving path. Your note and progress stay private", "В приглашение входят только текст и ссылка. Профили и записи остаются у тебя": "Only the message and link are shared. Profiles and recordings stay on your device", "КРУГОВ": "LAPS", "Заезды на память": "Memories", "Как перенести игру на новый телефон": "Moving to a new phone", "Карьера и заезды сохраняются отдельно": "Career and recordings are saved separately", "Не стирай старый телефон, пока не проверишь обе копии на новом": "Keep your old phone until you check both copies on the new one", "Памятные заезды": "Saved runs", "В настройках открой «Игроки и заезды». В альбоме выбери «Поделиться": "Open Players and memories in Settings. In the album choose Share", "Сохранить в Файлы": "Save to Files", "Сохранить": "Save", "Если файл скачался, перемести его из «Загрузок» в": "If the file downloaded, move it from Downloads to", "Повтори для каждого заезда. Проверь, что файлы видны на новом телефоне": "Repeat for each run. Check the files appear on the new phone", "Запусти игру с новой иконки. В «Игроки и заезды» нажми «Открыть файл из": "Launch the game from its new icon. In Players and memories tap Open from", "Файлов». Выбери файл": "Files. Choose the file", "и проверь «Проехать вместе": "and try Ride together", "Карьера и монеты": "Career and coins", "Выбери игрока. В настройках нажми «Перенести прогресс» → «Скопировать текущий прогресс». Сохрани код целиком в личной заметке. Для каждого игрока нужен свой код": "Select a player. In Settings choose Transfer progress → Copy current progress. Save the entire code in a private note. Each player needs a separate code", "На новом телефоне создай или выбери профиль": "Create or select a profile on the new phone", "Импорт заменит его прогресс": "Importing replaces its progress", "Если он важен, сначала скопируй и этот код": "To keep existing progress, copy its code first", "Открой «Перенести прогресс», вставь весь код, сверь круг и монеты. Нажми «Перенести и открыть игру». Проверь гараж и рекорды": "Open Transfer progress, paste the entire code and check the lap and coins. Tap Import and play. Check the garage and records", "Игрок на этом устройстве": "Player on this device", "Игрок": "Player", "Изменить имя": "Rename", "Тень в карьере": "Career ghost", "с круга": "from lap", "Мой рекорд или учебная тень": "Personal best or training ghost", "Только мой рекорд": "Personal best only", "Без тени": "No ghost", "Дать поиграть": "Guest drive", "Гость сразу садится за руль. Прогресс хозяина не меняется": "Guests can drive right away. Your progress stays intact", "Поделиться игрой": "Share game", "Общий альбом": "Shared album", "Можно просто посмотреть заезд или снова проехать вместе. Закреплённые записи остаются наверху и защищены от удаления в игре. Храни копию в Файлах": "Watch a run or ride together again. Pinned runs stay on top and cannot be deleted in the game. Keep a copy in Files", "Открыть файл из": "Open from", "Файлов": "Files", "Записи хранятся на устройстве. Для копии в": "Recordings stay on this device. To back up to", "выбери «Сохранить в Файлы": "choose Save to Files", "Профили и монеты в файл не входят": "Profiles and coins are not included", "Имя игрока": "Player name", "Например, Папа": "For example, Dad", "Маршрут для гостя": "Guest route", "Прогулка · без барьеров": "Cruise · no barriers", "Полёт · с барьерами": "Flight · barriers", "Подпись · по желанию": "Optional note", "Наш первый заезд": "Our first drive", "Назад": "Back", "Вызвать на гонку": "Challenge a friend", "Сохранить на память": "Save memory", "Ещё раз": "Again", "В главное меню": "Main menu", "Настройки": "Settings", "Закрыть настройки": "Close settings", "Подготовка к игре без сети": "Getting ready for offline play", "Перезапустить и обновить": "Restart and update", "Игроки и заезды на память": "Players and memories", "Перенести прогресс": "Transfer progress", "С начала": "Start over", "Музыка": "Music", "Окружение": "Ambience", "Эффекты": "Effects", "Обучение": "Tutorial", "Звуки игры": "Game sounds", "Вибрация": "Vibration", "Проверить отклик": "Test feedback", "Готово": "Done", "Достижения": "Achievements", "Вернуться": "Back", "Статистика круга": "Lap stats", "Удары": "Hits", "и больше": "or more", "Рекорды": "Records", "Лучшее время": "Best time", "Всего звёзд": "Total stars", "Сортировка": "Sort", "Сначала новые": "Newest first", "Сначала быстрые": "Fastest first", "Сначала больше звёзд": "Most stars", "Круг": "Lap", "Время": "Time", "Звёзды": "Stars", "ГАРАЖ / ЦВЕТ": "GARAGE / PAINT", "Отмена": "Cancel", "Перенос сохранения": "Transfer save", "Перенос прогресса": "Transfer progress", "Вставь код из старой игры и проверь круг и монеты перед переносом": "Paste the old code and check your lap and coins before importing", "Удерживай палец здесь и нажми «Вставить": "Hold here and tap Paste", "Перенести и открыть игру": "Import and play", "Скопировать текущий прогресс": "Copy current progress", "Вызови друга": "Challenge a friend", "Рисунки": "Art", "ВЕРСИЯ": "VERSION", "Обновить игру": "Update game", "Играть": "Play", "Гараж": "Garage", "Выкл": "Off", "Выбор эпохи": "Choose era", "м": "m", "Сначала": "Restart", "Время заезда": "Run time", "ГАРАЖ": "GARAGE", "На старт": "Start", "Расцветки": "Paint", "Главное меню": "Main menu", "ГАРАЖ · УСТАНОВКА": "GARAGE · INSTALL", "Купить": "Buy", "ТОРМОЗ": "BRAKE", "ГАЗ": "GAS", "Пропустить": "Skip"}
  const translate=s=>s.replace(/[А-Яа-яёЁ]+(?:[ ,!?«»„“”%/×+\-–—→·.0-9≥≤▲▼↑↓⚡✓…↔❄★✦()\u00a0]*[А-Яа-яёЁ]+)*/g,t=>strings[t]||t).replaceAll('»','').replaceAll('«','').replaceAll('“','')
  const it=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT)
  for(let n=it.nextNode();n;n=it.nextNode()){
@@ -2595,8 +2596,10 @@ function pursuitAudio(c){
  burst(pitch*4,pitch*3,.28,.045)
  if(age<320&&c.ticks>=(a.nextSiren||0)){
   a.nextSiren=c.ticks+86
-  burst(530,875,.34,.05,0,true)
-  burst(875,530,.34,.043,.32,true)
+  const approach=Math.min(1,Math.max(0,1-(a.x-c.x)/57))
+  const gain=.025+.042*approach
+  burst(530,875,.34,gain,0,true)
+  burst(875,530,.34,gain*.86,.32,true)
  }
 }
 function drawPoliceDrone(ticks,g,a){
@@ -4001,7 +4004,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'48 / NIGHT FARM · 10 LAPS   ·   LAP ':'48 / NIGHT FARM · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'49 / IMMERSION · 10 LAPS   ·   LAP ':'49 / IMMERSION · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -4079,8 +4082,9 @@ el('shop').onclick=()=>{menu.hidden=true;openGarage(false)}
 el('home').onclick=showMenu
 el('again').onclick=reset
 // Local preferences also travel with a Scriptable save.
-const prefs={music:true,musicLevel:55,fxLevel:72,guide:true,sfx:true,buzz:true,...window.initialProfile?.prefs}
+const prefs={music:true,musicLevel:55,fxLevel:72,worldLevel:60,guide:true,sfx:true,buzz:true,...window.initialProfile?.prefs}
 try{if(!window.initialProfile)Object.assign(prefs,JSON.parse(localStorage.getItem(prefKey)))}catch{}
+if(!Number.isInteger(prefs.worldLevel)||prefs.worldLevel<0||prefs.worldLevel>100)prefs.worldLevel=60
 const options=el('options')
 // A click on the native backdrop targets the dialog, as do its border and padding.
 // Only accept a short gesture which stayed outside the panel from start to finish.
@@ -4158,7 +4162,108 @@ el('checkTouch').onclick=()=>{
  hapticNote.textContent=hintTouch
  if(!reduced.matches)el('checkTouch').animate?.([{transform:'scale(.95)'},{transform:'none'}],180)
 }
-let fxBus,turbine,turbineVol,lastCreak=0,ac,noise,engine,engineVol,wind,windVol,filter,lastPuff=0
+// One transport mix per AudioContext. World sounds follow the simulation,
+// while envelopes use the audio clock so frame drops don't shift the pitch.
+let worldBus,jetAir,airFilter,ambienceOn=false
+let nextAxle=0,nextSteam=0,nextFactory=0,nextChirp=0,lastWagon=0,lastMoo=-1,lastZap=null
+function initImmersion(limit){
+ worldBus=ac.createGain()
+ worldBus.gain.value=0
+ worldBus.connect(limit)
+ const air=ac.createBufferSource()
+ air.buffer=noise;air.loop=true;air.playbackRate.value=.78
+ airFilter=ac.createBiquadFilter();airFilter.type='bandpass';airFilter.Q.value=.68
+ jetAir=ac.createGain();jetAir.gain.value=0
+ air.connect(airFilter).connect(jetAir).connect(worldBus);air.start()
+}
+function worldLevel(){
+ if(worldBus)worldBus.gain.setTargetAtTime(ambienceOn&&prefs.sfx?prefs.worldLevel/100:0,ac.currentTime,.02)
+}
+function worldNote(hz,end,duration,level,delay=0,attack=.055,wave='sine'){
+ const voice=ac.createOscillator(),env=ac.createGain(),at=ac.currentTime+delay
+ if(typeof wave==='string')voice.type=wave
+ else voice.setPeriodicWave(wave)
+ voice.frequency.setValueAtTime(hz,at)
+ voice.frequency.exponentialRampToValueAtTime(end,at+duration)
+ const g=env.gain
+ g.setValueAtTime(0,at);g.linearRampToValueAtTime(level,at+attack)
+ g.linearRampToValueAtTime(level*.75,at+duration*.56)
+ g.exponentialRampToValueAtTime(.0001,at+duration)
+ voice.connect(env).connect(worldBus);voice.start(at);voice.stop(at+duration+.01)
+ return voice
+}
+let bovineWave
+function farmCall(){
+ // Low voiced onset, opening vowel, falling tail.
+ if(!bovineWave){
+  const harmonics=new Float32Array([0,.54,.69,.47,.19,.38,.28,.13,.08,.1,.06,.02])
+  bovineWave=ac.createPeriodicWave(new Float32Array(harmonics.length),harmonics)
+ }
+ const v=worldNote(116,94,.94,.16,0,.12,bovineWave),t=ac.currentTime
+ v.frequency.cancelScheduledValues(t)
+ v.frequency.setValueAtTime(113,t)
+ for(const [delay,f] of [[.13,137],[.27,166],[.4,159],[.48,163],[.76,105],[.94,92]])
+  v.frequency.exponentialRampToValueAtTime(f,t+delay)
+ burst(390,255,.43,.055,.08,false,worldBus)
+}
+function immersion(c,active,throttle){
+ const now=ac.currentTime,live=active&&prefs.worldLevel>0
+ if(ambienceOn!==live){
+  ambienceOn=live;worldLevel()
+  if(!live){jetAir.gain.setTargetAtTime(0,now,.03);return}
+  nextAxle=nextSteam=nextChirp=now
+  nextFactory=now+1.4;lastWagon=now+1
+  lastMoo=-1;lastZap=null
+ }
+ if(!live)return
+ const s=Math.max(0,c.v)
+ const hiss=(a,b,d,v,lag=0)=>burst(a,b,d,v,lag,false,worldBus)
+ const air=c.jet?(c.z>0?(c.vz>0?.24:throttle?.16:.08):0):c.ufo?(c.activeBeam?.12:.01):.01+.115*(c.pressureBar||0)+(c.surge?.14:0)
+ jetAir.gain.setTargetAtTime(air,now,.07)
+ airFilter.frequency.setTargetAtTime(c.jet?710+s*42:c.ufo?925+80*Math.sin(now*6):2600,now,.075)
+ if(c.jet)return
+ if(c.ufo){
+  if(now>=nextChirp){
+   const near=!isArea51(c)&&c.fields.some(f=>!f.drawing&&!f.tourist&&Math.abs(c.x-f.x)<22)
+   if(near)for(let i=0;i<3;i++)worldNote(3740,4070,.059,.009,i*.087,.018)
+   nextChirp=now+(near?1.35:.32)
+  }
+  const cow=c.fields.find(f=>!f.drawing&&!f.tourist&&f.done&&c.ticks-f.at<20)
+  if(cow&&lastMoo!==cow){lastMoo=cow;farmCall()}
+  const shot=c.mission?.discharge
+  if(shot&&shot!==lastZap&&c.ticks-c.mission.at<18){
+   lastZap=shot
+   for(let i=0;i<4;i++)hiss(6200-i*520,660,.13,.16-i*.026,i*.034)
+   worldNote(1120,64,.37,.08,0,.007,'triangle')
+  }
+  return
+ }
+ if(s>.55&&now>=nextSteam){
+  hiss(1370,320,.21,.16);burst(170,52,.13,.09,0,true,worldBus)
+  nextSteam=now+2.35/Math.max(2,s)
+ }
+ if(s>.55&&now>=nextAxle){
+  const gap=Math.min(.19,1.22/s)
+  for(const delay of [0,gap]){
+   hiss(1680,380,.085,.19,delay)
+   burst(122,68,.125,.13,delay,true,worldBus)
+   burst(930,868,.095,.024,delay,true,worldBus)
+  }
+  nextAxle=now+5.6/s
+ }
+ if(c.trailer&&s>2&&now>=lastWagon){
+  worldNote(510,366,.32,.022,0,.045,'triangle')
+  worldNote(548,436,.19,.013,.063,.04)
+  lastWagon=now+2.83
+ }
+ if(now>=nextFactory){
+  for(const pitch of [146,219,294])worldNote(pitch,pitch*.985,1.65,.015,0,.33)
+  hiss(670,246,1.4,.08,.12)
+  nextFactory=now+11.4
+ }
+}
+
+let fxBus,turbine,turbineVol,ac,noise,engine,engineVol,wind,windVol,filter
 function unlockFx(){
  if(document.hidden)return
  try{
@@ -4168,16 +4273,17 @@ function unlockFx(){
    limit.threshold.value=-9;limit.ratio.value=6;limit.connect(ac.destination)
    musicBus=ac.createGain();fxBus=ac.createGain()
    musicBus.connect(limit);fxBus.connect(limit)
-   turbine=ac.createOscillator();turbineVol=ac.createGain()
-   turbineVol.gain.value=0;turbine.connect(turbineVol).connect(fxBus);turbine.start()
    noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate)
    const data=noise.getChannelData(0)
    for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1
+   initImmersion(limit)
+   turbine=ac.createOscillator();turbineVol=ac.createGain()
+   turbineVol.gain.value=0;turbine.connect(turbineVol).connect(worldBus);turbine.start()
    engine=ac.createOscillator()
    engine.type='triangle'
    engineVol=ac.createGain()
    engineVol.gain.value=0
-   engine.connect(engineVol).connect(fxBus)
+   engine.connect(engineVol).connect(worldBus)
    engine.start()
    wind=ac.createBufferSource()
    wind.buffer=noise;wind.loop=true
@@ -4185,7 +4291,7 @@ function unlockFx(){
    filter.type='lowpass'
    windVol=ac.createGain()
    windVol.gain.value=0
-   wind.connect(filter).connect(windVol).connect(fxBus)
+   wind.connect(filter).connect(windVol).connect(worldBus)
    wind.start()
   }
   if(ac.state!=='running')ac.resume().catch(()=>{})
@@ -4343,24 +4449,16 @@ function motor(running){
  const now=ac.currentTime
  const active=running&&prefs.sfx&&!document.hidden
  const throttle=inputs.gas.size&&!inputs.brake.size
+ immersion(car,active,throttle)
  const speed=car.v,jet=car.jet,ship=car.ufo
  const set=(param,value)=>param.setTargetAtTime(value,now,.045)
- set(engineVol.gain,active?(ship?.033:throttle?.078:.038):0)
- set(windVol.gain,active?.012+.135*Math.min(1,speed/28)+(jet&&car.z>0?.09:0):0)
- set(turbineVol.gain,active?(jet?.042:ship?.021:.016):0)
- set(turbine.frequency,jet?152+speed*15:ship?225+car.z*15+7*Math.sin(now*12):68+speed*6)
- if(!active)return
- set(engine.frequency,ship?108+car.z*8:jet?48+speed*4:37+speed*3)
+ if(!ambienceOn)return
+ set(engineVol.gain,ship?.057:throttle?.076:.036)
+ set(windVol.gain,.012+.142*Math.min(1,speed/28)+(jet&&car.z>0?.11:0))
+ set(turbineVol.gain,jet?(throttle?.041:.021):ship?.036+.009*Math.sin(now*5):.016)
+ set(turbine.frequency,jet?128+speed*14+(throttle?44:0):ship?154+car.z*8+4*Math.sin(now*4)+(car.activeBeam?76:0):68+speed*6)
+ set(engine.frequency,ship?76+car.z*4:jet?48+speed*5:37+speed*3)
  set(filter.frequency,jet?520+speed*58:ship?690+speed*39:310+speed*58)
- if(!jet&&!ship&&now>=lastPuff){
-  fx('steam');burst(170,52,.13,.103,0,true);burst(820,220,.09,.16,.035)
-  lastPuff=now+2.35/Math.max(3,speed)
- }
- if(now>=lastCreak){
-  if(ship){burst(4700,1100,.132,.043);burst(2600,4200,.064,.05,.17)}
-  else if(!jet&&speed>3)burst(780,440,.16,.023,0,true)
-  lastCreak=now+1.55+Math.random()
- }
 }
 function ignite(){
  if(!result.hidden||!menu.hidden||car.ufo)return
@@ -6245,6 +6343,7 @@ function coach(ended){
 function frame(t){
   pollPad()
   if(parkActive)parkPause.disabled=car.status!=="running"||!!padScreen()||movie>=0
+  if(ambienceOn&&(!menu.hidden||!result.hidden||movie>=0||padPause.open||relayBox.open||mem.open||el('school').open||albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open))motor(false)
   if(padPause.open||relayBox.open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(el("mem").open||el("school").open){acc=0;last=t;requestAnimationFrame(frame);return}
   if(albumBox.open||transferBox.open||board.open||studio.open||recap.open||trophies.open){last=t;acc=0;requestAnimationFrame(frame);return}
@@ -7454,6 +7553,7 @@ function mix(){
  if(!ac||!musicBus)return
  const now=ac.currentTime
  musicBus.gain.setTargetAtTime(muted?0:prefs.musicLevel/100,now,.025)
+ worldLevel()
  fxBus.gain.setTargetAtTime(prefs.sfx?prefs.fxLevel/100:0,now,.018)
 }
 function fadeTrack(seconds,slow=false){
@@ -7505,13 +7605,13 @@ sound.onclick=()=>{
  el('musicLevel').value=prefs.music?prefs.musicLevel:0
  remember();unlockFx();score()
 }
-for(const id of ['musicLevel','fxLevel']){
+for(const id of ['musicLevel','fxLevel','worldLevel']){
  const slider=el(id)
  slider.value=id==='musicLevel'&&!prefs.music?0:prefs[id]
  slider.oninput=()=>{
   prefs[id]=Number(slider.value)
   if(id==='musicLevel')prefs.music=prefs[id]>0
-  else if(prefs.fxLevel>0)el('sfx').checked=prefs.sfx=true
+  else if(prefs[id]>0)el('sfx').checked=prefs.sfx=true
   unlockFx();score()
  }
  slider.onchange=()=>{remember();if(id==='fxLevel')fx('tap')}
@@ -7541,7 +7641,7 @@ function parseRun(raw){
  if(!Number.isSafeInteger(d.coins)||d.coins<0||!Number.isSafeInteger(d.cycle)||d.cycle<1||typeof d.upgraded!=='boolean'||!Array.isArray(d.history)||!d.parts||!d.prefs)throw Error()
  const safe=normalizeGame(d)
  const audio={}
- for(const [k,v] of Object.entries({guide:true,sfx:true,buzz:true,music:true,musicLevel:55,fxLevel:72})){
+ for(const [k,v] of Object.entries({guide:true,sfx:true,buzz:true,music:true,musicLevel:55,fxLevel:72,worldLevel:60})){
   const val=d.prefs[k]
   audio[k]=typeof v==='boolean'?(typeof val==='boolean'?val:v):(Number.isInteger(val)&&val>=0&&val<=100?val:v)
  }
