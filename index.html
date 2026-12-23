@@ -758,7 +758,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </div>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>56 / NEON · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>57 / FOCUS · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -794,7 +794,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>56 / NEON · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>57 / FOCUS · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1029,7 +1029,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>56 / NEON</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>57 / FOCUS</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -1049,7 +1049,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 56</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 57</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -3600,13 +3600,35 @@ if(fpsBadge){
  fpsBadge.style.cssText='position:fixed;pointer-events:none;z-index:100;bottom:max(3px,env(safe-area-inset-bottom));left:6px;background:#060b1be6;color:#81ffe2;padding:2px 5px;font:600 12px monospace;border-radius:4px'
  document.body.append(fpsBadge)
 }
+// World and input use CSS pixels. Only distant scenery follows the FPS budget.
+const scenery=ctx,detail=document.createElement('canvas')
+detail.style.pointerEvents='none'
+detail.setAttribute('aria-hidden','true')
+canvas.after(detail)
+const sharp=detail.getContext('2d')
+let flightBudget=false
+function resizeDetail(flight=false){
+ flightBudget=flight
+ // Keep at least one pixel per CSS pixel during large-screen UFO flights.
+ const budget=flight?1600000:6000000
+ const ratio=Math.min(devicePixelRatio||1,2,Math.max(1,Math.sqrt(budget/(w*h))))
+ const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio))
+ if(detail.width!==width)detail.width=width
+ if(detail.height!==height)detail.height=height
+ sharp.setTransform(width/w,0,0,height/h,0,0)
+}
+function beginScenery(flight=false){
+ if(flight!==flightBudget)resizeDetail(flight)
+ ctx=scenery
+ sharp.clearRect(0,0,w+1,h+1)
+}
 function sceneResolution(){
  const base=Math.min(devicePixelRatio||1,2,Math.sqrt(1440000/(w*h)))
  const ratio=base*[1,.82,.67][quality]
  const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio))
  if(canvas.width!==width)canvas.width=width
  if(canvas.height!==height)canvas.height=height
- ctx.setTransform(width/w,0,0,height/h,0,0)
+ scenery.setTransform(width/w,0,0,height/h,0,0)
 }
 function sampleFrames(now){
  const span=now-previousFrame
@@ -3621,7 +3643,7 @@ function sampleFrames(now){
  const ms=elapsedMs/elapsedFrames
  const uneven=slowFrames>=5&&slowFrames*10>=elapsedFrames
  slowFrames=elapsedMs=elapsedFrames=0
- if(fpsBadge)fpsBadge.textContent=Math.round(1000/ms)+' FPS · '+canvas.width+'×'+canvas.height
+ if(fpsBadge)fpsBadge.textContent=Math.round(1000/ms)+' FPS · '+detail.width+'×'+detail.height+' / '+canvas.width+'×'+canvas.height
  if((ms>23||uneven) && quality<2){
   quality++;smoothWindows=0;sceneResolution()
  }else if(!uneven&&ms<17.6&&quality>qualityFloor){
@@ -3635,6 +3657,7 @@ window.onresize=()=>{
  w=Math.max(1,innerWidth);h=Math.max(1,innerHeight)
  slowFrames=quality=qualityFloor=previousFrame=elapsedFrames=elapsedMs=smoothWindows=0
  sceneResolution()
+ resizeDetail()
  m=Math.min(h/20,w/16)
 }
 window.onresize()
@@ -4793,7 +4816,7 @@ lessons.push([
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'56 / NEON · 10 LAPS   ·   LAP ':'56 / NEON · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'57 / FOCUS · 10 LAPS   ·   LAP ':'57 / FOCUS · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -5183,7 +5206,7 @@ function fx(event,strength=1){
  if(event==='crash'){
   const a=Math.round(2+6*strength)
   pulse(strength>.7?[68,48,92]:[Math.round(28+strength*45)])
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)canvas.animate?.([{transform:'translateX('+(-a)+'px)'},{transform:'translateX('+(a)+'px)'},{transform:'translateX('+(-a/2)+'px)'},{transform:'none'}],165)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const layer of [canvas,detail])layer.animate?.([{transform:'translateX('+(-a)+'px)'},{transform:'translateX('+(a)+'px)'},{transform:'translateX('+(-a/2)+'px)'},{transform:'none'}],165)
  }
  if(event==='overheat')pulse([34,40,34])
  if(event==='cannon')pulse(30)
@@ -6862,6 +6885,7 @@ function drawChoice(anchor,road,y){
  ctx.restore()
 }
 function draw(t){
+  beginScenery(!!car.ufo)
   const k=climateIndex()
   document.body.classList.add('weatherDark')
   if(car.ufo){
@@ -6877,6 +6901,7 @@ function draw(t){
   }
   m=car.jet?gtMeter(car):Math.min(h/23,w/(car.cycle>=6?30:24))
   car.jet?city(t):sky(t)
+  ctx=sharp
   const anchor=w*(car.jet?.24:car.cycle>=6?.39:.32), y=h*.67
   const axle=(rail(car.x-1.5,car.fork)+rail(car.x+1.5,car.fork))/2
   const road=x=>car.jet?y:y+m*(axle-height(car.x+(x-anchor)/m))
@@ -8394,6 +8419,7 @@ function course(t){
   drawCoins(t,cx,scale,(_,z)=>project(z))
   guardianShot(cx,scale,project)
   if(routeLength(car)-car.x<w/scale)portal(cx+(routeLength(car)-car.x)*scale,project(4.5),scale*5,t)
+  ctx=sharp
   if(car.guard){
    ctx.beginPath();ctx.ellipse(cx,project(car.z),4.1*scale,2.13*scale,0,0,Math.PI*2)
    ctx.fillStyle='#69fff529';ctx.fill();ctx.strokeStyle='#96ffed';ctx.lineWidth=2;ctx.stroke()
@@ -8426,6 +8452,7 @@ function course(t){
   }
 }
 function cinema(s){
+  beginScenery()
   document.body.classList.add('cinema')
   el('skip').hidden=false
   const u=Math.min(w,h)
@@ -8582,6 +8609,7 @@ function lightDeck(t,size,tint){
 }
 
 function showroom(t,title){
+  beginScenery()
   if(reduced.matches)t=0
   const k=title&&peek>=0?peek:climateIndex()
   const tall=w/h<=.8
@@ -8630,6 +8658,7 @@ function showroom(t,title){
   const shade=ctx.createLinearGradient(0,0,w,0)
   shade.addColorStop(0,'#071924');shade.addColorStop(.39,'#091c2ad9');shade.addColorStop(.73,'#11203000')
   if(!tall && title)box(0,0,w,h,shade)
+  ctx=sharp
   if(title)airship(t,tall)
   ctx.save()
   ctx.translate(x,y);ctx.rotate(title?-.04:0)
