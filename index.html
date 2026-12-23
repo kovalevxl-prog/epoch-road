@@ -695,7 +695,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 <p id="gamePrivacy">В приглашение входят только текст и ссылка. Профили и записи остаются у тебя.</p>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>49 / IMMERSION · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>50 / ANNIVERSARY · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -731,7 +731,7 @@ body footer button.on,body footer button:active{filter:brightness(1.28);transfor
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>49 / IMMERSION · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>50 / ANNIVERSARY · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -966,7 +966,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>49 / IMMERSION</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>50 / ANNIVERSARY</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -986,7 +986,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 49</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 50</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1011,7 +1011,11 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 
 <div id="panel"><div id="stats"><b id="fuel"></b><b id="gold" aria-label="Время заезда"></b><b id="combo">⚑ 665 м</b></div><div id="track"><div id="coal"></div></div><div id="pace" hidden><b id="delta"></b><b id="target"></b></div></div>
 
-<button id="garage">Гараж</button><div id="signal"></div>
+<style>
+#coachOnce{position:fixed;z-index:4;left:50%;top:49%;transform:translate(-50%,-50%);width:min(258px,88vw);height:auto;min-height:56px;padding:9px 12px;font-size:16px;color:#131531;font-weight:900;background:linear-gradient(#fff3ba,#ffbb53);border:1px solid #fff8bc;border-radius:14px;box-shadow:0 3px 16px #07072499}
+#coachOnce small{display:block;font-size:12px;margin-top:2px}
+body:has(#menu:not([hidden]),#result:not([hidden]),dialog[open]) #coachOnce{display:none}
+</style><button id="coachOnce" hidden></button><button id="garage">Гараж</button><div id="signal"></div>
 <section id="result" hidden aria-label="Гараж">
   <div id="account"><small>ГАРАЖ / 01</small><b id="balance"></b></div>
   <h2></h2>
@@ -1843,19 +1847,22 @@ function instructor(zones){
 function makeMission(c,scanners,zones){
  if(c.cycle<8||outing&&!outing.duel)return null
  const boss=c.cycle>=10,farm=c.cycle===9
- return {boss,farm,points:0,count:0,total:3,flare:!!c.parts.flare,rocket:null,at:-500,note:'',sent:-500,
+ const direct=c.ufo&&c.cycle===10&&!outing?.duel?.oldSky?[rings[3].x+12,rings[7].x+16]:[]
+ return {boss,farm,direct,loss:0,points:0,count:0,total:3,flare:!!c.parts.flare,rocket:null,at:-500,note:'',sent:-500,
   marks:c.ufo?(farm?[0,4,9].map(i=>rings[i].x+30):[]):c.jet?zones.map(z=>z.end):[223,307,405],
   streak:0,tunnel:false,signals:0,signalIndex:0}
 }
 function resolveAttack(c,ok,note,loss=0){
  const q=c.mission
  if(!q||q.count>=q.total)return
+ q.discharge=ok&&q.boss&&c.ufo&&(q.rocket?.decoy||q.rocket?.charge>=42)?q.rocket:null
+ q.defenses??=[];q.defenses.push(ok)
  q.at=c.ticks;q.count++;q.ok=ok;q.streak=0;q.tunnel=false;q.rocket=null
  q.note=note
  if(ok)q.points++
  if(loss){
   const amount=Math.min(loss,c.fuel)
-  c.fuel-=amount
+  c.fuel-=amount;q.loss+=amount
   if(c.ufo)c.scanLoss+=amount
   q.note+=' · −'+units(amount)+' '+(c.jet?(window.epochEnglish?'nitro':'нитро'):c.ufo?(window.epochEnglish?'plasma':'плазмы'):(window.epochEnglish?'coal':'угля'))
   if(!c.fuel){c.status='empty';c.v=0}
@@ -1864,6 +1871,9 @@ function resolveAttack(c,ok,note,loss=0){
 function fireMissile(c){
  const q=c.mission
  q.discharge=null
+ if(q.flare&&q.direct.length&&!q.practice){
+  q.flare=false;q.rocket={at:c.ticks,z:c.z,charge:0,lock:0,decoy:true};return
+ }
  if(q.flare){q.flare=false;resolveAttack(c,true,(q.boss?(window.epochEnglish?'Orb diverted':'Ловушка отвела шар'):(window.epochEnglish?'Flare diverted missile':'Ловушка отвела ракету')));return}
  q.rocket={at:c.ticks,z:c.z,charge:0,lock:q.boss&&q.count===0?0:2}
 }
@@ -1980,6 +1990,7 @@ function missionStep(c,brake){
  const q=c.mission
  if(!q||c.status!=='running')return
  if(c.ufo){
+  if(!q.practice&&!q.rocket&&c.x>=q.direct[q.count])fireMissile(c)
   if(q.practice&&!q.farm&&!q.rocket&&q.count<q.total&&c.x>20+q.count*68)fireMissile(c)
   if(q.farm&&q.signalIndex<q.marks.length){
    const d=q.marks[q.signalIndex]-c.x
@@ -1994,10 +2005,13 @@ function missionStep(c,brake){
   const r=q.rocket
   if(!r)return
   const age=c.ticks-r.at
+  if(r.decoy){
+   if(age>=60)resolveAttack(c,true,window.epochEnglish?'Flare diverted orb':'Ловушка отвела шар')
+   return
+  }
   if(age<30)r.z+=(c.z-r.z)*.18
   r.charge=c.activeBeam?r.charge+1:0
   if(r.charge>=42){
-   if(q.boss)q.discharge=r
    resolveAttack(c,true,q.boss?(window.epochEnglish?'Orb shattered':'Шар разбит'):(window.epochEnglish?'Missile down':'Ракета сбита'))
   }
   else if(age>=144){
@@ -2060,10 +2074,17 @@ function missionHud(c){
   const r=q.rocket
   if(r){
    const age=c.ticks-r.at
+   if(r.decoy)return show(window.epochEnglish?'Flare active':'Ловушка активна','','go',window.epochEnglish?'Save your beam':'Береги луч')
    const key=q.boss?'boost':''
    b.textContent=c.locked?(window.epochEnglish?'OVERHEAT':'ПЕРЕГРЕВ'):r.charge?(window.epochEnglish?'BEAM ':'ЛУЧ ')+Math.floor(r.charge/42*100)+'%':(window.epochEnglish?'BEAM':'ЛУЧ')
    const clear=age>=30&&Math.abs(c.z-r.z)>=1.55&&r.lock!==0
    return show(clear?(window.epochEnglish?'Hold altitude':'Держи высоту'):q.boss?(r.lock===0?(window.epochEnglish?'Orb · hold BEAM':'Шар · держи ЛУЧ'):(window.epochEnglish?'Hold BEAM or dodge':'Держи ЛУЧ или уклонись')):age<30?(window.epochEnglish?'Locking on…':'Захват цели…'):(window.epochEnglish?'BEAM or change altitude':'ЛУЧ или смени высоту'),clear?'':key,clear?'go':'late',(window.epochEnglish?'Impact in ':'Удар через ')+((144-age)/120).toFixed(1).replace('.',window.epochEnglish?'.':',')+(window.epochEnglish?' s':' с'))
+  }
+  const toShot=q.practice?Infinity:q.direct[q.count]-c.x
+  if(toShot>0&&toShot<30){
+   const hint=q.flare?(window.epochEnglish?'Flare ready':'Ловушка готова'):(window.epochEnglish?'Release BEAM':'Отпусти ЛУЧ')
+   msg.dataset.goal=(window.epochEnglish?'Orb in ':'Шар через ')+Math.ceil(toShot)+(window.epochEnglish?' m · ':' м · ')+hint
+   return
   }
   if(c.ticks-q.signalAt<80)el('combo').textContent=(window.epochEnglish?'✓ Signal ':'✓ Сигнал ')+q.signals+'/'+q.total
   if(q.farm&&q.marks[q.signalIndex]-c.x<=24){
@@ -2072,7 +2093,7 @@ function missionHud(c){
    return show(near?(window.epochEnglish?'Farm · hold BEAM':'Ферма · держи ЛУЧ'):(window.epochEnglish?'Beacon ahead':'Впереди маяк'),near?'boost':'','gold',(window.epochEnglish?'Signals ':'Сигналы ')+q.signals+'/'+q.total)
   }
   const a=c.scanners.find(a=>!a.done)
-  if(a&&a.start-c.x<=23&&!a.seen)msg.dataset.goal=(window.epochEnglish?'Beam off · ':'Без луча · ')+missionReport(c)
+  if(a&&a.start-c.x<=(a.offset?17:23)&&!a.seen)msg.dataset.goal=(window.epochEnglish?'Beam off · ':'Без луча · ')+missionReport(c)
   return
  }
  const gap=q.marks[q.count]-c.x
@@ -2348,7 +2369,7 @@ function drawMission(cx,s,y){
   box(-96,-14,192,38,'#0c0d2ce0',9)
   ctx.fillStyle=q.points>=2?ice:'#ffbcdb';ctx.textAlign='center';ctx.font='900 12px system-ui'
   ctx.fillText(q.points>=2?(window.epochEnglish?'✓ VICTORY':'✓ ПОБЕДА'):missionName(c)+'  '+q.points+'/2',0,2)
-  for(let i=0;i<3;i++)box(-81+i*55,10,51,5,i<q.points?ice:i<q.count?'#64506b':light,2)
+  for(let i=0;i<3;i++)box(-81+i*55,10,51,5,i<q.count?(q.defenses?.[i]?ice:'#64506b'):light,2)
   ctx.restore()
  }
  if(c.ufo){
@@ -3111,6 +3132,7 @@ function route(c,random=Math.random){
  }
  const pick=(lo,hi)=>lo+Math.floor(random()*(hi-lo+1))
  const legacyPortals=!!outing?.duel?.legacy
+ const modernSky=c.ufo&&[6,8,10].includes(c.cycle)&&!outing?.duel?.oldSky
  const forks=[1,5,10,14]
  const tier=Math.min(4,Math.max(0,c.cycle-1))
  const coins=[],zones=[],pairs=[]
@@ -3158,7 +3180,10 @@ function route(c,random=Math.random){
    }
    const z=high?7:2
    rings.push({x,z})
-   if(c.cycle>=6&&[3,7,13].includes(i))scanners.push({i,z:legacyPortals?z:9-z,r:legacyPortals?1.5:1.15,
+   if(modernSky&&[3,7,13].includes(i)){
+    // Leave room after the cloak to line up with either of the next gate heights.
+    if(c.cycle!==10||i===13)scanners.push({i,offset:true,z:z===7?3.55:5.45,r:1.15,start:x+20,end:x+30,seen:false,done:false})
+   }else if(c.cycle>=6&&[3,7,13].includes(i))scanners.push({i,z:legacyPortals?z:9-z,r:legacyPortals?1.5:1.15,
     start:x+(legacyPortals?18:26),end:x+(legacyPortals?29:36),seen:false,done:false})
    if(tier===4&&forks.includes(i)){
     const blueTop=c.cycle===5||((routeSeed+forks.indexOf(i))%2===0)
@@ -3999,12 +4024,12 @@ lessons.push([
 ],[
  [(window.epochEnglish?'Rail Baron':'Барон путей'),(window.epochEnglish?'Repel two of three airship attacks. Press STEAM on cue. Tap twice on the second attack.':'Дирижабль атакует трижды. Отбей две атаки. Нажимай ПАР по сигналу — во второй атаке дважды.')],
  [(window.epochEnglish?'Black Patrol':'Чёрный патруль'),(window.epochEnglish?'First attack — tunnel, second — BOOST, third — your choice. Escape twice.':'Первая атака — тоннель, вторая — BOOST, третья на выбор. Уйди дважды.')],
- [(window.epochEnglish?'Guardian 51':'Страж 51'),(window.epochEnglish?'Avoid scans or hold BEAM for 0.35 s to break a plasma orb. You can also dodge the last two.':'Скройся от сканера или держи ЛУЧ 0,35 с, чтобы разбить плазменный шар. От второго и третьего можно уклониться.')]
+ [(window.epochEnglish?'Guardian 51':'Страж 51'),(window.epochEnglish?'Defend twice. Hold BEAM for 0.35 s. Dodge the second orb or shoot it. Cloak before the third.':'Отбей две атаки. Держи ЛУЧ 0,35 с. От второго шара можно уклониться. Перед третьим доступна маскировка.')]
 ])
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'49 / IMMERSION · 10 LAPS   ·   LAP ':'49 / IMMERSION · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'50 / ANNIVERSARY · 10 LAPS   ·   LAP ':'50 / ANNIVERSARY · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -4063,7 +4088,7 @@ function showMenu(){
   if(car.capsules.length)el('rule').textContent=car.jet?(window.epochEnglish?'Hit the capsule at the peak. Magnet collects nitro.':'Пробей капсулу на вершине прыжка. Магнит собирает нитро.'):car.ufo?(window.epochEnglish?'Hold the beam on the capsule until the ring fills. Release to cool.':'Держи луч на капсуле до заполнения кольца. Отпусти для охлаждения.'):(window.epochEnglish?'Brake to 28 km/h. Hold DASH uphill after the detonator.':'Тормози до 28 км/ч. За детонатором зажми РЫВОК на подъёме.')
 
   const tier=Math.min(10,player.cycle)-1,index=tier*3+current
-  el('rule').textContent=car.jet&&tier===5&&!car.rival?(window.epochEnglish?'No ghost. Choose a training ghost in player settings.':'Тени нет. Для гонки выбери учебную тень в настройках игроков.'):lessons[tier][current][1]+((player.goals&(1<<index))?'':(window.epochEnglish?' · +50 per goal':' · +50 за цель'))
+  el('rule').textContent=car.jet&&tier===5&&!car.rival?(window.epochEnglish?'Choose the coach before accelerating or drive solo.':'До старта можно выбрать учебную тень. Нажми ГАЗ, чтобы ехать одному.'):lessons[tier][current][1]+((player.goals&(1<<index))?'':(window.epochEnglish?' · +50 per goal':' · +50 за цель'))
   eras.forEach((b,i)=>{
     b.disabled=![true,player.unlocked,player.orbit][i]
     b.setAttribute('aria-pressed',i===current)
@@ -4077,6 +4102,18 @@ eras.forEach((b,i)=>b.onclick=()=>{
   save()
   showMenu()
 })
+const coachOnce=el('coachOnce')
+coachOnce.innerHTML=window.epochEnglish?'Race the coach<small>One run only</small>':'Обогнать учебную тень<small>Только на этот заезд</small>'
+function offerCoach(){
+ return !training&&!outing&&car.jet&&car.cycle===6&&car.status==='ready'&&!car.rival
+}
+coachOnce.onclick=()=>{
+ if(!offerCoach())return
+ car.rival=instructor(car.zones)
+ coachOnce.hidden=true
+ coachOnce.blur()
+ indicators()
+}
 el('play').onclick=()=>{menu.hidden=true;reset()}
 el('shop').onclick=()=>{menu.hidden=true;openGarage(false)}
 el('home').onclick=showMenu
@@ -4615,6 +4652,10 @@ function openGarage(ended){
       el('earnedNow').textContent='★ '+fresh.join(' · ')+'  ›'
     }
     if(car.artNotice)el('details').textContent+=(window.epochEnglish?' · Art ':' · Рисунки ')+car.artNotice
+    if(!car.jet&&!car.ufo&&car.mission?.loss){
+     el('details').textContent+=(window.epochEnglish?' · Raids: −':' · Налёты −')+units(car.mission.loss)+(window.epochEnglish?' coal':' угля')
+     if(car.status==='empty')el('details').textContent+=(window.epochEnglish?' · Tap STEAM on attack':' · При атаке нажми ПАР')
+    }
     if(car.emergencies)el('details').textContent+=(window.epochEnglish?' · Emergency stops ':' · Автостопов ')+car.emergencies+(window.epochEnglish?' · restart from zero':' · разгон с нуля')
     if(car.jet&&car.risks[0]?.done)el('details').textContent+=' · '+car.risks[0].note+(car.riskCount?'':(window.epochEnglish?' · Chase 0/1':' · Погоня 0/1'))
     else if(car.risks.length)el('details').textContent+=' · '+(car.jet?(window.epochEnglish?'Chase':'Погоня'):car.ufo?(window.epochEnglish?'Meteors':'Метеоры'):(window.epochEnglish?'Bridges':'Мосты'))+' '+car.riskCount+'/'+car.risks.length
@@ -5224,6 +5265,7 @@ function indicators(){
       (Math.abs(car.z-gate.z)<=Math.max(1,tolerance(car)-.5)?(window.epochEnglish?'✓ Hold altitude':'✓ Держи высоту'):gate.z>car.z?(window.epochEnglish?'▲ Up':'▲ Вверх'):(window.epochEnglish?'▼ Down':'▼ Вниз'))+' · '+Math.max(0,Math.ceil(gate.x-car.x))+(window.epochEnglish?' m':' м')
     el('coal').style.background=car.fuel<20?'#ff6941':'#77ffe0'
   }
+  coachOnce.hidden=!offerCoach()
   el('garage').hidden=!!outing||car.status!=='ready'
   if(car.jet||car.ufo)el('boost').style.backgroundImage=''
   const aim=!car.jet&&!car.ufo&&steamHud()
@@ -5315,7 +5357,7 @@ function controlHud(){
  }else if(car.ufo){
   const a=car.scanners.find(s=>!s.done)
   if(car.mission?.rocket)return
-  if(a&&car.x>=a.start-(car.legacyPortals?14:23)){
+  if(a&&car.x>=a.start-(a.offset?17:car.legacyPortals?14:23)){
    if(!car.legacyPortals)msg.dataset.goal=a.seen?(window.epochEnglish?'Next gate':'Дальше к воротам'):car.x<a.start?(car.mission?(car.mission.boss?(window.epochEnglish?'Detected · plasma orb':'Обнаружение · плазменный шар'):(window.epochEnglish?'Miss · missile launch':'Промах · пуск ракеты')):(window.epochEnglish?'A miss costs −5 plasma':'За промах −5 плазмы')):(window.epochEnglish?'To exit ':'До выхода ')+Math.ceil(a.end-car.x)+(window.epochEnglish?' m':' м')
    const safe=car.cloaked&&!a.seen
    msg.dataset.phase=a.seen?'late':safe?'go':'soon'
@@ -8149,12 +8191,13 @@ const scoreLabel=d=>(d.era===2?d.centers+(window.epochEnglish?' centered · ':' 
 const duelTitle=d=>vehicles[d.era]+(window.epochEnglish?' · Lap ':' · Круг ')+d.cycle
 function duelURL(d){
  const raw=[d.era,d.cycle,d.seed,d.kit,d.ticks,d.centers].join('.')
- return gameUrl+(d.era===2&&d.cycle>=5&&!d.legacy?'#er2.':'#er1.')+raw+'.'+checksum(raw)
+ return gameUrl+(d.era===2&&[6,8,10].includes(d.cycle)&&!d.oldSky?'#er3.':d.era===2&&d.cycle>=5&&!d.legacy?'#er2.':'#er1.')+raw+'.'+checksum(raw)
 }
 function parseDuel(hash){
- if(hash.length>100||!/^#er[12]\.\d\.(?:[1-9]|10)\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
+ if(hash.length>100||!/^#er[123]\.\d\.(?:[1-9]|10)\.\d{1,10}\.\d+\.\d{1,6}\.\d{1,2}\.[a-f0-9]{1,8}$/.test(hash))throw Error()
  const [,e,c,s,kit,t,n]=hash.split('.')
  const d={era:+e,cycle:+c,seed:+s,kit,ticks:+t,centers:+n}
+ if(!hash.startsWith('#er3.'))d.oldSky=true
  if(d.era===2&&d.cycle>=5&&hash.startsWith('#er1.'))d.legacy=true
  const keys=raceKit(d.era,d.cycle)
  if(!keys||!d.cycle||d.cycle>10||!d.seed||d.seed>=2147483647||kit.length!==keys.length||
