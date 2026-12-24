@@ -90,6 +90,11 @@ footer button{width:min(29vw,200px);font-size:clamp(12px,3.5vw,17px);padding:2px
 @media(max-height:580px){.ship #signal{right:max(5%,env(safe-area-inset-right));max-width:48vw;white-space:normal}}
 .ship #signal{font-size:14px}
 .cinema :is(header,footer,#garage,#panel,#signal){visibility:hidden}
+#sceneTitle{display:none;pointer-events:none;position:absolute;inset:calc(14% - .94em) 0 auto;
+ text-align:center;font:800 min(34px,6.66vw)/1.2 system-ui;color:#fff4cd;
+ text-shadow:0 1px 2px #0a1126,0 2px 6px #090b25aa}
+body.cinema #sceneTitle{display:block}
+#sceneTitle.day{color:#142e36;text-shadow:0 1px 2px #ffffff80}
 #skip{position:fixed;bottom:5%;right:5%;height:44px;font-size:14px}
 @media(max-width:460px){header small{letter-spacing:1px}}
 [hidden]{display:none!important}
@@ -447,7 +452,7 @@ body.training #signal span{display:block;font-size:12px;margin-top:4px}
 :root{--ice:#64f7ff;--hot:#ff62bf;--glass:linear-gradient(128deg,#201b49fa,#090e2dfc 70%);--rim:#525299}
 body{background:#090b24;color:#f3f6ff}
 #menu{background:linear-gradient(180deg,#04051e33,transparent 37%,transparent 65%,#070720a6);isolation:isolate}
-#menu:before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,#00002210 0 1px,transparent 1px 4px);box-shadow:inset 0 0 48px #04011c88}
+#menu:before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 48px #04011c88}
 #menu .brand{width:min(43%,580px);top:max(5%,env(safe-area-inset-top))}
 #menu h1{width:min(40vw,78vh,560px);margin:4vh 0 0;line-height:0}
 #menu h1 svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 #0a0a2b) drop-shadow(0 0 12px #7a62ff80)}
@@ -806,7 +811,7 @@ body #signal.discoverText{color:#ffe18c;background:#19162cf5;border-color:#ffc64
 </div>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>61 / FLIGHT · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>62 / DRIVE · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -842,7 +847,7 @@ body #signal.discoverText{color:#ffe18c;background:#19162cf5;border-color:#ffc64
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>61 / FLIGHT · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>62 / DRIVE · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1077,7 +1082,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 #relayBox #relayPrev{font-size:14px;color:#ffcf78}
 @media(max-height:460px){body #relayBox{padding:12px 18px}#relayBox h2{font-size:21px;margin:3px 0}#relayBox p{font-size:14px;margin:4px 0}#relayBox button{margin:3px 0;min-height:44px}}
 </style>
-<dialog id="relayBox" aria-labelledby="relayTitle"><small>61 / FLIGHT</small><h2 id="relayTitle"></h2>
+<dialog id="relayBox" aria-labelledby="relayTitle"><small>62 / DRIVE</small><h2 id="relayTitle"></h2>
 <p id="relayDesc"></p><div id="relaySetup"><div class="choices" id="relayTimes"></div><div class="choices" id="relayPlayers"></div></div>
 <button id="relayGo"></button><button id="relayExit"></button><p id="relayPrev"></p></dialog>
 <dialog id="parkDialog" aria-labelledby="parkTitle"><small>EPOCH ROAD / 44</small>
@@ -1090,7 +1095,7 @@ body #relayBox{color:white;background:linear-gradient(150deg,#241947,#0c1331);wi
 @media(max-height:365px) and (orientation:landscape){#menu h1{width:36vh}}
 @media(max-width:520px){#menu .actions #quick45 button{padding:0 7px;font-size:12px}#quick45{width:100%;justify-content:center}}
 
-#menu :is(#release,#chapter,#awards,#artOpen,#recordOpen,#shipShare,#quick45,#music,#rule),#menu.fresh :is(nav,#shop){display:none!important}
+#menu :is(#release,#chapter,#awards,#artOpen,#recordOpen,#quick45,#music,#rule),#menu.fresh :is(nav,#shop){display:none!important}
 #menu .actions #play{min-width:min(27vw,290px);font-size:clamp(16px,2.2vw,26px)}
 #menu.fresh .actions{bottom:8%}
 #menu .actions #more{color:#caf7ff;border-color:#779cbb}
@@ -1159,7 +1164,25 @@ html[lang=en] #preview60:before{content:'Preview only · Race weather stays the 
  #menu nav button{padding:0 5px}#menu nav b{font-size:10px;letter-spacing:0}
  #preview60 button{padding:0 12px}
 }
-</style><dialog id="sections" aria-labelledby="shelfTitle"><h2 id="shelfTitle"></h2><div></div><button id="backUX">Назад</button></dialog><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
+#menu #tools60{z-index:3}
+#menu #tools60 #park{display:none}
+@media(min-width:960px) and (min-height:540px) and (orientation:landscape){
+ #menu #tools60 #park{display:flex}
+}
+#menu #tools60 #build62{color:#9ffff1;border-color:#4fafbb;gap:6px}
+#menu #tools60 #build62 b{font:900 15px system-ui}
+#menu.pending #tools60 #build62{background:#ffdc74;color:#101633}
+#versionBox{width:min(90vw,360px);padding:22px;background:linear-gradient(150deg,#272354,#0c112c);text-align:center}
+#versionBox h2{font:900 24px system-ui;color:#87ffef;margin:0}
+#versionBox p{line-height:1.45}
+#versionBox button{min-height:46px;width:100%;border-radius:12px}
+#versionBox #updateNow{background:#64fff1;color:#0a1636;margin-bottom:10px}
+#menu #shipShare .hint{top:86px}
+@media(max-width:1240px){#menu #tools60 #build62 span,#menu #tools60 #park span{display:none}}
+@media(max-width:620px){#menu #tools60{gap:5px}#menu #tools60 button{padding:0 7px}#menu #tools60 #more span{display:none}}
+@media(min-width:368px) and (max-width:620px),(min-width:720px) and (max-width:1240px){#menu #tools60 #build62 span{display:inline;font-size:13px}}
+@media(max-width:540px) and (min-aspect-ratio:4/5){#menu #tools60 #shareNow{display:none}}
+</style><dialog id="versionBox" aria-labelledby="versionTitle"><h2 id="versionTitle">V62 · DRIVE</h2><p id="versionInfo" role="status"></p><button id="updateNow" hidden>Обновить игру</button><button id="versionClose">Закрыть</button></dialog><dialog id="sections" aria-labelledby="shelfTitle"><h2 id="shelfTitle"></h2><div></div><button id="backUX">Назад</button></dialog><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
 <path fill="#fff9cc" d="M4 22 43 6 31 42 20 31 14 37 15 27Z"/>
 <path fill="#55dcff" d="M15 27 43 6 20 31 14 37Z"/>
@@ -1167,7 +1190,7 @@ html[lang=en] #preview60:before{content:'Preview only · Race weather stays the 
 <path fill="#448acb" d="M14 37 20 31 23 34Z"/>
 </g></svg><span class="hint" aria-hidden="true">Вызови друга</span></button><button id="artOpen">Рисунки <span id="artCount"></span></button><button id="recordOpen">Рекорды</button>
  <button id="awards"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3H18V9Q18 15 12 15Q6 15 6 9Z M6 5H2Q2 11 7 11 M18 5H22Q22 11 17 11 M12 15V20M7 21H17"/></svg>Достижения <span id="awardCount"></span></button>
-  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 61</small></button><button id="chapter"></button><button id="updateNow" hidden>↻ Обновить игру</button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
+  <div class="brand"><div class="edition"><button id="release">✦ Эволюция <small>✦ ВЕРСИЯ 62</small></button><button id="chapter"></button></div><h1 aria-label="Epoch Road"><svg aria-hidden="true" viewBox="0 0 318 129">
 <defs>
 <linearGradient id="ice" x2="0" y2="1"><stop stop-color="white"/><stop offset=".46" stop-color="#adfaff"/><stop offset=".5" stop-color="#50bbff"/><stop offset="1" stop-color="#e6ffff"/></linearGradient>
 <linearGradient id="candy" x2="0" y2="1"><stop stop-color="#fff4e9"/><stop offset=".34" stop-color="#ffa7e2"/><stop offset=".53" stop-color="#ff52ab"/><stop offset="1" stop-color="#ee259f"/></linearGradient>
@@ -1182,7 +1205,7 @@ html[lang=en] #preview60:before{content:'Preview only · Race weather stays the 
 </g></svg></h1>
 <p id="rule"></p></div>
   <div class="actions"><button id="tandem"></button><div id="quick45"><button id="quickRelay">Вдвоём · 5 мин</button><button id="quickMem">♡ Проехать вместе</button></div><span id="padLegend"></span><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="more">Ещё</button><button id="muteAll"></button><button id="shareNow" class="inviteGame"></button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button><button id="park" aria-pressed="false" aria-haspopup="dialog"><i>P</i><span></span></button></div>
-  <div id="tools60"></div><aside id="preview60" hidden><button id="weatherNext"></button><button id="weatherDone"></button></aside><nav aria-label="Выбор эпохи">
+  <div id="tools60"><button id="build62" aria-haspopup="dialog" aria-controls="versionBox"><b>V62</b> <span>Обновить</span> ↻</button></div><aside id="preview60" hidden><button id="weatherNext"></button><button id="weatherDone"></button></aside><nav aria-label="Выбор эпохи">
     <button><b></b><span>STEAM</span></button>
     <button><b></b><span>RIFT GT</span></button>
     <button><b></b><span>UFO</span></button>
@@ -1211,7 +1234,41 @@ body:has(#menu:not([hidden]),#result:not([hidden]),dialog[open]) #coachOnce{disp
  <button id="paintOpen"><i></i>Расцветки</button>
  </div><div id="part"></div></section>
 <dialog id="confirm" hidden><small>ГАРАЖ · УСТАНОВКА</small><h2 id="askName"></h2><p id="askEffect"></p><p id="remain"></p><div><button id="cancel">Отмена</button><button id="yes">Купить</button></div></dialog>
-<footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
+<style>/* Separate surfaces and tread so a held pedal never changes its touch area. */
+body:not(.ship) footer :is(#gas,#brake){
+ --edge:#58ffec;--trim:#193c50;
+ background:linear-gradient(110deg,#e9faff,#7487a1 17%,#c5d3e5 42%,#60748d 80%,#bccbdd) top/100% 55% no-repeat,
+ linear-gradient(180deg,var(--trim),#091126);
+ border:2px solid #b9d2e6;border-bottom-color:#536682;
+ box-shadow:inset 0 2px #fff9,inset 0 -4px var(--edge),0 5px 0 #030616,0 8px 12px #030616aa;
+ transform-origin:50% 100%;transition:transform .11s ease-out,filter .1s;
+ padding:clamp(30px,8vh,54px) 1px 3px;line-height:1;
+ font-size:clamp(12px,min(2.5vw,3.65vh),21px);white-space:nowrap
+}
+body:not(.ship) footer #brake{--edge:#ff896d;--trim:#622840}
+body:not(.ship) footer :is(#gas,#brake)::after{
+ top:6%;left:10%;width:80%;height:41%;border-radius:6px;
+ background:radial-gradient(circle,#091325 26%,#263449 31%,#51647c 36%,#f0faff 42%,transparent 49%) left top/20% 50%
+}
+body:not(.ship) footer #gas::after{
+ background:repeating-linear-gradient(105deg,transparent 0 6%,#41516b 6% 8%,#101b2c 8% 14%,#edfaff 14% 16%,transparent 16% 20%);
+}
+body:not(.ship) footer :is(#gas,#brake):is(.on,:active){
+ transform:perspective(320px) rotateX(-10deg) scaleY(.95);filter:brightness(1.15);
+ box-shadow:inset 0 -6px var(--edge),0 1px #020411,0 0 12px var(--edge)
+}
+body.jet footer #gas[data-jetstate=ready]::after,body.jet footer #gas[data-jetstate=fire]::after{
+ content:'×2  NITRO';display:grid;place-items:center;background:#0c2434;color:#74fff5;
+ font:900 clamp(11px,1.65vh,17px) system-ui;letter-spacing:.04em;box-shadow:0 1px 1px white,inset 0 2px 4px #020817
+}
+body.jet footer #gas[data-jetstate=fire]::after{content:'NITRO';background:#70fff5;color:#031831}
+@media(max-aspect-ratio:4/5){body:not(.ship) footer :is(#gas,#brake){font-size:clamp(11px,3.4vw,16px);padding-top:43px}}
+@media(prefers-reduced-motion:reduce){body:not(.ship) footer :is(#gas,#brake):is(.on,:active){transform:none}}
+body.jet #signal[data-strip=brake]{
+ --accent:#ff896d;--shape:polygon(0 50%,34% 4%,48% 17%,24% 50%,48% 83%,34% 96%,0 50%,51% 50%,85% 4%,99% 17%,75% 50%,99% 83%,85% 96%,51% 50%)
+}
+body.jet:has(#signal[data-strip=brake]) footer button.hint{box-shadow:0 0 0 7px #ff896d}
+</style><footer><button id="brake">◀ &nbsp; ТОРМОЗ</button><button id="boost" hidden>BOOST</button><button id="gas">ГАЗ &nbsp; ▶</button></footer>
 <button id="skip" hidden>Пропустить →</button>
 <script>
 (()=>{
@@ -1375,7 +1432,7 @@ catalog[0].push(['clockwork',(window.epochEnglish?'Signal operator':'Сигна�
 catalog[1].push(['jammer',(window.epochEnglish?'Drone jammer':'Глушитель дрона'),[780],[(window.epochEnglish?'Auto-jam on the ground':'Автопомехи при проезде по земле')]])
 catalog[2].push(['radar',(window.epochEnglish?'Meteor radar':'Метеорадар'),[760],[(window.epochEnglish?'Early meteor alert':'Раннее предупреждение о метеоре')]])
 catalog[0].push(['rearValve',(window.epochEnglish?'Rear valve':'Задний клапан'),[800],[(window.epochEnglish?'Fire at bandits 5 m earlier':'Окно выстрела по бандитам шире на 5 м')]])
-catalog[1].push(['decoy',(window.epochEnglish?'Fake plates':'Ложный номер'),[850],[(window.epochEnglish?'Brake for 0.08 s vs 0.2 s to open tunnel':'Тоннель открывается за 0,08 с торможения вместо 0,2 с')]])
+catalog[1].push(['decoy',(window.epochEnglish?'Fake plates':'Ложный номер'),[850],[(window.epochEnglish?'Brake for 0.08 s vs 0.2 s to break lock':'Сброс прицела за 0,08 с торможения вместо 0,2 с')]])
 catalog[2].push(['flare',(window.epochEnglish?'Flare':'Тепловая ловушка'),[900],[(window.epochEnglish?'Diverts the first missile or plasma orb':'Автоматически отводит первую ракету или плазменный шар')]])
 catalog[0].push(['shock',(window.epochEnglish?'Shock absorber':'Амортизатор'),[850],[(window.epochEnglish?'Protects first seal on impact':'Защищает первую пломбу при ударе')]],['rails',(window.epochEnglish?'Track lights':'Огни пути'),[1050],[(window.epochEnglish?'Lights along the rails':'Световые метки вдоль рельсов')]])
 catalog[1].push(['chill',(window.epochEnglish?'Radiator':'Радиатор'),[890],[(window.epochEnglish?'58% faster cooling while coasting':'Охлаждение накатом на 58% быстрее')]],['reserve',(window.epochEnglish?'Charge estimate':'Расчёт заряда'),[1100],[(window.epochEnglish?'Nitro estimate at landing in a storm':'Прогноз нитро при посадке в грозу')]])
@@ -1559,7 +1616,9 @@ function award(c,d,direct=false){
  c.longest=Math.max(c.longest,c.chain)
  c.bonus++
  const volume=(c.jet||c.ufo) ? .3 : direct ? 1.2 : 1
- const added=refuel(c,volume*(1+.2*Math.min(5,c.chain-1)))
+ const complete=c.jet&&d.pack&&!training&&!outing&&++d.pack.count===4
+ const added=refuel(c,volume*(1+.2*Math.min(5,c.chain-1))+(complete?1:0))
+ if(complete)c.fullPackTick=c.ticks
  c.lastFuel=added+(c.ticks===c.lastPickup?c.lastFuel:0)
  c.lastPickup=c.ticks
  d.amount=added
@@ -1729,7 +1788,7 @@ function rewind(player,c){
 }
 
 return {topSpeed,paceSlot,paceTick,validSplits,timeLimits,magnet,award,skipCoin,windowGT,rings,glide,portalLane,newShip,rewind,tolerance,rate,gates,newJet,launch,fly,padAdvice,profile,settle,goalMet,roadPay,purchase,catalog,required,height,rail,angle,update,newRun,finish,routeLength,hazards,largeTank,safeSpeed}})()
-const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d')
+const canvas=document.querySelector('body > canvas');let ctx=canvas.getContext('2d',{alpha:false})
 function readLocal(key,fallback){
  try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}
 }
@@ -2215,7 +2274,7 @@ function missionStep(c,brake){
   if(d>0)return
   const safe=q.tunnel&&!c.z&&(!q.boss||q.count!==1)
   const air=c.z>=3&&!q.farm&&(!q.boss||q.count!==0)
-  resolveAttack(c,safe||air,safe?(q.farm?(window.epochEnglish?'Signal jammed':'Сигнал заглушён'):(window.epochEnglish?'Tunnel':'Тоннель')):air?(window.epochEnglish?'Escaped by air':'Ушёл по воздуху'):(window.epochEnglish?'Intercepted':'Перехват'),safe||air?0:3)
+  resolveAttack(c,safe||air,safe?(q.farm?(window.epochEnglish?'Signal jammed':'Сигнал заглушён'):(window.epochEnglish?'Lock broken':'Прицел сбит')):air?(window.epochEnglish?'Escaped by air':'Ушёл по воздуху'):(window.epochEnglish?'Intercepted':'Перехват'),safe||air?0:3)
  }else if(d<=0)resolveAttack(c,false,q.farm?(window.epochEnglish?'Delivery missed':'Груз не сдан'):(window.epochEnglish?'Raid':'Налёт'),q.farm?0:3)
 }
 function missionName(c){
@@ -2704,13 +2763,6 @@ function drawMission(cx,s,y){
    ctx.translate(Math.max(k*3.5,cx-k*(5.4+lift*2)),y-k*(4.15+lift+.25*Math.sin(t*4)))
    ctx.scale(k,k)
    drawInterceptor(q,t)
-   if(q.tunnel){
-    ctx.shadowBlur=0
-    for(let j=0;j<4;j++){
-     ctx.beginPath();ctx.arc((edge-cx)/k+j*2+1,4,3.7,Math.PI,Math.PI*2)
-     ctx.lineWidth=.21;ctx.strokeStyle='#72e7ef';ctx.stroke()
-    }
-   }
   }else{
    const side=q.farm?Math.min(12,Math.max(4,distance*.44)):-Math.min(cx/k-3,5.5+Math.max(0,distance)*.17)
    if(q.boss){
@@ -2821,10 +2873,10 @@ function riskStep(c,held,brake){
  if(!a||c.status!=='running')return
  const gap=a.x-c.x
  if(c.jet){
-  if(gap<=48&&gap>0&&brake&&!c.z)a.tunnel=true
+  if(gap<=48&&gap>0&&brake&&!c.z&&!a.tunnel){a.tunnel=true;a.evadedAt=c.ticks}
   if(gap>0)return
   a.ok=c.z>=3||!!a.tunnel||!!c.parts.jammer&&!c.z
-  a.note=!a.ok?(window.epochEnglish?'Drone caught you':'Дрон догнал'):c.z>=3?(window.epochEnglish?'Drone lost!':'Ушёл от дрона!'):a.tunnel?(window.epochEnglish?'Tunnel · drone lost':'Тоннель · дрон отстал'):(window.epochEnglish?'Jammed · drone lost':'Помехи · дрон отстал')
+  a.note=!a.ok?(window.epochEnglish?'Drone caught you':'Дрон догнал'):c.z>=3?(window.epochEnglish?'Drone lost!':'Ушёл от дрона!'):a.tunnel?(window.epochEnglish?'Drone evaded':'Ушёл от дрона'):(window.epochEnglish?'Jammed · drone lost':'Помехи · дрон отстал')
  }else if(c.ufo){
   trackRock(c,a,gap)
   if(gap>30)return
@@ -2865,13 +2917,13 @@ function riskCue(){
  const say=(title,detail,key='')=>{msg.textContent=title;msg.dataset.goal=detail;msg.dataset.phase=key?'gold':'';mark(key)}
  if(c.jet){
   if(g>57)return
-  if(a.tunnel)return say((window.epochEnglish?'Tunnel · hold GAS':'Тоннель · держи ГАЗ'),(window.epochEnglish?'Drone will lose you':'Дрон потеряет цель'),'gas')
+  if(a.tunnel)return say((window.epochEnglish?'Drone lost · GAS':'Дрон отстал · ГАЗ'),(window.epochEnglish?'Keep going':'Продолжай заезд'),'gas')
   if(c.z>0)return say(c.z>=3?(window.epochEnglish?'High enough · hold GAS':'Высота есть · держи ГАЗ'):(window.epochEnglish?'Hold GAS · aim for 3 m':'Держи ГАЗ · цель 3 м'),(Math.floor(c.z*10)/10).toFixed(1)+(window.epochEnglish?' m / 3 m':' м / 3 м'),'gas')
   if(c.parts.jammer)return say(window.epochEnglish?'Jammer ready':'Глушитель готов',window.epochEnglish?'Stay on the road':'Оставайся на дороге','gas')
-  if(g<=10||c.cool&&g<=48)return say(window.epochEnglish?'Tap BRAKE now':'Нажми ТОРМОЗ',window.epochEnglish?'Hide in the tunnel':'Укройся в тоннеле','brake')
+  if(g<=10||c.cool&&g<=48)return say(window.epochEnglish?'Tap BRAKE now':'Нажми ТОРМОЗ',window.epochEnglish?'Break the lock':'Сбей прицел дрона','brake')
   const go=g<=47&&g>10&&!c.cool
   if(go){el('boost').disabled=false;el('boost').dataset.phase='go'}
-  say(go?(window.epochEnglish?'Drone · BOOST to jump':'Дрон · BOOST для прыжка'):(window.epochEnglish?'Drone · ':'Дрон · ')+Math.ceil(g)+(window.epochEnglish?' m':' м'),g<=48?(window.epochEnglish?'Or BRAKE for tunnel':'Или ТОРМОЗ для тоннеля'):(window.epochEnglish?'Get ready for BOOST':'Готовь BOOST'),go?'boost':'')
+  say(go?(window.epochEnglish?'Drone · BOOST to jump':'Дрон · BOOST для прыжка'):(window.epochEnglish?'Drone · ':'Дрон · ')+Math.ceil(g)+(window.epochEnglish?' m':' м'),g<=48?(window.epochEnglish?'Or tap BRAKE':'Или коснись ТОРМОЗА'):(window.epochEnglish?'Get ready for BOOST':'Готовь BOOST'),go?'boost':'')
  }else if(c.ufo){
   if(g>acquisition(c))return
   msg.classList.add('forkHint')
@@ -2891,47 +2943,6 @@ function riskCue(){
   say(quick?(window.epochEnglish?'Bridge clear · hold GAS':'Путь свободен · держи ГАЗ'):rushReady(c)?(window.epochEnglish?'Bridge · hold GAS + DASH':'Мост · зажми ГАЗ + РЫВОК'):(window.epochEnglish?'Bridge · brake to 28 km/h':'Мост · сбавь до 28 км/ч'),
    quick?(window.epochEnglish?'On time!':'Успеваешь!'):(c.parts.clockwork?Math.ceil(g)+(window.epochEnglish?' m · ':' м · '):'')+(window.epochEnglish?'No dash means a stop':'Без рывка будет остановка'),quick?'gas':rushReady(c)?'boost':'brake')
  }
-}
-function drawPursuitTunnel(a,ticks){
- const lit=a.tunnel,edge=lit?'#50ffcd':'#60caff'
- ctx.save()
- ctx.scale(.025,.025)
- function shell(w,h,r,color){
-  ctx.beginPath();ctx.moveTo(-w,0);ctx.lineTo(-w,-h+r)
-  ctx.quadraticCurveTo(-w,-h,-w+r,-h);ctx.lineTo(w-r,-h)
-  ctx.quadraticCurveTo(w,-h,w,-h+r);ctx.lineTo(w,0)
-  ctx.closePath();fill(color)
- }
- shell(141,142,64,'#090e26')
- shell(136,138,62,'#7795b9')
- shell(134,133,60,'#33436a')
- shell(125,125,58,'#161c3b')
- shell(114,116,53,edge)
- shell(109,111,51,'#080f24')
- for(let j=0;j<4;j++){
-  const d=1-j*.18
-  ctx.save();ctx.scale(d,d)
-  shell(97,101,46,lit?'#154459':'#173158')
-  shell(91,96,44,'#070b20')
-  box(-15,-100,30,5,edge,2)
-  ctx.restore()
- }
- for(const side of [-1,1]){
-  ctx.save();ctx.scale(side,1)
-  poly('#324468',22,0,111,-20,111,0)
-  box(116,-79,15,79,'#101932',2)
-  for(let j=0;j<4;j++)poly('#fcb552',117,-4-j*17,130,-13-j*17,130,-22-j*17,117,-13-j*17)
-  for(let j=0;j<3;j++){
-   const y=-128+j*15
-   poly(lit||reduced.matches||Math.floor(ticks/15)%3===j?edge:'#36628a',62,y,77,y+8,92,y,92,y+7,77,y+15,62,y+7)
-  }
-  ctx.restore()
- }
- box(-69,-155,138,37,'#0b1733',6)
- box(-64,-152,128,3,edge)
- ctx.fillStyle=edge;ctx.font='900 22px system-ui';ctx.textAlign='center'
- ctx.fillText(lit?(window.epochEnglish?'GAS ▶':'ГАЗ ▶'):(window.epochEnglish?'BRAKE ↓':'ТОРМОЗ ↓'),0,-126,126)
- ctx.restore()
 }
 function pursuitAudio(c){
  if(!c.jet||c.status!=='running')return
@@ -2969,13 +2980,15 @@ function drawPoliceDrone(ticks,g,a){
  const eye=a.ok||a.tunnel?'#54ffd5':'#ff3927'
  const alt=5.55+.16*Math.sin(t*4)
  ctx.save()
- const depart=a.done?Math.min(1,(ticks-a.at)/66):0
+ const evaded=a.evadedAt!=null
+ const depart=evaded?Math.min(1,(ticks-a.evadedAt)/66):a.done?Math.min(1,(ticks-a.at)/66):0
+ if(depart>=1){ctx.restore();return}
  const intercept=Math.min(g,6+Math.max(0,g-12)*.19)
- const dx=a.done?(a.ok?g-6*depart:g*.33):intercept
- const up=alt+(reduced.matches?0:Math.max(0,g-32)*.04+(a.ok?4*depart*depart:0))
+ const dx=evaded?intercept-6*depart:a.done?(a.ok?g-6*depart:g*.33):intercept
+ const up=alt+(reduced.matches?0:Math.max(0,g-32)*.04+(a.ok||evaded?4*depart*depart:0))
  ctx.translate(dx-g,-up)
- if(a.done)ctx.globalAlpha*=1-depart
- if(!reduced.matches&&a.ok)ctx.rotate(-.4*depart)
+ if(a.done||evaded)ctx.globalAlpha*=1-depart
+ if(!reduced.matches&&(a.ok||evaded))ctx.rotate(-.4*depart)
  if(locked){
   const beam=ctx.createLinearGradient(0,.42,0,alt)
   beam.addColorStop(0,'rgba(238,254,255,.81)')
@@ -2995,7 +3008,7 @@ function drawPoliceDrone(ticks,g,a){
  function lamp(x,y,r,c,k){
   const m=ctx.createRadialGradient(x,y,0,x,y,r*3.3)
   m.addColorStop(0,c);m.addColorStop(1,c+'00')
-  ctx.save();ctx.globalAlpha=k;dot(x,y,r*3.3,m);ctx.restore()
+  ctx.save();ctx.globalAlpha*=k;dot(x,y,r*3.3,m);ctx.restore()
   dot(x,y,r,c);dot(x,y,r*.54,'#fffafa')
  }
  const casing=metal(-31,17,['#7593b5','#293756','#111930','#384f70','#0b1427'])
@@ -3065,7 +3078,6 @@ function drawRisk(cx,s,ground,project){
   }else if(c.jet){
    if(g<68){
     ctx.translate(x,ground(x));ctx.scale(s,s)
-    drawPursuitTunnel(a,c.ticks)
     drawPoliceDrone(c.ticks,g,a)
    }
   }else{
@@ -3455,7 +3467,7 @@ function route(c,random=Math.random){
  const tier=Math.min(4,Math.max(0,c.cycle-1))
  const coins=[],zones=[],pairs=[]
  const fork=tier===4&&!c.jet&&!c.ufo?{start:475,crate:489,end:503,chosen:false,upper:false}:null
- const drop=(x,z=0)=>c.cycle>=2&&coins.push({x,z})
+ const drop=(x,z=0,pack)=>c.cycle>=2&&coins.push({x,z,pack})
  if(c.jet){
   if(tier<2){
    const x=pick(72,119)
@@ -3480,7 +3492,9 @@ function route(c,random=Math.random){
   }
   for(const x of gates){
    const peak=(10.84+.72*c.parts.nozzle)**2/16
-   for(const off of [-10,-2.5,2.5,10])drop(x+off,peak+(Math.abs(off)>5?-4:1))
+   // Keep training, relay and replay layouts intact.
+   const pack=c.cycle>=3&&!outing&&!training?{count:0}:null
+   for(const off of [-10,-2.5,2.5,10])drop(x+off,peak+(Math.abs(off)>5?-4:1),pack)
   }
  }else if(c.ufo){
   const n=15+Math.floor(tier/2)
@@ -3710,31 +3724,15 @@ if(fpsBadge){
  fpsBadge.style.cssText='position:fixed;pointer-events:none;z-index:100;bottom:max(3px,env(safe-area-inset-bottom));left:6px;background:#060b1be6;color:#81ffe2;padding:2px 5px;font:600 12px monospace;border-radius:4px'
  document.body.append(fpsBadge)
 }
-// World and input use CSS pixels. Only distant scenery follows the FPS budget.
-const scenery=ctx,detail=document.createElement('canvas')
-detail.style.pointerEvents='none'
-detail.setAttribute('aria-hidden','true')
-canvas.after(detail)
-const sharp=detail.getContext('2d')
-let flightBudget=false
-function resizeDetail(flight=false){
- flightBudget=flight
- // Keep at least one pixel per CSS pixel during large-screen UFO flights.
- const budget=flight?1600000:6000000
- const ratio=Math.min(devicePixelRatio||1,2,Math.max(1,Math.sqrt(budget/(w*h))))
- const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio))
- if(detail.width!==width)detail.width=width
- if(detail.height!==height)detail.height=height
- sharp.setTransform(width/w,0,0,height/h,0,0)
-}
-function beginScenery(flight=false){
- if(flight!==flightBudget)resizeDetail(flight)
+// One opaque full-density surface. The adaptive budget only affects particle count.
+const scenery=ctx,sharp=ctx,detail=canvas
+function beginScenery(){
  ctx=scenery
- sharp.clearRect(0,0,w+1,h+1)
 }
 function sceneResolution(){
- const base=Math.min(devicePixelRatio||1,2,Math.sqrt(1440000/(w*h)))
- const ratio=base*[1,.82,.67][quality]
+ const density=devicePixelRatio||1
+ // Bound allocation on giant/zoomed displays. Never use a low FPS reading to resize.
+ const ratio=Math.min(density,Math.sqrt(9437184/(w*h)),8192/Math.max(w,h))
  const width=Math.max(1,Math.round(w*ratio)),height=Math.max(1,Math.round(h*ratio))
  if(canvas.width!==width)canvas.width=width
  if(canvas.height!==height)canvas.height=height
@@ -3753,13 +3751,13 @@ function sampleFrames(now){
  const ms=elapsedMs/elapsedFrames
  const uneven=slowFrames>=5&&slowFrames*10>=elapsedFrames
  slowFrames=elapsedMs=elapsedFrames=0
- if(fpsBadge)fpsBadge.textContent=Math.round(1000/ms)+' FPS · '+detail.width+'×'+detail.height+' / '+canvas.width+'×'+canvas.height
+ if(fpsBadge)fpsBadge.textContent=Math.round(1000/ms)+' FPS · '+detail.width+'×'+detail.height
  if((ms>23||uneven) && quality<2){
-  quality++;smoothWindows=0;sceneResolution()
+  quality++;smoothWindows=0
  }else if(!uneven&&ms<17.6&&quality>qualityFloor){
   // Try each higher setting once per viewport, avoiding resolution oscillation.
   if(++smoothWindows>=7){
-   qualityFloor=quality;quality--;smoothWindows=0;sceneResolution()
+   qualityFloor=quality;quality--;smoothWindows=0
   }
  }else smoothWindows=0
 }
@@ -3767,7 +3765,6 @@ window.onresize=()=>{
  w=Math.max(1,innerWidth);h=Math.max(1,innerHeight)
  slowFrames=quality=qualityFloor=previousFrame=elapsedFrames=elapsedMs=smoothWindows=0
  sceneResolution()
- resizeDetail()
  m=Math.min(h/20,w/16)
 }
 window.onresize()
@@ -3849,25 +3846,47 @@ function stormTextures(){
   for(let j=0;j<m;j++) for(let i=0;i<n;i++)paint(pixels.data,4*(j*n+i),i/n,j/m)
   g.putImageData(pixels,0,0);return a
  }
- const bank=tile(512,144,(d,k,x,y)=>{
+ const paintBank=(d,k,x,y)=>{
   const f=cloud(x*16,y*4),r=y+.29*f+.055*Math.sin(x*41)
   const l=Math.max(0,14+41*y+40*f+22*Math.sin(x*23)-22*Math.cos(r*10))
   d[k]=9+l*.56;d[k+1]=14+l*.74;d[k+2]=37+l*.86
   d[k+3]=255*Math.min(1,Math.max(0,(.73-r)*9))
- })
- const puff=tile(144,144,(d,k,x,y)=>{
+ }
+ const bank=tile(640,180,paintBank)
+ const puff=tile(192,192,(d,k,x,y)=>{
   const f=cloud(4*x,4*y),r=Math.hypot(x-.5,y-.5)*2+.24*f
   const l=Math.max(0,44*(1-x)+43*f+45*Math.max(0,.44-y)+15*Math.cos(r*9))
   d[k]=12+l*.72;d[k+1]=17+l*.85;d[k+2]=36+l
   d[k+3]=255*Math.min(1,Math.max(0,(.92-r)*4))
  })
- return {bank,puff}
+ // Build the larger texture in short slices, swapping only once all rows are ready.
+ const art={bank,puff}
+ const full=document.createElement('canvas')
+ full.width=1536;full.height=432
+ const g=full.getContext('2d'),strip=g.createImageData(full.width,4)
+ let row=0
+ function refine(){
+  const until=performance.now()+2
+  do{
+   for(let j=0;j<4;j++)for(let i=0;i<full.width;i++)
+    paintBank(strip.data,4*(j*full.width+i),i/full.width,(row+j)/full.height)
+   g.putImageData(strip,0,row);row+=4
+  }while(row<full.height&&performance.now()<until)
+  if(row<full.height)schedule()
+  else art.bank=full
+ }
+ function schedule(){
+  if(window.requestIdleCallback)window.requestIdleCallback(refine,{timeout:120})
+  else setTimeout(refine,24)
+ }
+ schedule()
+ return art
 }
-if(window.requestIdleCallback)window.requestIdleCallback(()=>{stormArt??=stormTextures()})
 function thunderBank(t){
  const {bank}=stormArt??=stormTextures()
  const offset=.10+.075*Math.sin(t*.00021)
- ctx.drawImage(bank,-w*offset,0,w*1.2,h*.36)
+ const width=Math.max(w*1.2,h*1.28)
+ ctx.drawImage(bank,(w-width)*.5-w*(offset-.10),0,width,h*.36)
 }
 function stormHalo(x,y,r,color){
  const g=ctx.createRadialGradient(x,y,0,x,y,r)
@@ -4008,15 +4027,18 @@ function surface(k,t,anchor,road){
  if(k===0||k===2)return
  ctx.save()
  ctx.beginPath()
- for(let x=0;x<w+5;x+=4)ctx.lineTo(x,road(x)+1)
+ if(car.jet){ctx.moveTo(0,road(0)+1);ctx.lineTo(w,road(w)+1)}
+ else for(let x=0;x<w+5;x+=4)ctx.lineTo(x,road(x)+1)
  ctx.lineWidth=k===3?Math.max(5,m*.3):3
  ctx.strokeStyle=k===3?'#f1fbff':'#adeeff'
  ctx.stroke()
  if(k===3){
+  ctx.beginPath()
   for(let i=0;i<65;i++){
-   const x=((i*73-car.x*m)%w+w)%w
-   dot(x,road(x)+3,2+i%4,'#ecfcff')
+   const x=((i*73-car.x*m)%w+w)%w,y=road(x)+3,r=2+i%4
+   ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI)
   }
+  fill('#ecfcff')
  }else{
   for(let i=Math.floor(car.x/3)-6;i<car.x/3+w/m;i++){
    const x=anchor+(3*i-car.x)*m
@@ -4052,7 +4074,8 @@ function headlights(k,anchor,y,road){
  if(car.jet&&k!==2&&k!==4)return
  ctx.save()
  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,road(0))
- for(let x=4;x<=w+4;x+=4)ctx.lineTo(x,road(x)+2)
+ if(car.jet)ctx.lineTo(w,road(w)+2)
+ else for(let x=4;x<=w+4;x+=4)ctx.lineTo(x,road(x)+2)
  ctx.lineTo(w,0);ctx.closePath();ctx.clip()
  ctx.translate(anchor,car.jet?y-car.z*m:y);ctx.rotate(car.jet?-car.vz*.019:-angle(car.x,car.fork))
  const unit=m*(car.jet?gtScale:1/20);ctx.scale(unit,unit);beam(k,car.jet);ctx.restore()
@@ -4906,13 +4929,13 @@ lessons.push([
 ])
 lessons.push([
  [(window.epochEnglish?'Drawbridges':'Подъёмные мосты'),(window.epochEnglish?'Brake to 28 km/h at the detonator. Then hold GAS and DASH. Otherwise wait for the bridge.':'Тормози у детонатора до 28 км/ч. После него держи ГАЗ и РЫВОК. Без рывка дождись моста.')],
- [(window.epochEnglish?'Chase':'Погоня'),(window.epochEnglish?'Escape the drone on the track. Tap BOOST and hold GAS to reach 3 m, or tap BRAKE on the road for the tunnel.':'Уйди от дрона на трассе. По сигналу нажми BOOST и держи ГАЗ до высоты 3 м или коротко нажми ТОРМОЗ на дороге для входа в тоннель.')],
+ [(window.epochEnglish?'Chase':'Погоня'),(window.epochEnglish?'Escape the drone on the track. Tap BOOST and hold GAS to reach 3 m, or tap BRAKE on the road to break lock.':'Уйди от дрона на трассе. По сигналу нажми BOOST и держи ГАЗ до высоты 3 м или коротко нажми ТОРМОЗ на дороге, чтобы сбить прицел.')],
  [(window.epochEnglish?'Meteors':'Метеориты'),(window.epochEnglish?'Wait for the arrow, then dodge. Or hold BEAM for 0.3 s and release.':'Дождись стрелки и смени высоту. Или держи ЛУЧ 0,3 с и отпусти.')]
 ])
 const goals=[(window.epochEnglish?'3 safe detonators':'3 безопасных детонатора'),(window.epochEnglish?'3 radars at 50 km/h or less':'3 радара до 50 км/ч'),(window.epochEnglish?'5 gates in a row':'5 ворот подряд'),(window.epochEnglish?'3 coal hits with steam':'3 куска угля паром'),(window.epochEnglish?'2 distant tanks with magnet':'2 дальних баллона магнитом'),(window.epochEnglish?'2 cows without overheating':'2 коровы без перегрева'),(window.epochEnglish?'Dash for silver or gold':'Серебро или золото рывком'),(window.epochEnglish?'Capsule and magnet in one jump':'Капсула и магнит за прыжок'),(window.epochEnglish?'1 drawing':'1 рисунок'),(window.epochEnglish?'2 timely whistles':'2 гудка вовремя'),(window.epochEnglish?'2 rings and a precise landing':'2 кольца и точная посадка'),(window.epochEnglish?'1 tourist rescued':'1 спасённый турист'),(window.epochEnglish?'Upper track cargo':'Груз с верхней ветки'),(window.epochEnglish?'2 charges':'2 подзарядки'),(window.epochEnglish?'2 portal entries':'2 входа в порталы'),(window.epochEnglish?'Wagon with no emergency stops':'Вагон без автостопа'),(window.epochEnglish?'Beat the ghost':'Обгони тень'),(window.epochEnglish?'2 stealth passes':'2 скрытых прохода'),(window.epochEnglish?'2 bridge dashes':'2 моста рывком'),(window.epochEnglish?'Lose drone':'Уйди от дрона'),(window.epochEnglish?'3 waves without a hit':'3 волны без касания')]
 lessons.push([
  [(window.epochEnglish?'Raid':'Налёт'),(window.epochEnglish?'Plane diving! Tap STEAM on cue. A miss costs 3 coal.':'Самолёт пикирует. Нажми ПАР по сигналу. Промах стоит 3 угля.')],
- [(window.epochEnglish?'Patrol':'Патруль'),(window.epochEnglish?'Before the patrol press BOOST or brake on the ground for 0.2 s to enter a tunnel.':'Перед патрулём жми BOOST или тормози 0,2 с на земле для тоннеля.')],
+ [(window.epochEnglish?'Patrol':'Патруль'),(window.epochEnglish?'Before the patrol press BOOST or brake on the ground for 0.2 s to break lock.':'Перед патрулём жми BOOST или тормози 0,2 с на дороге, чтобы сбить прицел.')],
  [(window.epochEnglish?'Intercepted':'Перехват'),(window.epochEnglish?'Once detected, hold BEAM for 0.35 s or dodge after lock-on. Stealth counts too.':'После обнаружения держи ЛУЧ 0,35 с или смени высоту после захвата. Скрытный проход тоже засчитывается.')]
 ],[
  [(window.epochEnglish?'Secret cargo':'Секретный груз'),(window.epochEnglish?'Hold gas to attach the wagon. Tap STEAM at the amber crate to unload at the depot.':'Прицепи вагон на газу. У янтарного знака с ящиком нажми ПАР для выгрузки в депо.')],
@@ -4920,13 +4943,13 @@ lessons.push([
  [(window.epochEnglish?'Farm signals':'Сигналы фермы'),(window.epochEnglish?'Hold BEAM for 0.3 s over the farm to read a signal. Watch the heat.':'Над фермой удерживай ЛУЧ 0,3 с, чтобы считать сигнал. Следи за перегревом.')]
 ],[
  [(window.epochEnglish?'Rail Baron':'Барон путей'),(window.epochEnglish?'Repel two of three airship attacks. Press STEAM on cue. Tap twice on the second attack.':'Дирижабль атакует трижды. Отбей две атаки. Нажимай ПАР по сигналу — во второй атаке дважды.')],
- [(window.epochEnglish?'Black Patrol':'Чёрный патруль'),(window.epochEnglish?'First attack — tunnel, second — BOOST, third — your choice. Escape twice.':'Первая атака — тоннель, вторая — BOOST, третья на выбор. Уйди дважды.')],
+ [(window.epochEnglish?'Black Patrol':'Чёрный патруль'),(window.epochEnglish?'First attack — BRAKE, second — BOOST, third — your choice. Escape twice.':'Первая атака — ТОРМОЗ, вторая — BOOST, третья на выбор. Уйди дважды.')],
  [(window.epochEnglish?'Guardian 51':'Страж 51'),(window.epochEnglish?'Defend twice. Hold BEAM for 0.35 s. Dodge the second orb or shoot it. Cloak before the third.':'Отбей две атаки. Держи ЛУЧ 0,35 с. От второго шара можно уклониться. Перед третьим доступна маскировка.')]
 ])
 goals.push((window.epochEnglish?'Repel 2 raids':'Отбей 2 налёта'),(window.epochEnglish?'Escape twice':'Оторвись дважды'),(window.epochEnglish?'2 defenses UFO':'2 защиты UFO'),(window.epochEnglish?'2 deliveries':'2 доставки'),(window.epochEnglish?'2 silent passes':'2 тихих проезда'),(window.epochEnglish?'2 signals':'2 сигнала'),(window.epochEnglish?'Beat the Baron':'Победи Барона'),(window.epochEnglish?'Beat the patrol':'Обыграй патруль'),(window.epochEnglish?'Beat the Guardian':'Одолей Стража'))
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'61 / FLIGHT · 10 LAPS   ·   LAP ':'61 / FLIGHT · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'62 / DRIVE · 10 LAPS   ·   LAP ':'62 / DRIVE · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -5165,7 +5188,7 @@ function immersion(c,active,throttle){
  if(!live)return
  const s=Math.max(0,c.v)
  const hiss=(a,b,d,v,lag=0)=>burst(a,b,d,v,lag,false,worldBus)
- const air=c.jet?0:c.ufo?(c.activeBeam?.12:.01):.01+.115*(c.pressureBar||0)+(c.surge?.14:0)
+ const air=c.ufo?(c.activeBeam?.12:.01):0
  jetAir.gain.setTargetAtTime(air,now,.07)
  airFilter.frequency.setTargetAtTime(c.jet?710+s*42:c.ufo?925+80*Math.sin(now*6):2600,now,.075)
  if(c.jet)return
@@ -5186,13 +5209,12 @@ function immersion(c,active,throttle){
   return
  }
  if(s>.55&&now>=nextSteam){
-  hiss(1370,320,.21,.16);burst(170,52,.13,.09,0,true,worldBus)
+  burst(170,52,.13,.09,0,true,worldBus)
   nextSteam=now+2.35/Math.max(2,s)
  }
  if(s>.55&&now>=nextAxle){
   const gap=Math.min(.19,1.22/s)
   for(const delay of [0,gap]){
-   hiss(1680,380,.085,.19,delay)
    burst(122,68,.125,.13,delay,true,worldBus)
    burst(930,868,.095,.024,delay,true,worldBus)
   }
@@ -5205,7 +5227,6 @@ function immersion(c,active,throttle){
  }
  if(now>=nextFactory){
   for(const pitch of [146,219,294])worldNote(pitch,pitch*.985,1.65,.015,0,.33)
-  hiss(670,246,1.4,.08,.12)
   nextFactory=now+11.4
  }
 }
@@ -5329,7 +5350,7 @@ function fx(event,strength=1){
  if(event==='crash'){
   const a=Math.round(2+6*strength)
   pulse(strength>.7?[68,48,92]:[Math.round(28+strength*45)])
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)for(const layer of [canvas,detail])layer.animate?.([{transform:'translateX('+(-a)+'px)'},{transform:'translateX('+(a)+'px)'},{transform:'translateX('+(-a/2)+'px)'},{transform:'none'}],165)
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)canvas.animate?.([{transform:'translateX('+(-a)+'px)'},{transform:'translateX('+(a)+'px)'},{transform:'translateX('+(-a/2)+'px)'},{transform:'none'}],165)
  }
  if(event==='overheat')pulse([34,40,34])
  if(event==='cannon')pulse(30)
@@ -5401,7 +5422,7 @@ function motor(running){
  const set=(param,value)=>param.setTargetAtTime(value,now,.045)
  if(!ambienceOn)return
  set(engineVol.gain,ship?.057:throttle?.076:.036)
- set(windVol.gain,jet?.012*Math.min(1,speed/20):.012+.142*Math.min(1,speed/28))
+ set(windVol.gain,jet?.012*Math.min(1,speed/20):ship?.012+.142*Math.min(1,speed/28):0)
  set(turbineVol.gain,jet?(throttle?.041:.021):ship?.036+.009*Math.sin(now*5):.016)
  set(turbine.frequency,jet?128+speed*14+(throttle?44:0):ship?154+car.z*8+4*Math.sin(now*4)+(car.activeBeam?76:0):68+speed*6)
  set(engine.frequency,ship?76+car.z*4:jet?48+speed*5:37+speed*3)
@@ -5614,6 +5635,7 @@ const names60={
  quickMem:tr60('Заезды на память','Memories'),artOpen:tr60('Рисунки','Artwork'),recordOpen:tr60('Рекорды','Records'),awards:tr60('Достижения','Achievements'),release:tr60('Навыки и школа','Skills & training'),chapter:tr60('Обзор погоды','Weather preview')
 }
 const tools60=el('tools60')
+tools60.prepend(el('park'))
 for(const id of ['tandem','shop','shareNow','muteAll','settings','more']){
  const b=el(id)
  if(!['tandem','shop'].includes(id))tools60.append(b)
@@ -5915,6 +5937,32 @@ function landingCue(){
 function nitroAvailable(c){
  return c.jet && c.cycle>=3 && !training && !outing?.duel && !c.job?.lock
 }
+function nitroTrail(anchor,y){
+ const k=(car.ticks+144-car.nitroUntil)/144
+ if(!(k>=0&&k<1)||reduced.matches||car.z)return
+ const power=Math.min(1,k*12,(1-k)*5)
+ ctx.save()
+ ctx.globalAlpha=.66*power
+ const tail=anchor-4*m
+ if(tail>0){
+  const g=ctx.createLinearGradient(0,0,tail,0)
+  g.addColorStop(0,'#207dff00');g.addColorStop(.74,'#219dff99');g.addColorStop(1,'#bbffff')
+  for(const a of [1,1.35])box(0,y-a*m,tail,.13*m,g)
+ }
+ ctx.strokeStyle='#92ebff';ctx.lineWidth=1.4;ctx.beginPath()
+ for(let i=0;i<12;i++){
+  const x=w*(1-((k*(2+i%3)+i*.618)%1)),v=y+m*(i%2?1.2+i*.29:-3.7-i*.5)
+  ctx.moveTo(x,v);ctx.lineTo(x+w*(.025+.013*(i%4)),v)
+ }
+ ctx.stroke();ctx.restore()
+}
+function updatePedal(){
+ const b=el('gas')
+ const next=car.jet&&car.nitroUntil>car.ticks?'fire':
+  nitroAvailable(car)&&car.status==='running'&&!car.z&&!car.vz&&car.fuel>3&&car.ticks>=car.nitroReady&&!inputs.brake.size?'ready':''
+ if((b.dataset.jetstate||'')!==next)b.dataset.jetstate=next
+}
+
 function gasTap(c){
  if(!nitroAvailable(c)||inputs.gas.size||inputs.brake.size||c.z||c.vz||!['ready','running'].includes(c.status))return
  const double=c.ticks-c.tapAt<=40
@@ -5948,7 +5996,7 @@ function exhaust(c,t){
 function jetHud(){
  const b=el('boost'),msg=el('signal')
  b.disabled=false
- b.textContent=keyboardHints?(window.epochEnglish?'BOOST · Space':'BOOST · пробел'):'BOOST'
+ hudText(b,keyboardHints?(window.epochEnglish?'BOOST · Space':'BOOST · пробел'):'BOOST')
  let state='',note='',key=''
  const {gap,start,end,ideal}=windowGT(car)
  const meters=Math.ceil(gap)+(window.epochEnglish?' m':' м')
@@ -6007,9 +6055,9 @@ function jetHud(){
    else if(car.nitroReady>car.ticks)note='↻ '+((car.nitroReady-car.ticks)/120).toFixed(1)+(en?' s · NITRO':' с · НИТРО')
    else if(car.fuel>3)note=en?'Double tap GAS · −3 nitro':'ГАЗ дважды · −3 нитро'
  }
- msg.dataset.phase=state
- b.dataset.phase=state
- msg.textContent=note
+ if(msg.dataset.phase!==state)msg.dataset.phase=state
+ if(b.dataset.phase!==state)b.dataset.phase=state
+ hudText(msg,note)
  return key
 }
 function flux(t,anchor,y){
@@ -6403,6 +6451,7 @@ function indicators(){
   hudText(el('gold'),(car.ticks/120).toFixed(1).replace('.',window.epochEnglish?'.':',')+(window.epochEnglish?' s':' с'))
   document.body.classList.toggle('jet',car.jet || car.ufo)
   document.body.classList.toggle('ship',car.ufo)
+  updatePedal()
   hudText(el('gas'),car.ufo?(window.epochEnglish?'UP ▲':'ВВЕРХ ▲'):(window.epochEnglish?'GAS  ▶':'ГАЗ  ▶'))
   hudText(el('brake'),car.ufo?(window.epochEnglish?'▼ DOWN':'▼ ВНИЗ'):car.jet&&car.cycle>=4&&car.z>0?(window.epochEnglish?'▼ DIVE':'▼ СНИЖЕНИЕ'):(window.epochEnglish?'◀  BRAKE':'◀  ТОРМОЗ'))
   hudText(document.querySelector('header small'),(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+(window.epochEnglish?' · LAP ':' · КРУГ ')+player.cycle+' · '+worldName(car))
@@ -6416,11 +6465,13 @@ function indicators(){
   }
   hudText(el('fuel'),(car.jet?(window.epochEnglish?'NITRO  ':'НИТРО  '):car.ufo?(window.epochEnglish?'PLASMA  ':'ПЛАЗМА  '):(window.epochEnglish?'COAL  ':'УГОЛЬ  '))+Math.ceil(car.fuel)+' / '+car.capacity)
   el('panel').classList.toggle('low',car.fuel<20)
-  el('coal').style.width=100*car.fuel/car.capacity+'%'
-  el('coal').style.background=car.fuel<20?'#ff6941':car.jet?'#56ffff':brass
+  const bar=el('coal'),width=(100*car.fuel/car.capacity).toFixed(1)+'%'
+  if(bar.dataset.fill!==width){bar.dataset.fill=width;bar.style.width=width}
+  const color=car.fuel<20?'#ff6941':car.jet?'#56ffff':car.ufo?'#77ffe0':brass
+  if(bar.dataset.tint!==color){bar.dataset.tint=color;bar.style.background=color}
   const gap=hazards[car.next]-car.x
   const ended=['empty','won','crash'].includes(car.status)
-  if(!car.ufo)el('signal').textContent=ended?'':car.timer>0?car.notice:
+  if(!car.jet&&!car.ufo)el('signal').textContent=ended?'':car.timer>0?car.notice:
     routeLength(car)-car.x<25?(window.epochEnglish?'Finish in ':'Финиш через ')+Math.ceil(routeLength(car)-car.x)+(window.epochEnglish?' m':' м'):''
   const jetKey=car.jet?jetHud():''
   if(!car.jet&&el('signal').dataset.phase!=='')el('signal').dataset.phase=''
@@ -6436,7 +6487,7 @@ function indicators(){
     const gate=rings[car.next]
     hudText(el('signal'),ended?'':car.status==='ready'?(rings[0].z>4?(window.epochEnglish?'▲ Up to gate':'▲ Вверх к воротам'):(window.epochEnglish?'▼ Down to gate':'▼ Вниз к воротам')):!gate?(window.epochEnglish?'Rift · ':'Разлом · ')+Math.ceil(routeLength(car)-car.x)+(window.epochEnglish?' m':' м'):
       (Math.abs(car.z-gate.z)<=Math.max(1,tolerance(car)-.5)?(window.epochEnglish?'✓ Hold altitude':'✓ Держи высоту'):gate.z>car.z?(window.epochEnglish?'▲ Up':'▲ Вверх'):(window.epochEnglish?'▼ Down':'▼ Вниз'))+' · '+Math.max(0,Math.ceil(gate.x-car.x))+(window.epochEnglish?' m':' м'))
-    el('coal').style.background=car.fuel<20?'#ff6941':'#77ffe0'
+
   }
   coachOnce.hidden=!offerCoach()
   el('garage').hidden=!!outing||car.status!=='ready'||(!player.lap.attempts&&!player.unlocked&&!player.coins&&car.cycle===1)
@@ -6676,6 +6727,9 @@ function drawCoins(t,anchor,scale,project){
    if(!training&&!coin.lesson){coin.lesson=true;player.aimLessons++;save()}
    drawSight(r)
   }
+  if(coin.pack?.count===3){
+   ctx.strokeStyle='#ffdf66';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(0,0,r*1.74,0,Math.PI*2);ctx.stroke()
+  }
   drawResource(r*1.18,phase)
   ctx.restore()
  }
@@ -6683,7 +6737,7 @@ function drawCoins(t,anchor,scale,project){
  if(f>=0&&f<1){
   const y=project(anchor,car.jet||car.ufo?car.z:5.9)-r*2.6-(reduced.matches?0:f*24)
   ctx.globalAlpha=1-f*f;ctx.font='900 17px system-ui';ctx.textAlign='center'
-  const gain=refillText(car.lastFuel)
+  const gain=(car.jet&&car.fullPackTick===car.lastPickup?'4/4  ·  ':'')+refillText(car.lastFuel)
   ctx.strokeStyle='#542909';ctx.lineWidth=3;ctx.strokeText(gain,anchor,y);ctx.fillStyle='#ffe986';ctx.fillText(gain,anchor,y)
  }
  ctx.restore()
@@ -7226,14 +7280,14 @@ function stripCue(c){
   return roadPrompt('jump',en?'HOLD GAS':'ДЕРЖИ ГАЗ',en?'Stay airborne':'Лети над полосой','gas',true)
  }
  if(patrol?q.tunnel&&!(c.job?.id===1&&!z.used&&c.v>4):z.used)
-  return roadPrompt('done',en?'GAS':'ЖМИ ГАЗ',z.used?(en?'Nitro restored':'Нитро восстановлено'):(en?'Tunnel open':'Тоннель открыт'),'gas',true)
+  return roadPrompt('done',en?'GAS':'ЖМИ ГАЗ',z.used?(en?'Nitro restored':'Нитро восстановлено'):(en?'Lock broken':'Прицел сбит'),'gas',true)
  if(!patrol&&c.v<7&&!c.regenerating)return roadPrompt('brake',en?'GAS':'ЖМИ ГАЗ',en?'Speed up to charge':'Разгонись для заряда','gas')
  if(gap>18)return roadPrompt('brake',en?'BRAKE ON BLUE':'НА СИНЕЙ',en?'Get ready':'Готовься тормозить')
  return roadPrompt('brake',en?'HOLD BRAKE':'ДЕРЖИ ТОРМОЗ',en?'Until the check mark':'До галочки','brake',true)
 }
 function roadBand(x,width,y,kind,progress){
  if(x>=w||x+width<=0)return
- const color={brake:'#54dcff',jump:'#ffbf47',land:'#50ffbe',done:'#62ffbc'}[kind]
+ const color={brake:'#ff896d',jump:'#ffbf47',land:'#50ffbe',done:'#62ffbc'}[kind]
  const size=Math.min(58,Math.max(23,h*.079)),top=y+Math.max(3,m*.18)
  ctx.save()
  box(x,top,width,size,'#070e28',5)
@@ -7249,7 +7303,7 @@ function roadBand(x,width,y,kind,progress){
  for(let i=0;i<n;i++){
   const u=i*step/size
   if(kind==='brake'){
-   for(const d of [-.21,0,.21]){ctx.moveTo(u+d+.075,-.26);ctx.lineTo(u+d-.075,.26)}
+   for(const d of [-.13,.16]){ctx.moveTo(u+d+.12,-.25);ctx.lineTo(u+d-.12,0);ctx.lineTo(u+d+.12,.25)}
   }else if(kind==='done'){
    ctx.moveTo(u-.32,0);ctx.lineTo(u-.09,.23);ctx.lineTo(u+.32,-.23)
   }else{
@@ -7278,7 +7332,7 @@ function drawChoice(anchor,road,y){
  ctx.restore()
 }
 function draw(t){
-  beginScenery(!!car.ufo)
+  beginScenery()
   const k=climateIndex()
   document.body.classList.add('weatherDark')
   if(car.ufo){
@@ -7315,11 +7369,9 @@ function draw(t){
   }
   }
   if(car.jet){
-  for(let i=0;i<17;i++){
-    const a=i/16
-    poly('#363174',w*a,h*.67,w*a+1,h*.67,w*(a*3-1)+3,h,w*(a*3-1),h)
-  }
-  for(let i=1;i<9;i++)box(0,h*(.67+.006*i*i),w,1,'#353675')
+    ctx.fillStyle='#363174';ctx.fill(cityShapes().grid)
+    ctx.fillStyle='#353675'
+    for(let i=1;i<8;i++)ctx.fillRect(0,h*(.67+.006*i*i),w,1)
   }else for(let i=Math.floor(car.x-anchor/m);i<car.x+w/m;i++){
     const x=anchor+(i-car.x)*m
     box(x,road(x)+m*(1.2+.45*Math.sin(i*41)),m*.35,m*.095,'#713570',2)
@@ -7331,9 +7383,12 @@ function draw(t){
       ctx.fillText(i+(window.epochEnglish?' m':' м'),x,road(x)-2*m+fs*.33)
     }
   }
-  ctx.save();ctx.translate(0,1)
-  ctx.strokeStyle=car.jet?'#8dffff':'#ffe895';ctx.shadowColor=car.jet?'#00edff':'#ff4681'
-  ctx.shadowBlur=10;ctx.lineWidth=2;ctx.stroke(track);ctx.restore()
+  if(car.jet)cityGlow(y)
+  else{
+    ctx.save();ctx.translate(0,1)
+    ctx.strokeStyle='#ffe895';ctx.shadowColor='#ff4681'
+    ctx.shadowBlur=10;ctx.lineWidth=2;ctx.stroke(track);ctx.restore()
+  }
   surface(k,t,anchor,road)
   headlights(k,anchor,y,road)
   if(car.job?.id===4&&k!==4)lightning(t)
@@ -7384,6 +7439,7 @@ function draw(t){
     else drawArmor(anchor,road,y)
   }
   if(car.jet){
+    nitroTrail(anchor,y)
     flux(t,anchor,y)
     const distance=gates[car.next]-car.x
     if(distance<=80&&anchor+distance*m>w){
@@ -7833,13 +7889,14 @@ function frame(t){
 requestAnimationFrame(frame)
 
 // Repeating scenery built once. The road, hints and vehicles use the live canvas.
-function districtTiles(){
+function districtTiles(density){
  const W=2048,H=640
  let seed=91
  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
  return [0,1,2].map(layer=>{
-  const tile=document.createElement('canvas');tile.width=W;tile.height=H
+  const tile=document.createElement('canvas');tile.width=Math.ceil(W*density);tile.height=Math.ceil(H*density)
   const g=tile.getContext('2d')
+  g.scale(tile.width/W,tile.height/H)
   const rect=(x,y,a,b,c)=>{g.fillStyle=c;g.fillRect(x,y,a,b)}
   const grad=(y,h,...cs)=>{
    const f=g.createLinearGradient(0,y,0,y+h)
@@ -7929,12 +7986,14 @@ function districtTiles(){
 }
 let districtCache
 function neonDistrict(t){
- const tiles=districtCache??=districtTiles()
  const s=h/950
+ const density=Math.max(1,Math.min(2.5,canvas.height/950))
+ if(districtCache?.density!==density)districtCache={density,tiles:districtTiles(density)}
+ const tiles=districtCache.tiles
  for(let i=0;i<3;i++){
-  const tile=tiles[i],width=tile.width*s
+  const tile=tiles[i],width=2048*s
   const offset=(car.x*[1.2,4.6,10][i]*s)%width
-  for(let x=-offset;x<w;x+=width)ctx.drawImage(tile,x,0,width+.6,Math.ceil(tile.height*s))
+  for(let x=-offset;x<w;x+=width)ctx.drawImage(tile,x,0,width+.6,Math.ceil(640*s))
   if(i===0){
    for(let j=0;j<4;j++){
     const x=((j*.31+(reduced.matches?0:t*.000023)*(j%2?-1:1))%1.2+1.2)%1.2*w-.1*w
@@ -7946,14 +8005,73 @@ function neonDistrict(t){
  }
 }
 
+// Vector geometry only. Each skyline moves at its own fractional offset.
+let cityGeometry
+function cityShapes(){
+ if(cityGeometry?.w===w&&cityGeometry.h===h)return cityGeometry
+ const stars=new Path2D(),grid=new Path2D()
+ for(let i=0;i<85;i++){
+  const x=(i*347)%w,y=(i*i*73)%(h*.46),r=i%3*.5
+  if(r){stars.moveTo(x+r,y);stars.arc(x,y,r,0,2*Math.PI)}
+ }
+ for(let i=0;i<17;i++){
+  const a=i/16
+  grid.moveTo(w*a,h*.67);grid.lineTo(w*a+1,h*.67)
+  grid.lineTo(w*(a*3-1)+3,h);grid.lineTo(w*(a*3-1),h);grid.closePath()
+ }
+ return cityGeometry={w,h,stars,grid,layers:[]}
+}
+function towers(layer,size,shift){
+ const layers=cityShapes().layers
+ const first=Math.floor(shift/size)
+ let group=layers[layer]
+ if(!group||first<group.start||first>=group.start+8){
+  const heights=Array.from({length:Math.ceil(w/size)+8},(_,j)=>h*(.42+layer*.07)+Math.min(w,h)*.11*Math.sin((j+first)*71+layer*37))
+  group=layers[layer]={start:first,heights}
+ }
+ const color=['#573d87','#302b66','#15193f'][layer]
+ const bottom=h*.67+1
+ for(let i=first;i*size-shift<w;i++){
+  const x=i*size-shift,y=group.heights[i-group.start]
+  ctx.fillStyle=color
+  if(y<bottom)ctx.fillRect(x,y,size*.94,bottom-y)
+  ctx.fillRect(x+size*.2,y-size*.2,size*.55,size)
+  if(i%4===0){
+   ctx.fillRect(x+size*.44,y-size*.9,2,size)
+   dot(x+size*.44,y-size*.9,2,'#ff82ae')
+  }
+  if(layer&&y<bottom){
+   ctx.fillStyle=i%3?'#60cfff':'#ff5aaf'
+   ctx.fillRect(x,y,2,size*.8)
+   ctx.fillStyle=i%3?'#60cfff77':'#ff5aaf77'
+   for(let n=0;n<7;n++)ctx.fillRect(x+size*.2,y+size*(n*.14+.1),size*.45,2)
+  }
+ }
+}
+// The horizontal track light never moves. Align the cached band to physical pixels.
+function cityGlow(y){
+ const scene=cityShapes(),density=detail.height/h
+ const top=Math.floor(y*density)-28
+ if(!scene.glow||scene.scale!==density||scene.glow.width!==detail.width){
+  const tile=document.createElement('canvas')
+  tile.width=detail.width;tile.height=58
+  const pen=tile.getContext('2d')
+  pen.setTransform(detail.width/w,0,0,density,0,-top)
+  pen.strokeStyle='#8dffff';pen.shadowColor='#00edff';pen.shadowBlur=10;pen.lineWidth=2
+  pen.beginPath();pen.moveTo(0,y+1);pen.lineTo(w+4,y+1);pen.stroke()
+  scene.glow=tile;scene.scale=density
+ }
+ ctx.save();ctx.resetTransform();ctx.drawImage(scene.glow,0,top);ctx.restore()
+}
+
 function city(t){
   if(car.cycle===9)return neonDistrict(t)
   const u=Math.min(w,h),g=ctx.createLinearGradient(0,0,0,h*.68)
   const k=climateIndex(),cl=climates[k]
   if(k){g.addColorStop(0,cl.sky[0]);g.addColorStop(.62,cl.sky[1]);g.addColorStop(1,cl.sky[2])}else{
   g.addColorStop(0,'#090f32');g.addColorStop(.55,'#633e99');g.addColorStop(1,'#ff7195')}
-  box(0,0,w,h,g)
-  for(let i=0;i<85;i++)dot((i*347)%w,(i*i*73)%(h*.46),i%3*.5,'#c4eaff')
+  ctx.fillStyle=g;ctx.fillRect(0,0,w,h)
+  ctx.fillStyle='#c4eaff';ctx.fill(cityShapes().stars)
   if(k){skyDetails(k,reduced.matches?0:t,true);if(k===4)lightning(t)}else{
   nebula(w*.72,h*.38,u*.49,'#ff269c61')
   const sun=w*.77,top=h*.34,r=u*.119
@@ -7966,21 +8084,7 @@ function city(t){
   for(let layer=0;layer<3;layer++){
     const size=u*(.048+.024*layer),shift=car.x*Math.min(h/24,w/38)*(.07+layer*.14)
     if(layer===2)skylineProps(true,t)
-    const color=['#573d87','#302b66','#15193f'][layer]
-    for(let i=Math.floor(shift/size);i*size-shift<w;i++){
-      const x=i*size-shift,y=h*(.42+layer*.07)+u*.11*Math.sin(i*71+layer*37)
-      box(x,y,size*.94,h,color)
-      box(x+size*.2,y-size*.2,size*.55,size,color)
-      if(i%4===0){
-        box(x+size*.44,y-size*.9,2,size,color)
-        dot(x+size*.44,y-size*.9,2,'#ff82ae')
-      }
-      const neon=i%3?'#60cfff':'#ff5aaf'
-      if(layer>0){
-        box(x,y,2,size*.8,neon)
-        for(let j=0;j<7;j++)box(x+size*.2,y+size*(j*.14+.1),size*.45,2,neon+'77')
-      }
-    }
+    towers(layer,size,shift)
   }
 
 }
@@ -8946,41 +9050,44 @@ function course(t){
    ctx.strokeStyle='#93ffec';ctx.lineWidth=1.6;ctx.stroke()
   }
 }
+const sceneTitle=document.createElement('div')
+sceneTitle.id='sceneTitle'
+document.body.append(sceneTitle)
 function cinema(s){
   beginScenery()
   document.body.classList.add('cinema')
   el('skip').hidden=false
   const u=Math.min(w,h)
+  if(climateIndex()===4)stormArt??=stormTextures()
   if(s<1.75){
     space(s*1000,s*s*34)
     portal(w*.75,h*.52,u*.29,s*1000)
+    ctx=sharp
     saucer(w*(.08+.67*(s/1.75)**2),h*.52,u/340*Math.min(1,(1.75-s)*4),-.09,s*1000)
   }else{
     sky(s*1000);precipitation(climateIndex(),s*1000)
     const p=Math.min(1,(s-1.75)/1.15)
     box(0,h*.72,w,h,'#183439')
+    ctx=sharp
     saucer(w*(.16+.41*p),h*(.2+.52*p*p),u/340,p*.5,s*1000)
     if(s>2.9){
       const k=Math.min(1,(s-2.9)/.7)
       for(let i=0;i<35;i++)dot(.57*w+u*k*Math.sin(i*18)*.28,h*.72+u*(.19*k*k-k*(.15+i%7*.04)),u*(1-k)*.026,i%2?brass:cream)
     }
   }
-  ctx.fillStyle=s<1.75||climateIndex()?cream:dark;ctx.textAlign='center'
-  ctx.font='900 '+Math.min(34,w/15)+'px system-ui'
-  ctx.fillText(s<1.75?(window.epochEnglish?'Time rift':'Временной разлом'):climates[climateIndex()].name+(window.epochEnglish?' · lap ':' · круг ')+player.cycle,w*.5,h*.14)
+  sceneTitle.classList.toggle('day',s>=1.75&&!climateIndex())
+  hudText(sceneTitle,s<1.75?(window.epochEnglish?'Time rift':'Временной разлом'):
+   climates[climateIndex()].name+(window.epochEnglish?' · lap ':' · круг ')+player.cycle)
 }
 
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 function airship(t,tall){
  const button=el('shipShare')
  const phase=t*.00072
- const compact=!tall&&w<=960
- const scale=tall?Math.max(.8,Math.min(w/380,h/770)):
-  compact?Math.max(.59,Math.min((w-302)/490,1)):Math.min(w/1260,h/650)
  const drift=Math.sin(phase*.48)
- const x=tall?w*(.52+.13*drift):compact?w*(.50+.006*drift)-(w>740&&w<810?10:0):
-  Math.min(w*(.535+.025*drift),w*.94-380-103*scale)
- const y=(tall?h*.395:compact?Math.max(69+40*scale,h*.12):Math.max(44,h*.082))+scale*3*Math.sin(phase*1.6)
+ const scale=tall?Math.min(.94,w/425,h/935):Math.max(.52,Math.min(w/1190,h/650,1.6))
+ const x=tall?w*(.51+.10*drift):w*(.51+.035*drift)
+ const y=(tall?Math.max(205,h*.365):Math.max(h*.235,57+scale*52))+scale*3*Math.sin(phase*1.6)
  const tilt=-.055+.02*Math.cos(phase)
  // Match the canvas transform in CSS pixels, including on high-density screens.
  if(button.hidden)button.hidden=false
@@ -9170,6 +9277,7 @@ function showroom(t,title){
   }
   ctx.restore()
   precipitation(k,t,true)
+  if(title&&peek<0)airship(t,tall)
   if(!title){
     if(stacked)box(0,y+6,w,h,"#081825")
     else if(w<=760)box(0,0,w,h,'#07101ba6')
@@ -10301,7 +10409,46 @@ else resumeFinish()
 </script>
 <script>
 (async()=>{
- const label=document.getElementById('offlineState')
+ const get=id=>document.getElementById(id)
+ const label=get('offlineState'),build=get('build62'),box=get('versionBox'),info=get('versionInfo'),apply62=get('updateNow')
+ const tr=(ru,en)=>window.epochEnglish?en:ru
+ let registration,checking=false
+ build.querySelector('span').textContent=tr('Обновить','Update')
+ build.title=tr('Версия 62 · Проверить обновления','Version 62 · Check for updates')
+ build.setAttribute('aria-label',build.title)
+ get('versionClose').textContent=tr('Закрыть','Close')
+ get('versionClose').onclick=()=>box.close()
+ function ready62(){
+  apply62.hidden=false
+  apply62.textContent=tr('Перезапустить и обновить','Restart and update')
+  info.textContent=tr('Новая версия загружена.','New version downloaded.')
+  build.querySelector('span').textContent=tr('Готово','Ready')
+ }
+ build.onclick=async()=>{
+  if(!box.open)box.showModal()
+  if(!apply62.hidden||checking)return
+  if(location.protocol==='file:'||location.protocol==='about:'){
+   info.textContent=tr('Локальная версия для тестов. Обновления доступны в игре на сайте.','Local test version. Updates are available on the live site.')
+   return
+  }
+  if(!navigator.onLine||!registration){
+   info.textContent=tr('Проверка недоступна. Проверь интернет и попробуй ещё раз.','Unable to check. Check your connection and retry.')
+   return
+  }
+  checking=true
+  info.textContent=tr('Проверяем обновления…','Checking for updates…')
+  try{
+   await registration.update()
+   const worker=registration.installing||registration.waiting
+   if(!apply62.hidden)return
+   if(!worker){info.textContent=tr('Установлена актуальная версия.','You are up to date.');return}
+   info.textContent=tr('Загружаем обновление…','Downloading update…')
+   const failed=()=>{if(worker.state==='redundant'&&apply62.hidden)info.textContent=tr('Обновление не загрузилось. Попробуй ещё раз.','Update failed. Please try again.')}
+   worker.addEventListener('statechange',failed);failed()
+  }catch{if(apply62.hidden)info.textContent=tr('Не удалось проверить обновления. Попробуй ещё раз.','Update check failed. Please retry.')}
+  finally{checking=false}
+ }
+
  try{
   if(!navigator.serviceWorker)throw Error()
   let updating=!!navigator.serviceWorker.controller;let reload=updating
@@ -10313,13 +10460,14 @@ else resumeFinish()
     const home=document.getElementById('menu')
     const apply=document.getElementById('updateNow'),settings=document.getElementById('refreshGame')
     home.classList.add('pending')
-    apply.hidden=false
+    ready62()
     settings.hidden=home.hidden
     new MutationObserver(()=>{settings.hidden=home.hidden}).observe(home,{attributes:true,attributeFilter:['hidden']})
     apply.onclick=settings.onclick=()=>{if(!home.hidden)location.reload()}
     label.textContent=(window.epochEnglish?'Update ready · restart from menu':'Обновление готово · перезапусти игру из меню')
   })
   const reg=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'})
+  registration=reg
   const check=()=>{if(!document.hidden&&navigator.onLine)reg.update().catch(()=>{})}
   document.addEventListener('visibilitychange',check)
   addEventListener('online',check)
