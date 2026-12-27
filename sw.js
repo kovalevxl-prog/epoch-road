@@ -1,5 +1,5 @@
 const prefix='epoch-road:'+self.registration.scope+':'
-const key=prefix+'b280d6950ea26aff'
+const key=prefix+'94cb9c1817aa0eb6'
 const page=new URL('./index.html',self.registration.scope).href
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(key)
@@ -9,7 +9,7 @@ self.addEventListener('install',e=>e.waitUntil((async()=>{
   if(!res.ok)throw Error(file)
   const sizes={"scott-buckley-neon.mp3": 10366612, "liqwyd-luke-bergs-swing.m4a": 2153611, "scott-buckley-decoherence.m4a": 8657605}
   if(sizes[file]&&(await res.clone().arrayBuffer()).byteLength!==sizes[file])throw Error('Incomplete music')
-  if(file==='index.html'&&!(await res.clone().text()).includes('function front72('))throw Error('Stale HTML')
+  if(file==='index.html'&&!(await res.clone().text()).includes('function commit73('))throw Error('Stale HTML')
   await cache.put(url.href,res)
  }))
  await self.skipWaiting()
