@@ -819,7 +819,7 @@ body #signal.discoverText{color:#ffe18c;background:#19162cf5;border-color:#ffc64
 </div>
 </dialog>
 <dialog id="mem" aria-labelledby="memTitle">
-<div class="mTop"><div><small>97 / SIGNS · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
+<div class="mTop"><div><small>100 / CENTURY · 10 КРУГОВ</small><h2 id="memTitle">Заезды на память</h2></div><button class="closeIcon" id="mClose" aria-label="Закрыть"></button></div>
 <p id="mStatus" role="status"></p><div id="mHub">
 <details class="moveHelp">
 <summary>Как перенести игру на новый телефон?</summary>
@@ -855,7 +855,7 @@ body #signal.discoverText{color:#ffe18c;background:#19162cf5;border-color:#ffc64
 </dialog>
 
 <dialog id="options" aria-labelledby="optionsTitle"><form method="dialog">
-<div class="optionsHead"><div><small>97 / SIGNS · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
+<div class="optionsHead"><div><small>100 / CENTURY · 10 КРУГОВ</small><h2 id="optionsTitle">Настройки</h2></div>
 <button class="closeIcon" id="optionsClose" aria-label="Закрыть настройки"></button></div>
 <div id="optionsScroll"><div id="langRow" role="group" aria-label="Language"><button type="button" lang="ru" data-language="ru">Русский</button><button type="button" lang="en" data-language="en">English</button></div><p id="padHints"></p><p id="offlineState">Подготовка к игре без сети…</p><button type="button" id="refreshGame" hidden>Перезапустить и обновить</button><button type="button" id="relayOpen"></button><button type="button" id="memOpen">Игроки и заезды на память</button><button type="button" id="transferOpen">Перенести прогресс</button>
 <button class="inviteGame" type="button"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2m-5 5 5-5 5 5M6 10H4v11h16V10h-2"/></svg>Поделиться игрой</button>
@@ -1199,7 +1199,25 @@ html[lang=en] #preview60:before{content:'Preview only · Race weather stays the 
 #part .partRow svg{flex:0 0 32px;margin-right:4px}
 #part .partRow svg+span{flex:1;min-width:0}
 @media(max-width:365px){#part .partRow svg{flex-basis:23px}}
-</style><dialog id="versionBox" aria-labelledby="versionTitle"><h2 id="versionTitle">V97 · SIGNS</h2><p id="versionInfo" role="status"></p><button id="updateNow" hidden>Обновить игру</button><button id="versionClose">Закрыть</button></dialog><dialog id="sections" aria-labelledby="shelfTitle"><h2 id="shelfTitle"></h2><div></div><button id="backUX">Назад</button></dialog><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
+
+#versionBox{max-height:92dvh;overflow:auto;border:1px solid #7877bc;border-radius:21px;color:#f9fbff;box-shadow:0 16px 60px #020322ab}
+#versionBox #versionClose{background:#83f8ff;color:#111433;border:1px solid #cdfaff;min-height:44px;height:46px;padding:0;font-weight:800;margin:0}
+#versionBox #versionInfo{color:#d2d9ff;font:500 14px/1.35 system-ui;margin:12px 0}
+#versionBox #updateNow:not([hidden]){margin-bottom:8px}
+#versionBox::backdrop{background:#040720cb}
+@media(max-height:420px){
+ #versionBox{width:min(93vw,560px);padding:13px 18px}
+ #versionBox h2{font-size:20px}
+ #versionBox #milestone100{max-width:none;font:500 14px/1.3 system-ui;margin:7px 0}
+ #versionBox #versionInfo{margin:7px 0;font-size:13px}
+ #versionBox #updateNow:not([hidden]),#versionBox #updateNow:not([hidden])+#versionClose{width:48%;height:46px;margin:0}
+}
+#milestone100{margin:12px auto;text-align:left;max-width:34ch;border-left:3px solid #ffd77b;padding-left:14px;font:500 15px/1.45 system-ui;color:#deeeff}
+#milestone100 b{color:#ffdb87}
+#milestone100 p{margin:5px 0}
+#menu #tools60 #build62 b{color:#ffdf94;font-size:14px}
+#menu.pending #tools60 #build62 b{color:inherit}
+</style><dialog id="versionBox" aria-labelledby="versionTitle"><h2 id="versionTitle">V100 · CENTURY</h2><div id="milestone100"><b></b><p></p></div><p id="versionInfo" role="status"></p><button id="updateNow" hidden>Обновить игру</button><button id="versionClose">Закрыть</button></dialog><dialog id="sections" aria-labelledby="shelfTitle"><h2 id="shelfTitle"></h2><div></div><button id="backUX">Назад</button></dialog><main id="menu"><button id="shipShare" class="inviteGame" type="button" aria-label="Поделиться игрой" aria-haspopup="dialog" aria-controls="invite" hidden>
 <svg class="plane" viewBox="0 0 48 48" aria-hidden="true"><g>
 <path fill="#fff9cc" d="M4 22 43 6 31 42 20 31 14 37 15 27Z"/>
 <path fill="#55dcff" d="M15 27 43 6 20 31 14 37Z"/>
@@ -1222,7 +1240,7 @@ html[lang=en] #preview60:before{content:'Preview only · Race weather stays the 
 </g></svg></h1>
 <button id="atlasOpen" aria-haspopup="dialog" aria-controls="atlas66"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span></span> ›</button><p id="rule"></p></div>
   <div class="actions"><button id="tandem"></button><div id="quick45"><button id="quickRelay">Вдвоём · 5 мин</button><button id="quickMem">♡ Проехать вместе</button></div><span id="padLegend"></span><button id="play">Играть ▶</button><button id="shop">Гараж</button><button id="more">Ещё</button><button id="muteAll"></button><button id="shareNow" class="inviteGame"></button><button id="music" aria-label="Музыка" aria-pressed="false">♫ Выкл</button><button id="settings" aria-label="Настройки">⚙</button><button id="park" aria-pressed="false" aria-haspopup="dialog"><i>P</i><span></span></button></div>
-  <div id="tools60"><button id="build62" aria-haspopup="dialog" aria-controls="versionBox"><b>V97</b> <span>Обновить</span> ↻</button></div><aside id="preview60" hidden><button id="weatherNext"></button><button id="weatherDone"></button></aside><nav aria-label="Выбор эпохи">
+  <div id="tools60"><button id="build62" aria-haspopup="dialog" aria-controls="versionBox"><b>V100</b> <span>Обновить</span> ↻</button></div><aside id="preview60" hidden><button id="weatherNext"></button><button id="weatherDone"></button></aside><nav aria-label="Выбор эпохи">
     <button><b></b><span>STEAM</span></button>
     <button><b></b><span>RIFT GT</span></button>
     <button><b></b><span>UFO</span></button>
@@ -4502,7 +4520,8 @@ let skyCache68
 function backdrop68(id,paint){
  const {width,height}=canvas
  const m=ctx.getTransform()
- if(ctx!==scenery||width*height>4194304||m.a!==Math.fround(width/w)&&m.a!==width/w||m.d!==Math.fround(height/h)&&m.d!==height/h||m.b||m.c||m.e||m.f||ctx.globalAlpha!==1){
+ const rows=Math.min(height,1+Math.ceil(height*(id.startsWith('train')?.53:id.startsWith('city')?.67:id==='space'?.855:1)))
+ if(ctx!==scenery||width*rows>6291456||m.a!==Math.fround(width/w)&&m.a!==width/w||m.d!==Math.fround(height/h)&&m.d!==height/h||m.b||m.c||m.e||m.f||ctx.globalAlpha!==1){
   skyCache68=null
   return paint()
  }
@@ -4510,16 +4529,14 @@ function backdrop68(id,paint){
  if(skyCache68?.key!==key){
   const tile=skyCache68?.tile||document.createElement('canvas')
   skyCache68=null
-  tile.width=width;tile.height=height
+  tile.width=width;tile.height=rows
   const layer=tile.getContext('2d',{alpha:false})
   if(!layer)return paint()
   try{ctx=layer;ctx.setTransform(m);paint()}finally{ctx=scenery}
   skyCache68={key,tile}
  }
- ctx.save();ctx.resetTransform();// The opaque road completely covers the lower third in the city.
- // The first opaque ridge starts at .39h and can dip by at most .129h.
- const rows=id.startsWith('city')?Math.ceil(height*.67)+1:
-  id.startsWith('train')?Math.ceil(height*.53)+1:height
+ ctx.save();ctx.resetTransform()
+ // Space ridge 0 never dips below (.795+.045+.014)*h.
  ctx.drawImage(skyCache68.tile,0,0,width,rows,0,0,width,rows);ctx.restore()
 }
 function beginScenery(){
@@ -4584,16 +4601,34 @@ function front72(x){
  const smooth=a=>a<=0?0:a>=1?1:a*a*(3-2*a)
  return smooth((x-32)/118)*(1-smooth((x-345)/165))
 }
+// Horizontal light is uniform. Cache its vertical profile at full screen density.
+let wash100
+function lightWash100(k){
+ const tint=k===4?'#ffae86':'#d2f5ff'
+ const height=Math.ceil(canvas.height*.75)
+ if(!wash100||wash100.height!==canvas.height||wash100.tint!==tint){
+  const strip=document.createElement('canvas')
+  strip.width=8;strip.height=height
+  const g=strip.getContext('2d')
+  const light=g.createLinearGradient(0,0,0,canvas.height*.75)
+  light.addColorStop(0,tint);light.addColorStop(1,'transparent')
+  g.fillStyle=light;g.fillRect(0,0,8,height)
+  wash100={height:canvas.height,tint,strip}
+ }
+ ctx.save();ctx.resetTransform()
+ ctx.imageSmoothingEnabled=false
+ ctx.drawImage(wash100.strip,0,0,canvas.width,height)
+ ctx.restore()
+}
 function weather72(k,t){
  const p=front72(car.x)
  if(reduced.matches||!car.front72)return
  ctx.save()
  // Leave the static skyline at native resolution.
- ctx.globalAlpha=.26*(1-p)
- const light=ctx.createLinearGradient(0,0,0,h*.75)
- light.addColorStop(0,k===4?'#ffae86':'#d2f5ff')
- light.addColorStop(1,'transparent')
- box(0,0,w,h*.75,light)
+ if(p<1){
+  ctx.globalAlpha=.26*(1-p)
+  lightWash100(k)
+ }
  if(k===1&&p>0){ctx.globalAlpha=.84*p;thunderBank(t)}
  ctx.restore()
 }
@@ -5836,7 +5871,17 @@ function sky(t=0){
 }
 
 
-const el=id=>document.getElementById(id)
+const liveSignal98=document.getElementById('signal'),draft98=liveSignal98.cloneNode(false)
+let staging98=false
+const el=id=>staging98&&id==='signal'?draft98:document.getElementById(id)
+function syncSignal98(src,dst){
+ for(let i=dst.attributes.length-1;i>=0;i--){
+  const key=dst.attributes[i].name
+  if(!src.hasAttribute(key))dst.removeAttribute(key)
+ }
+ for(const {name,value} of src.attributes)if(dst.getAttribute(name)!==value)dst.setAttribute(name,value)
+ if(dst.childElementCount||dst.textContent!==src.textContent)dst.textContent=src.textContent
+}
 const result=el('result')
 el('skip').onclick=skip
 let impact=-1e5,victory=-1e5
@@ -6232,7 +6277,7 @@ function openAtlas66(){
 el('atlasOpen').onclick=openAtlas66
 
 function showEvolution(){
- el('evoLabel').textContent=(window.epochEnglish?'97 / SIGNS · 10 LAPS   ·   LAP ':'97 / SIGNS · 10 КРУГОВ   ·   КРУГ ')+player.cycle
+ el('evoLabel').textContent=(window.epochEnglish?'100 / CENTURY · 10 LAPS   ·   LAP ':'100 / CENTURY · 10 КРУГОВ   ·   КРУГ ')+player.cycle
  el('evoIntro').textContent=player.cycle<10?(window.epochEnglish?'Complete STEAM, RIFT GT and UFO, then enter the rift. Keep your new abilities.':'Пройди STEAM, RIFT GT и UFO, затем войди в разлом. Новые способности останутся с тобой.'):(window.epochEnglish?'All abilities unlocked. Each goal pays +50 once at the finish.':'Все способности открыты. За каждую цель +50 один раз при финише.')
  el('evoHelp').checked=prefs.guide
  el('evoGrid').innerHTML=lessons.map((rows,i)=>{
@@ -6797,7 +6842,7 @@ function lesson(jetKey){
   if(text){msg.classList.add('advice');msg.textContent=text}
  }
  if(car.jet)return hint(jetKey)
- if(car.status==='ready')return hint(car.ufo&&rings[0].z<4?'brake':'gas',car.ufo?(rings[0].z>4?(window.epochEnglish?'Hold ▲ for the upper ring':'Зажми ▲ и лети к верхнему кольцу'):(window.epochEnglish?'Hold ▼ for the lower ring':'Зажми ▼ и лети к нижнему кольцу')):(window.epochEnglish?'Detonator · 28 km/h max. No need to stop':'Детонатор · не выше 28 км/ч. Останавливаться не нужно'))
+ if(car.status==='ready')return hint(car.ufo&&rings[0].z<4?'brake':'gas',car.ufo?(rings[0].z>4?(window.epochEnglish?'Hold ▲ for the upper ring':'Зажми ▲ и лети к верхнему кольцу'):(window.epochEnglish?'Hold ▼ for the lower ring':'Зажми ▼ и лети к нижнему кольцу')):(window.epochEnglish?'Hold GAS to start':'Зажми ГАЗ, чтобы поехать'))
  if(car.ufo){
   const ring=rings[car.next]
   if(!ring)return hint('')
@@ -6827,7 +6872,7 @@ function lesson(jetKey){
  if(msg.textContent)return hint('')
  if(car.capsules.length&&car.x<14)return hint('gas',(window.epochEnglish?'Capsules · reach the speed on the armor':'Капсулы · разгоняйся до числа на броне'))
  if(car.x<14&&car.cycle===1&&tips.gas)return hint('')
- if(car.x<14&&car.cycle===1)return hint('gas',(window.epochEnglish?'Hold gas · ≤ 28 km/h at detonator':'Держи газ · перед детонатором ≤ 28 км/ч'))
+ if(car.x<14&&car.cycle===1)return hint('gas',(window.epochEnglish?'Slow to 28 km/h at the red light':'У красного огня снизь скорость до 28 км/ч'))
  if(car.x<14)return hint('gas',(window.epochEnglish?'6 in a row → fuel ×2':'6 подряд → топливо ×2'))
  if(!inputs.gas.size&&car.v<2)return hint('gas',(window.epochEnglish?'Press gas to continue':'Нажми газ, чтобы продолжить'))
  hint('')
@@ -8044,7 +8089,15 @@ function paceHud(){
   hudText(goal,e.pay?'★ '+label69(car)+' +30':task+' '+e.count+'/3 · +30')
  }else hudText(goal,target)
 }
+// Resolve competing cues off the DOM, then publish just the winning cue.
 function indicators(){
+ if(training||outing||staging98||car.status!=='running')return updateHUD98()
+ syncSignal98(liveSignal98,draft98)
+ staging98=true
+ try{updateHUD98()}finally{staging98=false}
+ syncSignal98(draft98,liveSignal98)
+}
+function updateHUD98(){
   document.body.classList.toggle('air77',!!(car.jet&&car.cycle>=2))
   paceHud()
   comboHud()
@@ -8055,7 +8108,7 @@ function indicators(){
   hudText(el('gas'),car.ufo?(window.epochEnglish?'UP ▲':'ВВЕРХ ▲'):(window.epochEnglish?'GAS  ▶':'ГАЗ  ▶'))
   hudText(el('brake'),car.ufo?(window.epochEnglish?'▼ DOWN':'▼ ВНИЗ'):car.jet&&car.cycle>=4&&car.z>0?(window.epochEnglish?'▼ DIVE':'▼ СНИЖЕНИЕ'):(window.epochEnglish?'◀  BRAKE':'◀  ТОРМОЗ'))
   hudText(document.querySelector('header small'),(car.ufo?'03 / UFO':car.jet?'02 / RIFT GT':'01 / STEAM')+(window.epochEnglish?' · LAP ':' · КРУГ ')+player.cycle+' · '+worldName(car))
-  el('boost').hidden=car.cycle<2
+  if(el('boost').hidden!==(car.cycle<2))el('boost').hidden=car.cycle<2
   el('boost').style.visibility=car.summit&&(training?.pass||training?.falls||car.x>615)?'hidden':''
   el('signal').removeAttribute('data-strip')
   el('signal').classList.remove('forkHint')
@@ -8103,6 +8156,13 @@ function indicators(){
     const delta=field.z+4.5-car.z
     el('signal').textContent=Math.abs(delta)>1?(delta>0?(window.epochEnglish?'▲ Lift UFO':'▲ Подними UFO'):(window.epochEnglish?'▼ Lower UFO':'▼ Опусти UFO')):field.drawing?((player.album&(1<<patterns.indexOf(artFor(field))))?'✓ ':(window.epochEnglish?'New · ':'Новый · '))+field.art.name+(window.epochEnglish?' · BEAM':' · ЛУЧ'):(window.epochEnglish?'Hold BEAM · lift the cow':'Держи ЛУЧ · подними корову')
     mark(Math.abs(delta)>1?delta>0?'gas':'brake':'boost')
+   }
+  }
+  if(car.etchings&&car.cycle>=2&&car.status==='running'&&prefs.guide&&!car.locked&&!car.timer){
+   const dx=car.etchings[0]-car.x
+   if(dx<10&&dx> -6.5&&car.written97[0]<1&&Math.abs(car.z-rings[0].z)<2.5){
+    hudText(el('signal'),window.epochEnglish?'Hold BEAM to trace':'Держи ЛУЧ над знаком')
+    mark('boost')
    }
   }
   if(!training&&car.ufo&&!ended){
@@ -10292,8 +10352,12 @@ function rollingHills(cx,scale,project){
   memo=terrainCache={fields:car.fields,w,h,area,start:origin,paths}
  }
  const base=project(0)
- const band=ctx.createLinearGradient(0,-1.8*scale,0,h*.94-base)
- band.addColorStop(0,'#43ccb4');band.addColorStop(.43,'#176575');band.addColorStop(1,'#121739')
+ if(memo.base!==base||memo.scale!==scale){
+  const band=ctx.createLinearGradient(0,-1.8*scale,0,h*.94-base)
+  band.addColorStop(0,'#43ccb4');band.addColorStop(.43,'#176575');band.addColorStop(1,'#121739')
+  memo.base=base;memo.scale=scale;memo.band=band
+ }
+ const band=memo.band
  for(let j=memo.paths.length-1;j>=0;j--){
   if(!j)nightFarm(cx,scale,project)
   ctx.save();ctx.translate(memo.start-origin,base)
@@ -10657,7 +10721,7 @@ function fieldSigns(cx,scale,project){
     ;[u,v]=path.trace(progress)
    }
    if(progress<1){
-    ctx.beginPath();ctx.moveTo((cx-x)/size,(project(car.z)-y)/(size*.84));ctx.lineTo(u,v)
+    ctx.shadowBlur=0;ctx.beginPath();ctx.moveTo((cx-x)/size,(project(car.z)-y)/(size*.84));ctx.lineTo(u,v)
     ctx.strokeStyle='#5ffff6';ctx.lineWidth=3;ctx.stroke()
     ctx.strokeStyle='#fff';ctx.lineWidth=1.25;ctx.stroke();dot(u,v,3,'white')
    }else{
@@ -13109,7 +13173,7 @@ else resumeFinish()
  const tr=(ru,en)=>window.epochEnglish?en:ru
  let registration,checking=false
  build.querySelector('span').textContent=tr('Обновить','Update')
- build.title=tr('Версия 84 · Проверить обновления','Version 84 · Check for updates')
+ build.title=build.querySelector('b').textContent+tr(' · Проверить обновления',' · Check for updates')
  build.setAttribute('aria-label',build.title)
  get('versionClose').textContent=tr('Закрыть','Close')
  get('versionClose').onclick=()=>box.close()
@@ -13120,6 +13184,9 @@ else resumeFinish()
   build.querySelector('span').textContent=tr('Готово','Ready')
  }
  build.onclick=async()=>{
+  const note=get('milestone100')
+  note.firstElementChild.textContent=tr('Юбилейный выпуск','100th release')
+  note.lastElementChild.textContent=tr('На старте зажми ГАЗ. В первом заезде на паровозе притормози до 28 км/ч у красного огня. На НЛО со второго круга обводи знаки лучом.','Hold GAS to start. On your first train run, slow to 28 km/h at the red light. From lap 2, use the UFO beam to trace hillside signs.')
   if(!box.open)box.showModal()
   if(!apply62.hidden||checking)return
   if(location.protocol==='file:'||location.protocol==='about:'){
